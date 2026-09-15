@@ -1,0 +1,13 @@
+# 统一换行符：全部文本一律 LF
+# Windows 上 checkout 成 CRLF 会让 deploy-server.sh / deploy-tls.sh 在 Linux 上跑出 `\r: command not found`
+* text=auto eol=lf
+
+# 二进制资源
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.woff binary
+*.woff2 binary
