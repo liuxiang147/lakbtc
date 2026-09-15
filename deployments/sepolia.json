@@ -1,0 +1,16 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "address": "0x4BFDa740050852c233DBfa0982dC7Ba19C4ffB9D",
+  "deployer": "0xe642BD6C3b67d417A20fcAFACDE9E5b59039225f",
+  "admin": "0xe642BD6C3b67d417A20fcAFACDE9E5b59039225f",
+  "name": "LAK",
+  "symbol": "LAK",
+  "decimals": 18,
+  "initialSupply": "6300000.0",
+  "maxSupply": "21000000.0",
+  "feeBps": 0,
+  "burnBps": 0,
+  "txHash": "0xfc4010e7f434f8144395b1e1bb63e62ac0a7cfce5d0e427c730f99f8758f2430",
+  "deployedAt": "2026-09-15T22:49:15.249Z"
+}
