@@ -19,5 +19,7 @@ lakbtc-site.zip
 .cf-credentials*
 *.pem
 *.key
+*.crt
 id_rsa*
 secrets/
+.certs/
