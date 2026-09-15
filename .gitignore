@@ -19,6 +19,9 @@ lakbtc-site.zip
 # 根目录下的临时截图（assets/img 里的正式图片不受影响）
 /*.png
 
+# 白皮书 PDF 为构建产物，可用 playwright 重新导出
+/*.pdf
+
 # ===== 凭据文件：绝不入库 =====
 .cf-token
 .cf-admin-token

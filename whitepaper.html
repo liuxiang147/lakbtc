@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LAK 白皮书 · 全球娱乐与电子音乐生态代币 · LAKBTC.com</title>
+<meta name="description" content="LAK 白皮书：面向全球娱乐、电子音乐与 Club 场景的去中心化实用型代币。恒定硬顶 21,000,000、行情联动销毁、多链发行（EVM / Solana / BRC-20）、七角色权限治理与多签。" />
+<link rel="icon" href="assets/img/lak-logo.svg" />
+<link rel="stylesheet" href="assets/css/style.css?v=2" />
+<link rel="stylesheet" href="assets/css/doc.css?v=1" />
+</head>
+<body class="doc-page">
+
+<div class="notice"><span><b>LAK 白皮书 v1.0 草案</b> · 恒定硬顶 21,000,000 · 多链发行 · 源码开源可验证</span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+      <div>
+        <strong>LAK</strong>
+        <em>LAKBTC.COM · Entertainment / Electronic Music / Club</em>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html#econ">Tokenomics</a>
+      <a href="index.html#eco">Ecosystem</a>
+      <a href="index.html#chain">Multi-chain</a>
+      <a href="index.html#app">On-chain</a>
+      <a class="on" href="whitepaper.html">白皮书</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html">返回首页</a>
+  </div>
+</header>
+
+<main class="doc">
+  <article class="doc-body">
+<h1>LAK 白皮书</h1>
+<p><strong>面向全球娱乐、电子音乐与 Club 生态的去中心化实用型代币</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代币名称</td>
+<td>LAK</td>
+</tr>
+<tr>
+<td>品牌域名</td>
+<td>LAKBTC.com</td>
+</tr>
+<tr>
+<td>合约标准</td>
+<td>ERC-20 + EIP-2612 Permit（EVM 全链）；SPL Token-2022（Solana）；BRC-20（Bitcoin）</td>
+</tr>
+<tr>
+<td>恒定硬顶</td>
+<td>21,000,000 LAK</td>
+</tr>
+<tr>
+<td>文档版本</td>
+<td>v1.0 草案</td>
+</tr>
+<tr>
+<td>更新日期</td>
+<td>2026 年 9 月</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>免责声明</strong>：本文档仅用于技术与生态说明，不构成任何投资建议、证券要约、收益承诺或法律意见。LAK 为生态实用型代币，不代表股权、分红权或任何形式的投资回报。参与者应自行评估风险，并遵守所在司法辖区的法律法规。文末「附录 D」列出了需要由项目方与专业机构最终确认的事项。</p>
+</blockquote>
+<hr>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#1-%E6%91%98%E8%A6%81">摘要</a></li>
+<li><a href="#2-%E8%A1%8C%E4%B8%9A%E8%83%8C%E6%99%AF%E4%B8%8E%E9%97%AE%E9%A2%98">行业背景与问题</a></li>
+<li><a href="#3-lak-%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88">LAK 解决方案</a></li>
+<li><a href="#4-%E4%BB%A3%E5%B8%81%E7%BB%8F%E6%B5%8E">代币经济</a></li>
+<li><a href="#5-%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84">技术架构</a></li>
+<li><a href="#6-%E5%A4%9A%E9%93%BE%E5%8F%91%E8%A1%8C%E7%9F%A9%E9%98%B5">多链发行矩阵</a></li>
+<li><a href="#7-%E7%94%9F%E6%80%81%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF">生态应用场景</a></li>
+<li><a href="#8-%E6%B2%BB%E7%90%86%E4%B8%8E%E6%9D%83%E9%99%90%E6%A8%A1%E5%9E%8B">治理与权限模型</a></li>
+<li><a href="#9-%E5%AE%89%E5%85%A8%E4%B8%8E%E5%AE%A1%E8%AE%A1">安全与审计</a></li>
+<li><a href="#10-%E5%8F%91%E5%B1%95%E8%B7%AF%E7%BA%BF%E5%9B%BE">发展路线图</a></li>
+<li><a href="#11-%E5%90%88%E8%A7%84%E4%B8%8E%E9%A3%8E%E9%99%A9%E6%8F%90%E7%A4%BA">合规与风险提示</a></li>
+<li><a href="#12-%E9%99%84%E5%BD%95">附录</a></li>
+</ol>
+<hr>
+<h2 id="1-摘要">1. 摘要</h2>
+<p><strong>LAK</strong> 是面向全球娱乐行业、电子音乐产业与 Club（夜店）场景构建的去中心化实用型代币。它在设计上参照三大公链的核心特质：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参照</th>
+<th>借鉴的核心</th>
+<th>LAK 的实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bitcoin</strong></td>
+<td>稀缺发行、恒定上限</td>
+<td>硬顶 21,000,000 LAK，由合约常量强制，任何增发超限的交易都会被链上回滚</td>
+</tr>
+<tr>
+<td><strong>Ethereum</strong></td>
+<td>标准化与可组合性</td>
+<td>ERC-20 + EIP-2612 Permit，可部署于任意 EVM 兼容链，与主流钱包、交易所、DeFi 协议天然互通</td>
+</tr>
+<tr>
+<td><strong>Solana</strong></td>
+<td>低摩擦、高吞吐体验</td>
+<td>批量分发技术（单笔交易完成上百个地址结算）与离线授权，显著降低高频小额支付的摩擦</td>
+</tr>
+</tbody></table></div>
+<p>LAK 的目标不是再造一条公链，而是为娱乐产业提供一个<strong>可结算、可激励、可审计</strong>的价值层：让演出票务、音乐版税、俱乐部会员、粉丝打赏与场地结算运行在同一套链上标准之上。</p>
+<p><strong>核心特征一览</strong></p>
+<ul>
+<li><strong>硬顶恒定</strong>：21,000,000 枚上限写入合约常量，增发超过上限直接回滚</li>
+<li><strong>行情联动通缩</strong>：销毁率与娱乐 / 电子音乐行业景气指数挂钩，行业越热、销毁越强，上限 5%</li>
+<li><strong>零费率为默认</strong>：转账手续费默认 0，可由治理方开启，上限 5%</li>
+<li><strong>七角色权限治理</strong>：基于 OpenZeppelin <code>AccessControl</code>，全部分权可移交多签钱包</li>
+<li><strong>三链并行</strong>：EVM 全链 + Solana SPL + Bitcoin BRC-20，通过锁定 / 铸造机制保证总流通量恒定</li>
+<li><strong>源码开源可验证</strong>：合约已部署并完成区块浏览器源码验证，任何人可独立审计</li>
+</ul>
+<hr>
+<h2 id="2-行业背景与问题">2. 行业背景与问题</h2>
+<p>全球娱乐与电子音乐产业规模庞大，但价值流转环节仍存在明显摩擦：</p>
+<h3 id="2-1-结算周期长-层级多">2.1 结算周期长、层级多</h3>
+<p>一场音乐节的收入分配往往经过主办方 → 承办方 → 艺人经纪 → 艺人 → 场地方等多个层级，跨国结算通常需要数周，且每一层都可能产生手续费与汇损。</p>
+<h3 id="2-2-版税分配不透明">2.2 版税分配不透明</h3>
+<p>电子音乐人的串流与演出版税依赖中心化机构分配，创作者难以实时核对每一笔收入的来源与计算依据。</p>
+<h3 id="2-3-club-与观众之间缺少可编程的会员关系">2.3 Club 与观众之间缺少可编程的会员关系</h3>
+<p>夜店会员体系多为单店孤岛，跨店权益无法流通；粉丝对艺人的支持（打赏、应援）也缺乏可累积、可验证的凭证。</p>
+<h3 id="2-4-跨境支付门槛高">2.4 跨境支付门槛高</h3>
+<p>娱乐产业具有天然的跨境属性（巡演、跨国合作、海外粉丝），但传统跨境支付对小额、高频场景并不友好。</p>
+<h3 id="2-5-现有代币方案与娱乐场景的错配">2.5 现有代币方案与娱乐场景的错配</h3>
+<p>市场上多数代币要么缺乏稳定结算能力，要么在合规与风控上留白，难以对接真实商业场景中的 KYC/AML 与监管要求。</p>
+<hr>
+<h2 id="3-lak-解决方案">3. LAK 解决方案</h2>
+<p>LAK 通过「标准合约 + 多链发行 + 场景化分发工具」三层结构回应上述问题：</p>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│  应用层：票务 / 版税 / 会员 / 打赏 / 场地结算          │
+├─────────────────────────────────────────────────────┤
+│  工具层：批量分发 · 离线授权(Permit) · 场景钱包接入     │
+├─────────────────────────────────────────────────────┤
+│  合约层：ERC-20 + Permit + 暂停 + 黑名单 + 行情销毁     │
+├─────────────────────────────────────────────────────┤
+│  发行层：EVM 全链 · Solana SPL · Bitcoin BRC-20        │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>对应行业问题的具体设计：</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>行业问题</th>
+<th>LAK 的应对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结算层级多、周期长</td>
+<td><code>batchTransfer</code> 单笔交易完成多地址分发，演出分成可实时到账</td>
+</tr>
+<tr>
+<td>版税不透明</td>
+<td>所有分发均在链上留痕，金额、地址、时间戳公开可查</td>
+</tr>
+<tr>
+<td>会员权益孤岛</td>
+<td>持币即会员凭证，跨场地、跨城市的权益可由同一地址承载</td>
+</tr>
+<tr>
+<td>小额支付摩擦大</td>
+<td>EIP-2612 Permit 免 gas 授权 + 默认零手续费</td>
+</tr>
+<tr>
+<td>合规要求</td>
+<td>提供 <code>pause</code>（紧急暂停）与 <code>setBlocked</code>（地址冻结）治理能力，配合 KYC/AML 流程</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-代币经济">4. 代币经济</h2>
+<h3 id="4-1-基础参数">4.1 基础参数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>名称 / 符号</td>
+<td>LAK / LAK</td>
+<td>—</td>
+</tr>
+<tr>
+<td>精度</td>
+<td>18</td>
+<td>与 ETH 生态一致</td>
+</tr>
+<tr>
+<td>硬顶（MAX_SUPPLY）</td>
+<td>21,000,000 LAK</td>
+<td>合约常量，不可修改</td>
+</tr>
+<tr>
+<td>创世发行量</td>
+<td>6,300,000 LAK（30%）</td>
+<td>部署时铸造，其余经治理逐步释放</td>
+</tr>
+<tr>
+<td>转账手续费</td>
+<td>默认 0，上限 5%</td>
+<td>由 <code>FEE_ROLE</code> 调整</td>
+</tr>
+<tr>
+<td>销毁率</td>
+<td>默认 0，上限 5%</td>
+<td>由 <code>BURNER_ROLE</code> 配置，可随行情自动调整</td>
+</tr>
+</tbody></table></div>
+<h3 id="4-2-分配方案">4.2 分配方案</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>比例</th>
+<th>数量（LAK）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生态与演出激励</td>
+<td>35%</td>
+<td>7,350,000</td>
+<td>音乐节、DJ 与粉丝任务奖励</td>
+</tr>
+<tr>
+<td>流动性</td>
+<td>25%</td>
+<td>5,250,000</td>
+<td>DEX / CEX 做市，保障可交易性</td>
+</tr>
+<tr>
+<td>Club 与场地方</td>
+<td>15%</td>
+<td>3,150,000</td>
+<td>夜店会员体系、票务结算</td>
+</tr>
+<tr>
+<td>团队</td>
+<td>15%</td>
+<td>3,150,000</td>
+<td>4 年线性解锁</td>
+</tr>
+<tr>
+<td>国库与空投</td>
+<td>10%</td>
+<td>2,100,000</td>
+<td>多签托管 + 早期用户空投</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>分配比例之和为 100%，对应 21,000,000 枚硬顶。创世发行 30% 之外的份额由国库多签按路线图逐步释放，每一次释放均在链上留痕。</p>
+</blockquote>
+<h3 id="4-3-行情联动销毁机制">4.3 行情联动销毁机制</h3>
+<p>LAK 的通缩模型不依赖固定规则，而是与娱乐产业景气度挂钩：</p>
+<pre><code>销毁率 = 基础销毁率 + 加权指数偏离 × 敏感度      （上限 5%）
+加权指数偏离 = 娱乐指数偏离 × (1 - 音乐权重) + 电子音乐指数偏离 × 音乐权重
+指数偏离 = max(0, (行业指数 - 基准线) / 基准线)
+</code></pre>
+<ul>
+<li><strong>指数来源</strong>：由 <code>ORACLE_ROLE</code> 上报，指数值以 <code>1e18</code> 表示基准线 1.0</li>
+<li><strong>默认权重</strong>：电子音乐 / Club 指数占 50%，娱乐综合指数占 50%</li>
+<li><strong>封顶保护</strong>：无论指数如何波动，销毁率永远不会超过 <code>maxBurnBps</code>（≤5%）</li>
+<li><strong>触发条件</strong>：仅在实际转账时生效；铸造、销毁、豁免地址与零费率场景不产生销毁</li>
+</ul>
+<p><strong>举例</strong>：若娱乐指数为 1.15（+15%）、音乐指数为 1.08（+8%），音乐权重 50%，加权偏离约 11.5%；在敏感度设为 100（即 1% 偏离对应 1 个基点）时，基础销毁率 50bps 叠加约 115bps 增量，最终销毁率约 165bps（1.65%）。</p>
+<h3 id="4-4-手续费模型">4.4 手续费模型</h3>
+<ul>
+<li>默认 <strong>0 手续费</strong>，适配日常支付与演出结算</li>
+<li>需要时可由 <code>FEE_ROLE</code> 开启，上限 5%，手续费进入 <code>feeRecipient</code>（建议指向国库多签）</li>
+<li>支持豁免名单：流动性池、金库、Club 结算账户可设为豁免，避免做市磨损与内部划转损耗</li>
+<li><strong>计算顺序</strong>：先按金额扣除销毁，再按销毁后余额计费，最后净额到账 —— 保证用户实际到手金额透明可预期</li>
+</ul>
+<h3 id="4-5-转账结算流程">4.5 转账结算流程</h3>
+<pre><code>转账请求
+   │
+   ├─ ① 黑名单校验（发送方 / 接收方）── 命中即回滚
+   │
+   ├─ ② 行情销毁：value × currentBurnBps()  → 转入 0 地址，总供应量下降
+   │
+   ├─ ③ 手续费：(value - 销毁额) × feeBps  → 进入 feeRecipient
+   │
+   └─ ④ 净额到账：value - 销毁额 - 手续费
+</code></pre>
+<hr>
+<h2 id="5-技术架构">5. 技术架构</h2>
+<h3 id="5-1-合约组成">5.1 合约组成</h3>
+<p>LAK 主合约基于 OpenZeppelin Contracts v5.0.2 构建，组合以下标准模块：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ERC20</code></td>
+<td>标准转账、授权、余额查询</td>
+</tr>
+<tr>
+<td><code>ERC20Permit</code></td>
+<td>EIP-2612 离线签名授权，免 gas 的 approve</td>
+</tr>
+<tr>
+<td><code>ERC20Burnable</code></td>
+<td>持有人主动销毁</td>
+</tr>
+<tr>
+<td><code>ERC20Pausable</code></td>
+<td>紧急暂停全部转账</td>
+</tr>
+<tr>
+<td><code>AccessControl</code></td>
+<td>七角色权限治理</td>
+</tr>
+<tr>
+<td><code>ReentrancyGuard</code></td>
+<td>重入攻击防护（批量转账、资产救援）</td>
+</tr>
+<tr>
+<td><code>SafeERC20</code></td>
+<td>安全的外部代币调用（资产救援）</td>
+</tr>
+</tbody></table></div>
+<p><strong>编译器设置</strong>：Solidity <code>0.8.24</code>，优化器开启（runs = 200），EVM 版本 <code>paris</code>。</p>
+<h3 id="5-2-核心能力">5.2 核心能力</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>函数</th>
+<th>权限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>增发（受硬顶限制）</td>
+<td><code>mint(to, amount)</code></td>
+<td><code>MINTER_ROLE</code></td>
+</tr>
+<tr>
+<td>回收销毁</td>
+<td><code>burnFromAccount(account, amount)</code></td>
+<td><code>BURNER_ROLE</code></td>
+</tr>
+<tr>
+<td>紧急暂停 / 恢复</td>
+<td><code>pause()</code> / <code>unpause()</code></td>
+<td><code>PAUSER_ROLE</code></td>
+</tr>
+<tr>
+<td>地址冻结</td>
+<td><code>setBlocked(account, bool)</code></td>
+<td><code>COMPLIANCE_ROLE</code></td>
+</tr>
+<tr>
+<td>配置手续费</td>
+<td><code>setFeeBps</code> / <code>setFeeRecipient</code> / <code>setFeeExempt</code></td>
+<td><code>FEE_ROLE</code></td>
+</tr>
+<tr>
+<td>上报行业指数</td>
+<td><code>setIndustryIndex(娱乐, 音乐)</code></td>
+<td><code>ORACLE_ROLE</code></td>
+</tr>
+<tr>
+<td>配置销毁策略</td>
+<td><code>setBurnPolicy(基础, 敏感度, 上限, 权重, 启用)</code></td>
+<td><code>BURNER_ROLE</code></td>
+</tr>
+<tr>
+<td>批量分发</td>
+<td><code>batchTransfer(recipients[], amounts[])</code></td>
+<td>任意持币人</td>
+</tr>
+<tr>
+<td>资产救援</td>
+<td><code>rescueToken(token, to, amount)</code></td>
+<td><code>DEFAULT_ADMIN_ROLE</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="5-3-安全设计要点">5.3 安全设计要点</h3>
+<p><strong>链上强制上限，不依赖信任</strong></p>
+<ul>
+<li>硬顶 <code>MAX_SUPPLY</code>、手续费上限 <code>MAX_FEE_BPS</code>、销毁率上限 <code>MAX_BURN_BPS</code> 全部为合约常量</li>
+<li>任何超出上限的操作在合约层直接回滚，而非依赖治理方自律</li>
+<li><code>setBurnPolicy</code> 额外校验：基础销毁率不得高于上限、权重不得超过 100%</li>
+</ul>
+<p><strong>唯一入口的结算逻辑</strong></p>
+<p>所有余额变动都汇聚到 <code>_update</code> 钩子（OpenZeppelin v5 的统一入口），确保黑名单校验、销毁、收费的顺序在<strong>任何</strong>转账路径下都一致，不存在绕过通道。</p>
+<p><strong>外部调用安全</strong></p>
+<p>资产救援功能只允许操作<strong>非 LAK 自身</strong>的 ERC-20 代币（<code>rescueToken</code> 中显式校验 <code>token != address(this)</code>），杜绝管理员借助救援函数抽走本币的可能；同时使用 <code>SafeERC20</code> 与 <code>nonReentrant</code>。</p>
+<p><strong>完整事件日志</strong></p>
+<p><code>FeeUpdated</code>、<code>AddressBlocked</code>、<code>IndustryIndexUpdated</code>、<code>BurnPolicyUpdated</code>、<code>BurnFromAccount</code>、<code>TokensRescued</code> 等事件覆盖全部治理动作，可被区块浏览器与第三方监控实时追踪。</p>
+<p><strong>测试覆盖</strong></p>
+<p>项目包含 22 项单元测试，覆盖发行、销毁、手续费、黑名单、暂停、行情联动策略、批量转账与权限边界等场景。<strong>测试通过不等于安全保证</strong>，正式发行前需经第三方审计（见第 9 节）。</p>
+<hr>
+<h2 id="6-多链发行矩阵">6. 多链发行矩阵</h2>
+<p>LAK 采用「同一经济模型、三条技术路线并行」的发行策略：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>链</th>
+<th>技术方案</th>
+<th>精度</th>
+<th>发行上限</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EVM 全链</strong></td>
+<td>ERC-20 + Permit 合约</td>
+<td>18</td>
+<td>21,000,000</td>
+<td>已部署测试网（Sepolia）并通过源码验证</td>
+</tr>
+<tr>
+<td><strong>Solana</strong></td>
+<td>SPL Token-2022</td>
+<td>9</td>
+<td>21,000,000</td>
+<td>发行工具与文档已就绪</td>
+</tr>
+<tr>
+<td><strong>Bitcoin</strong></td>
+<td>BRC-20 铭文</td>
+<td>18（BRC-20 规范）</td>
+<td>21,000,000</td>
+<td>铭文 JSON 已就绪</td>
+</tr>
+</tbody></table></div>
+<p><strong>跨链一致性原则</strong></p>
+<p>三链之间采用「<strong>锁定 — 铸造 / 销毁 — 解锁</strong>」机制：</p>
+<ul>
+<li>原生链（EVM）锁定时，在目标链铸造等量代币</li>
+<li>目标链销毁时，在原生链解锁等量代币</li>
+<li>任何时刻<strong>三链流通总量之和不超过 21,000,000 硬顶</strong></li>
+</ul>
+<blockquote>
+<p>跨链桥的合约实现与验证机构需在正式上线前完成独立审计，这是本方案中安全要求最高的组件。</p>
+</blockquote>
+<hr>
+<h2 id="7-生态应用场景">7. 生态应用场景</h2>
+<h3 id="7-1-票务与-nft-门票">7.1 票务与 NFT 门票</h3>
+<p>演出门票链上化，支持实名绑定、转赠与二级市场版税回流。主办方可通过 <code>batchTransfer</code> 一次性向数千名购票者发放权益或退款。</p>
+<h3 id="7-2-电子音乐人版税分配">7.2 电子音乐人版税分配</h3>
+<p>串流与演出收入按链上预设份额自动分发。创作者可实时查询每一笔收入的来源地址与金额，分配规则公开可验证。</p>
+<h3 id="7-3-club-会员体系">7.3 Club 会员体系</h3>
+<p>持币等级直接对应卡座预订、酒水折扣、活动优先权等权益。由于会员凭证是链上地址，权益可跨店、跨城市流通，形成联盟式会员网络。</p>
+<h3 id="7-4-粉丝打赏与应援">7.4 粉丝打赏与应援</h3>
+<p>EIP-2612 Permit 让小额打赏无需先执行 approve 交易，一次签名即可完成授权；配合默认零手续费，显著降低高频小额场景的成本。</p>
+<h3 id="7-5-演出与场地结算">7.5 演出与场地结算</h3>
+<p>主办方、场地方、艺人、供应商之间的分成可通过 Batch Transfer 一次性完成，链上记录即为结算凭证。</p>
+<hr>
+<h2 id="8-治理与权限模型">8. 治理与权限模型</h2>
+<h3 id="8-1-七角色权限矩阵">8.1 七角色权限矩阵</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+<th>建议持有者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DEFAULT_ADMIN_ROLE</code></td>
+<td>角色管理、资产救援</td>
+<td>Gnosis Safe 多签（≥2/3）</td>
+</tr>
+<tr>
+<td><code>MINTER_ROLE</code></td>
+<td>增发（受硬顶限制）</td>
+<td>金库多签 + 时间锁</td>
+</tr>
+<tr>
+<td><code>BURNER_ROLE</code></td>
+<td>销毁策略与回收销毁</td>
+<td>经济模型委员会</td>
+</tr>
+<tr>
+<td><code>PAUSER_ROLE</code></td>
+<td>紧急暂停</td>
+<td>安全响应多签（可含热钱包）</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_ROLE</code></td>
+<td>黑名单冻结</td>
+<td>合规负责人</td>
+</tr>
+<tr>
+<td><code>FEE_ROLE</code></td>
+<td>手续费与豁免名单</td>
+<td>运营多签</td>
+</tr>
+<tr>
+<td><code>ORACLE_ROLE</code></td>
+<td>上报行业景气指数</td>
+<td>行情预言机 / 数据合作方</td>
+</tr>
+</tbody></table></div>
+<h3 id="8-2-权限移交原则">8.2 权限移交原则</h3>
+<ul>
+<li><strong>部署即移交</strong>：主网部署时可直接通过 <code>MULTISIG</code> 参数将所有角色授予多签钱包，并撤销部署者权限</li>
+<li><strong>最小权限</strong>：每个角色只授予必要的持有者，避免单点控制全部能力</li>
+<li><strong>可审计</strong>：所有授权与撤销动作均产生链上事件</li>
+<li><strong>可撤销</strong>：<code>DEFAULT_ADMIN_ROLE</code> 可随时收回任一角色的授权</li>
+</ul>
+<blockquote>
+<p>项目已在测试网完成完整的权限移交演练：创建多签 → 授予全部七类角色 → 由多签执行批量撤销部署者权限 → 验证部署者调用被合约拒绝。</p>
+</blockquote>
+<h3 id="8-3-治理演进方向">8.3 治理演进方向</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>治理形态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动期</td>
+<td>核心团队多签（3-5 名持有人，阈值 2/3）</td>
+</tr>
+<tr>
+<td>成长期</td>
+<td>多签 + 关键参数时间锁（增发、费率变更需延迟生效）</td>
+</tr>
+<tr>
+<td>成熟期</td>
+<td>引入社区代表进入多签，重大变更经社区讨论</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="9-安全与审计">9. 安全与审计</h2>
+<h3 id="9-1-已实施的安全措施">9.1 已实施的安全措施</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>措施</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基于 OpenZeppelin v5.0.2 标准库</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>链上强制参数上限（硬顶 / 费率 / 销毁率）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>重入防护（<code>ReentrancyGuard</code>）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>溢出防护（Solidity 0.8.24 内建）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>外部调用安全（<code>SafeERC20</code> + 禁止救援本币）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>权限分离为七个角色</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>单元测试（22 项）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>测试网部署与源码验证</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>多签权限移交演练</td>
+<td>✅</td>
+</tr>
+</tbody></table></div>
+<h3 id="9-2-待实施">9.2 待实施</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>措施</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>第三方安全审计</strong></td>
+<td>正式发行（主网）前的必要步骤，由独立机构出具审计报告</td>
+</tr>
+<tr>
+<td><strong>静态分析</strong></td>
+<td>使用 Slither / Aderyn 等工具做自动化漏洞扫描</td>
+</tr>
+<tr>
+<td><strong>形式化验证</strong></td>
+<td>对销毁与费率计算等核心逻辑做数学证明（可选，视预算）</td>
+</tr>
+<tr>
+<td><strong>漏洞赏金计划</strong></td>
+<td>上线后开放，激励白帽发现潜在问题</td>
+</tr>
+<tr>
+<td><strong>跨链桥审计</strong></td>
+<td>跨链组件独立审计（若启用）</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>审计报告将在官网与 GitHub 仓库公开，供社区查验。</p>
+</blockquote>
+<hr>
+<h2 id="10-发展路线图">10. 发展路线图</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>里程碑</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>第一阶段 · 合约与基础设施</strong></td>
+<td>合约开发与单元测试；多链发行方案设计；品牌与官网；测试网部署与源码验证；多签权限移交演练</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td><strong>第二阶段 · 审计与合规</strong></td>
+<td>静态分析自查；第三方合约审计；老挝法律意见书；白皮书定稿</td>
+<td>⏳ 进行中</td>
+</tr>
+<tr>
+<td><strong>第三阶段 · 主网发行</strong></td>
+<td>EVM 主网部署；合约源码开源验证；权限移交主网多签（硬件钱包）；官方公告与用户教育</td>
+<td>⏳ 待启动</td>
+</tr>
+<tr>
+<td><strong>第四阶段 · 流动性建设</strong></td>
+<td>DEX 交易对创建与初始流动性注入；流动性池手续费豁免配置；LP 锁定与公示</td>
+<td>⏳ 待启动</td>
+</tr>
+<tr>
+<td><strong>第五阶段 · 生态落地</strong></td>
+<td>空投与早期用户激励；首批 Club / 演出场景接入；票务与版税模块试运行；Solana / BRC-20 版本发行</td>
+<td>⏳ 待启动</td>
+</tr>
+<tr>
+<td><strong>第六阶段 · 治理成熟</strong></td>
+<td>关键参数时间锁；社区治理机制；第二家交易所合作；跨链桥安全审计与上线</td>
+<td>⏳ 待启动</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>各阶段的<strong>具体时间表</strong>由项目方结合审计与合规进度确认后公布（见附录 D）。</p>
+</blockquote>
+<hr>
+<h2 id="11-合规与风险提示">11. 合规与风险提示</h2>
+<h3 id="11-1-合规框架">11.1 合规框架</h3>
+<p>项目主体设于老挝人民民主共和国（Lao PDR），按当地适用法规开展代币发行与运营。拟遵循的合规路径包括：</p>
+<ul>
+<li>完成主体登记与税务合规流程</li>
+<li>执行 KYC / AML 流程，建立地址黑名单机制</li>
+<li>对合作交易所、场地方与做市方开展尽职调查</li>
+<li>在合约层提供暂停（<code>pause</code>）与冻结（<code>setBlocked</code>）能力，以响应监管要求与司法协助请求</li>
+</ul>
+<blockquote>
+<p><strong>重要</strong>：老挝对数字资产采取「试点 / 监管沙盒 / 授权」的管理思路，代币发行属于受监管活动。本项目的具体发行结构、主体资质与合规路径<strong>必须由具备老挝执业资质的法律专业人士出具正式意见后方可确认</strong>。在获得法律意见书之前，不应进行任何面向公众的募集或销售行为。</p>
+</blockquote>
+<h3 id="11-2-风险提示">11.2 风险提示</h3>
+<p><strong>市场风险</strong>：代币价格受市场供需、行业景气度、宏观经济等多重因素影响，可能出现剧烈波动，甚至归零。</p>
+<p><strong>流动性风险</strong>：代币在交易所上线前无法自由买卖；流动性不足时可能出现无法按预期价格成交的情况。</p>
+<p><strong>技术风险</strong>：尽管采用经过验证的标准库并设置多重防护，智能合约仍可能存在未被发现的安全缺陷。跨链桥组件风险高于单一链合约。</p>
+<p><strong>监管风险</strong>：各国对数字资产的监管政策持续变化，可能对代币的流通、交易与持有产生不利影响。美国、欧盟、中国内地等主要司法辖区对加密资产的定性可能与本项目所在辖区不同。</p>
+<p><strong>治理风险</strong>：多签持有人的密钥若丢失或被盗，可能影响治理能力；因此建议采用硬件钱包、分散存放与阈值签名。</p>
+<p><strong>集中度风险</strong>：创世发行阶段代币集中于少数地址，可能对市场价格产生影响，项目方将通过逐步释放与公开披露降低集中度。</p>
+<p><strong>不可逆性</strong>：智能合约一旦部署到主网即不可修改。所有关键参数必须在部署前最终确认。</p>
+<blockquote>
+<p><strong>LAK 是生态实用型代币，不构成任何证券、股权、债权或收益承诺。</strong> 任何个人或机构在参与前应充分了解上述风险，并根据自身情况独立决策。</p>
+</blockquote>
+<hr>
+<h2 id="12-附录">12. 附录</h2>
+<h3 id="附录-a-已部署合约地址">附录 A · 已部署合约地址</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>网络</th>
+<th>地址</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sepolia 测试网（chainId 11155111）</td>
+<td><code>0x4BFDa740050852c233DBfa0982dC7Ba19C4ffB9D</code></td>
+<td>已部署，源码已验证</td>
+</tr>
+<tr>
+<td>Ethereum 主网</td>
+<td>待定</td>
+<td>未部署</td>
+</tr>
+<tr>
+<td>BNB Chain</td>
+<td>待定</td>
+<td>未部署</td>
+</tr>
+</tbody></table></div>
+<p><strong>测试网多签地址</strong>（权限接管方）：<code>0x61019DaD671064a840666241685E98cd973870D3</code></p>
+<h3 id="附录-b-关键技术参数">附录 B · 关键技术参数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Solidity 版本</td>
+<td>0.8.24</td>
+</tr>
+<tr>
+<td>优化器</td>
+<td>开启，runs = 200</td>
+</tr>
+<tr>
+<td>EVM 版本</td>
+<td>paris</td>
+</tr>
+<tr>
+<td>OpenZeppelin Contracts</td>
+<td>v5.0.2</td>
+</tr>
+<tr>
+<td>硬顶</td>
+<td>21,000,000 × 10¹⁸</td>
+</tr>
+<tr>
+<td>最大手续费</td>
+<td>500 bps（5%）</td>
+</tr>
+<tr>
+<td>最大销毁率</td>
+<td>500 bps（5%）</td>
+</tr>
+<tr>
+<td>指数基准</td>
+<td>1e18（= 1.0）</td>
+</tr>
+<tr>
+<td>音乐指数默认权重</td>
+<td>5000 bps（50%）</td>
+</tr>
+</tbody></table></div>
+<h3 id="附录-c-合约接口速览">附录 C · 合约接口速览</h3>
+<pre><code>// 只读
+name() / symbol() / decimals() / totalSupply() / balanceOf(address)
+allowance(owner, spender) / MAX_SUPPLY() / currentBurnBps() / totalBurned()
+
+// 转账与授权
+transfer(to, amount) / approve(spender, amount) / transferFrom(from, to, amount)
+permit(owner, spender, value, deadline, v, r, s)      // EIP-2612 离线授权
+batchTransfer(address[] recipients, uint256[] amounts) // 批量分发
+
+// 治理（需对应角色）
+mint(to, amount)                         // MINTER_ROLE
+burnFromAccount(account, amount)         // BURNER_ROLE
+pause() / unpause()                      // PAUSER_ROLE
+setBlocked(account, blocked)             // COMPLIANCE_ROLE
+setFeeBps(bps) / setFeeRecipient(addr)   // FEE_ROLE
+setFeeExempt(account, exempt)            // FEE_ROLE
+setIndustryIndex(ent, music)             // ORACLE_ROLE
+setBurnPolicy(base, sens, max, weight, enabled)  // BURNER_ROLE
+rescueToken(token, to, amount)           // DEFAULT_ADMIN_ROLE
+</code></pre>
+<h3 id="附录-d-待确认事项">附录 D · 待确认事项</h3>
+<p>以下内容需由项目方与专业机构最终确认后写入正式版本：</p>
+<ol>
+<li><strong>法律意见书</strong>：老挝执业的律师事务所出具的书面意见（发行结构、主体资质、税务安排）</li>
+<li><strong>审计报告</strong>：第三方安全机构的合约审计结论与公开链接</li>
+<li><strong>团队信息</strong>：核心成员背景、顾问名单、开发团队规模</li>
+<li><strong>主体信息</strong>：老挝注册主体全称、注册编号、注册地</li>
+<li><strong>解锁细则</strong>：团队份额的锁仓期（cliff）与线性释放规则</li>
+<li><strong>路线图时间</strong>：各阶段的绝对时间表（月 / 季度）</li>
+<li><strong>交易所计划</strong>：首发 DEX 选择、是否申请 CEX 上市</li>
+<li><strong>流动性规模</strong>：初始流动性注入的资金规模与 LP 锁定周期</li>
+<li><strong>空投规则</strong>：空投对象、资格判定、防女巫机制与领取方式</li>
+<li><strong>联系方式</strong>：官方公告渠道、社群入口、媒体联络方式</li>
+</ol>
+<h3 id="附录-e-免责声明">附录 E · 免责声明</h3>
+<p>本文档不构成对任何司法辖区内任何人的投资建议、证券要约或要约邀请。文中所述技术方案与路线图可能随市场环境、监管政策与技术条件的变化而调整，项目方保留修改权利，重大变更将通过官方渠道公告。</p>
+<p>数字资产投资具有极高风险，可能导致本金全部损失。请在参与前咨询独立的财务、法律与税务顾问。</p>
+<hr>
+<p><em>文档版本 v1.0 草案 · 2026 年 9 月 · LAKBTC.com</em></p>
+
+  </article>
+  <p class="doc-foot">本文档不构成投资建议、证券要约或收益承诺；请遵守所在司法辖区法律法规。</p>
+</main>
+
+<footer class="doc-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+        <strong>LAK</strong>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;margin:0">本文档不构成投资建议、证券要约或收益承诺；请遵守所在司法辖区法律法规。</p>
+    </div>
+    <div>
+      <h4>Documents</h4>
+      <ul>
+        <li><a href="whitepaper.html">白皮书</a></li>
+        <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">LAK © 2026 · MIT License · LAKBTC.com</div>
+</footer>
+
+</body>
+</html>

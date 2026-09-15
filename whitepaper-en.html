@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LAK Whitepaper · Entertainment & Electronic Music Ecosystem Token · LAKBTC.com</title>
+<meta name="description" content="LAK whitepaper: a decentralized utility token for the global entertainment, electronic music and club ecosystem. Fixed cap of 21,000,000, market-linked burn, multi-chain issuance (EVM / Solana / BRC-20) and multi-role governance." />
+<link rel="icon" href="assets/img/lak-logo.svg" />
+<link rel="stylesheet" href="assets/css/style.css?v=2" />
+<link rel="stylesheet" href="assets/css/doc.css?v=1" />
+</head>
+<body class="doc-page">
+
+<div class="notice"><span><b>LAK Whitepaper v1.0 Draft</b> · Fixed cap 21,000,000 · Multi-chain · Open-source and verifiable</span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+      <div>
+        <strong>LAK</strong>
+        <em>LAKBTC.COM · Entertainment / Electronic Music / Club</em>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html#econ">Tokenomics</a>
+      <a href="index.html#eco">Ecosystem</a>
+      <a href="index.html#chain">Multi-chain</a>
+      <a href="index.html#app">On-chain</a>
+      <a class="on" href="whitepaper-en.html">Whitepaper EN</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html">Home</a>
+  </div>
+</header>
+
+<main class="doc">
+  <article class="doc-body">
+<h1>LAK Whitepaper</h1>
+<p><strong>A decentralized utility token for the global entertainment, electronic music and club ecosystem</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Token name</td>
+<td>LAK</td>
+</tr>
+<tr>
+<td>Symbol</td>
+<td>LAK</td>
+</tr>
+<tr>
+<td>Brand domain</td>
+<td>LAKBTC.com</td>
+</tr>
+<tr>
+<td>Standards</td>
+<td>ERC-20 + EIP-2612 Permit (all EVM chains); SPL Token-2022 (Solana); BRC-20 (Bitcoin)</td>
+</tr>
+<tr>
+<td>Fixed hard cap</td>
+<td>21,000,000 LAK</td>
+</tr>
+<tr>
+<td>Document version</td>
+<td>v1.0 Draft</td>
+</tr>
+<tr>
+<td>Last updated</td>
+<td>September 2026</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Disclaimer</strong>: This document is provided for technical and ecosystem description purposes only. It does not constitute investment advice, an offer of securities, a promise of returns, or legal advice. LAK is an ecosystem utility token; it does not represent equity, dividend rights, or any form of investment return. Participants must assess risks independently and comply with the laws and regulations of their own jurisdiction. Appendix D lists the items that must be finalised by the project team and professional advisors.</p>
+</blockquote>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-executive-summary">Executive Summary</a></li>
+<li><a href="#2-industry-background-and-problems">Industry Background and Problems</a></li>
+<li><a href="#3-the-lak-solution">The LAK Solution</a></li>
+<li><a href="#4-tokenomics">Tokenomics</a></li>
+<li><a href="#5-technical-architecture">Technical Architecture</a></li>
+<li><a href="#6-multi-chain-issuance-matrix">Multi-Chain Issuance Matrix</a></li>
+<li><a href="#7-ecosystem-use-cases">Ecosystem Use Cases</a></li>
+<li><a href="#8-governance-and-permission-model">Governance and Permission Model</a></li>
+<li><a href="#9-security-and-audit">Security and Audit</a></li>
+<li><a href="#10-roadmap">Roadmap</a></li>
+<li><a href="#11-compliance-and-risk-disclosure">Compliance and Risk Disclosure</a></li>
+<li><a href="#12-appendices">Appendices</a></li>
+</ol>
+<hr>
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+<p><strong>LAK</strong> is a decentralized utility token built for the global entertainment industry, the electronic music sector, and club venues. Its design draws on the defining characteristics of three major public blockchains:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Core idea borrowed</th>
+<th>LAK implementation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bitcoin</strong></td>
+<td>Scarce issuance, fixed ceiling</td>
+<td>Hard cap of 21,000,000 LAK enforced as a contract constant; any mint that would exceed the cap reverts on-chain</td>
+</tr>
+<tr>
+<td><strong>Ethereum</strong></td>
+<td>Standardisation and composability</td>
+<td>ERC-20 + EIP-2612 Permit; deployable on any EVM-compatible chain and natively interoperable with mainstream wallets, exchanges and DeFi protocols</td>
+</tr>
+<tr>
+<td><strong>Solana</strong></td>
+<td>Low-friction, high-throughput experience</td>
+<td>Batch distribution (hundreds of recipients settled in a single transaction) and offline authorisation, sharply reducing friction for frequent small payments</td>
+</tr>
+</tbody></table></div>
+<p>LAK does not aim to be another general-purpose blockchain. It aims to provide the entertainment industry with a <strong>settlement, incentive and audit layer</strong> — so that ticketing, music royalties, club memberships, fan tipping and venue settlement all run on one shared on-chain standard.</p>
+<p><strong>Key characteristics at a glance</strong></p>
+<ul>
+<li><strong>Fixed hard cap</strong> — The 21,000,000 ceiling is a contract constant; any mint exceeding it reverts</li>
+<li><strong>Market-linked deflation</strong> — The burn rate is tied to entertainment and electronic music industry indices: the hotter the industry, the stronger the burn, capped at 5%</li>
+<li><strong>Zero fee by default</strong> — Transfer fee defaults to 0, can be enabled by governance, capped at 5%</li>
+<li><strong>Seven-role permission governance</strong> — Built on OpenZeppelin <code>AccessControl</code>; every role can be handed over to a multisig wallet</li>
+<li><strong>Three chains in parallel</strong> — EVM, Solana SPL and Bitcoin BRC-20, with a lock/mint mechanism keeping total circulating supply constant</li>
+<li><strong>Open source and verifiable</strong> — Contracts are deployed with source code verified on a public block explorer; anyone can audit them independently</li>
+</ul>
+<hr>
+<h2 id="2-industry-background-and-problems">2. Industry Background and Problems</h2>
+<p>The global entertainment and electronic music industry is vast, yet value transfer still suffers from well-known frictions:</p>
+<h3 id="2-1-long-settlement-cycles-and-many-intermediaries">2.1 Long settlement cycles and many intermediaries</h3>
+<p>Revenue from a music festival typically flows through organiser → promoter → artist agency → artist → venue. Cross-border settlement can take weeks, and every layer adds fees and foreign-exchange losses.</p>
+<h3 id="2-2-opaque-royalty-distribution">2.2 Opaque royalty distribution</h3>
+<p>Streaming and performance royalties for electronic music artists depend on centralised collecting societies. Creators cannot readily verify the origin and calculation of each payment in real time.</p>
+<h3 id="2-3-no-programmable-relationship-between-clubs-and-audiences">2.3 No programmable relationship between clubs and audiences</h3>
+<p>Club membership programmes are typically siloed per venue, and membership benefits cannot circulate across venues. Fan support (tipping, cheer campaigns) also lacks a cumulative, verifiable record.</p>
+<h3 id="2-4-high-barriers-in-cross-border-payments">2.4 High barriers in cross-border payments</h3>
+<p>Entertainment is inherently cross-border — touring, international collaborations, overseas fans — yet traditional payment rails are poorly suited to small, high-frequency flows.</p>
+<h3 id="2-5-existing-token-designs-misaligned-with-entertainment-use-cases">2.5 Existing token designs misaligned with entertainment use cases</h3>
+<p>Many tokens in the market either lack stable settlement capability or leave compliance and risk controls unaddressed, making them hard to integrate with real commercial scenarios that require KYC/AML and regulatory responsiveness.</p>
+<hr>
+<h2 id="3-the-lak-solution">3. The LAK Solution</h2>
+<p>LAK addresses these issues through a three-layer structure: standard contracts, multi-chain issuance, and scenario-specific distribution tools.</p>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│  Application : ticketing / royalties / membership /  │
+│                tipping / venue settlement            │
+├─────────────────────────────────────────────────────┤
+│  Tooling     : batch distribution · Permit offline   │
+│                authorisation · wallet integration    │
+├─────────────────────────────────────────────────────┤
+│  Contracts   : ERC-20 + Permit + Pausable +          │
+│                blocklist + market-linked burn        │
+├─────────────────────────────────────────────────────┤
+│  Issuance    : all EVM chains · Solana SPL · BRC-20  │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>How the design maps to industry problems:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Industry problem</th>
+<th>LAK response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Many settlement layers, long cycles</td>
+<td><code>batchTransfer</code> settles many recipients in one transaction; performance splits arrive in real time</td>
+</tr>
+<tr>
+<td>Opaque royalties</td>
+<td>Every distribution leaves an on-chain trace; amounts, addresses and timestamps are publicly verifiable</td>
+</tr>
+<tr>
+<td>Siloed membership benefits</td>
+<td>Holding the token <em>is</em> the membership credential; a single address can carry benefits across venues and cities</td>
+</tr>
+<tr>
+<td>High friction on small payments</td>
+<td>EIP-2612 Permit removes the separate gas-paying approve step, and the fee defaults to zero</td>
+</tr>
+<tr>
+<td>Compliance requirements</td>
+<td>Built-in <code>pause</code> (emergency stop) and <code>setBlocked</code> (address freeze) capabilities that support KYC/AML procedures</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-tokenomics">4. Tokenomics</h2>
+<h3 id="4-1-base-parameters">4.1 Base parameters</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Name / Symbol</td>
+<td>LAK / LAK</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Decimals</td>
+<td>18</td>
+<td>Consistent with the ETH ecosystem</td>
+</tr>
+<tr>
+<td>Hard cap (MAX_SUPPLY)</td>
+<td>21,000,000 LAK</td>
+<td>Contract constant, immutable</td>
+</tr>
+<tr>
+<td>Genesis supply</td>
+<td>6,300,000 LAK (30%)</td>
+<td>Minted at deployment; the remainder is released by governance over time</td>
+</tr>
+<tr>
+<td>Transfer fee</td>
+<td>Default 0, max 5%</td>
+<td>Configured by <code>FEE_ROLE</code></td>
+</tr>
+<tr>
+<td>Burn rate</td>
+<td>Default 0, max 5%</td>
+<td>Configured by <code>BURNER_ROLE</code>, may adjust automatically with market indices</td>
+</tr>
+</tbody></table></div>
+<h3 id="4-2-allocation">4.2 Allocation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Share</th>
+<th>Amount (LAK)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ecosystem and performance incentives</td>
+<td>35%</td>
+<td>7,350,000</td>
+<td>Festival, DJ and fan-mission rewards</td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>25%</td>
+<td>5,250,000</td>
+<td>DEX / CEX market making; ensures tradability</td>
+</tr>
+<tr>
+<td>Clubs and venues</td>
+<td>15%</td>
+<td>3,150,000</td>
+<td>Club membership programmes and ticketing settlement</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>15%</td>
+<td>3,150,000</td>
+<td>Linear vesting over 4 years</td>
+</tr>
+<tr>
+<td>Treasury and airdrop</td>
+<td>10%</td>
+<td>2,100,000</td>
+<td>Multisig custody + early-user airdrop</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>The allocation sums to 100% of the 21,000,000 hard cap. Everything beyond the 30% genesis supply is released from the treasury multisig according to the roadmap, and every release leaves an on-chain record.</p>
+</blockquote>
+<h3 id="4-3-market-linked-burn-mechanism">4.3 Market-linked burn mechanism</h3>
+<p>LAK&#39;s deflation model is not a fixed rule; it is tied to the health of the entertainment industry:</p>
+<pre><code>burnRate = baseBurnBps + weightedIndexDeviation × burnSensitivity      (capped at 5%)
+weightedIndexDeviation = entDeviation × (1 − musicWeight) + musicDeviation × musicWeight
+indexDeviation = max(0, (industryIndex − target) / target)
+</code></pre>
+<ul>
+<li><strong>Index source</strong>: reported by <code>ORACLE_ROLE</code>; a value of <code>1e18</code> represents the baseline 1.0</li>
+<li><strong>Default weighting</strong>: electronic music / club index 50%, broader entertainment index 50%</li>
+<li><strong>Hard cap</strong>: regardless of index movement, the burn rate can never exceed <code>maxBurnBps</code> (≤5%)</li>
+<li><strong>Trigger conditions</strong>: applies only to actual transfers; minting, burning, fee-exempt addresses and zero-fee scenarios do not incur burns</li>
+</ul>
+<p><strong>Worked example</strong>: with an entertainment index of 1.15 (+15%) and a music index of 1.08 (+8%), a 50% music weighting yields a weighted deviation of roughly 11.5%. With sensitivity set to 100 (1% deviation → 1 basis point), a base burn of 50 bps plus roughly 115 bps of increment produces a final burn rate of about 165 bps (1.65%).</p>
+<h3 id="4-4-fee-model">4.4 Fee model</h3>
+<ul>
+<li><strong>Zero fee by default</strong>, suited to everyday payments and performance settlement</li>
+<li>Can be enabled by <code>FEE_ROLE</code> when needed, capped at 5%; fees accrue to <code>feeRecipient</code> (recommended: the treasury multisig)</li>
+<li>Fee-exemption list: liquidity pools, treasury and club settlement accounts can be exempted to avoid market-making drag and internal transfer leakage</li>
+<li><strong>Calculation order</strong>: burn is deducted first, the fee is computed on the post-burn amount, and the net amount is credited last — so the amount a user actually receives is transparent and predictable</li>
+</ul>
+<h3 id="4-5-transfer-settlement-flow">4.5 Transfer settlement flow</h3>
+<pre><code>Transfer request
+   │
+   ├─ ① Blocklist check (sender / recipient) ── revert if matched
+   │
+   ├─ ② Market-linked burn: value × currentBurnBps()  → to address(0), total supply falls
+   │
+   ├─ ③ Fee: (value − burn) × feeBps  → to feeRecipient
+   │
+   └─ ④ Net credit: value − burn − fee
+</code></pre>
+<hr>
+<h2 id="5-technical-architecture">5. Technical Architecture</h2>
+<h3 id="5-1-contract-composition">5.1 Contract composition</h3>
+<p>The LAK contract is built on OpenZeppelin Contracts v5.0.2 and composes the following standard modules:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ERC20</code></td>
+<td>Standard transfers, approvals, balance queries</td>
+</tr>
+<tr>
+<td><code>ERC20Permit</code></td>
+<td>EIP-2612 off-chain signed approvals (gasless approve)</td>
+</tr>
+<tr>
+<td><code>ERC20Burnable</code></td>
+<td>Holder-initiated burning</td>
+</tr>
+<tr>
+<td><code>ERC20Pausable</code></td>
+<td>Emergency halt of all transfers</td>
+</tr>
+<tr>
+<td><code>AccessControl</code></td>
+<td>Seven-role permission governance</td>
+</tr>
+<tr>
+<td><code>ReentrancyGuard</code></td>
+<td>Reentrancy protection (batch transfer, token rescue)</td>
+</tr>
+<tr>
+<td><code>SafeERC20</code></td>
+<td>Safe external token calls (token rescue)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Compiler settings</strong>: Solidity <code>0.8.24</code>, optimiser enabled (runs = 200), EVM version <code>paris</code>.</p>
+<h3 id="5-2-core-capabilities">5.2 Core capabilities</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Function</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mint (capped by hard limit)</td>
+<td><code>mint(to, amount)</code></td>
+<td><code>MINTER_ROLE</code></td>
+</tr>
+<tr>
+<td>Buy-back / recovery burn</td>
+<td><code>burnFromAccount(account, amount)</code></td>
+<td><code>BURNER_ROLE</code></td>
+</tr>
+<tr>
+<td>Emergency pause / resume</td>
+<td><code>pause()</code> / <code>unpause()</code></td>
+<td><code>PAUSER_ROLE</code></td>
+</tr>
+<tr>
+<td>Address freeze</td>
+<td><code>setBlocked(account, bool)</code></td>
+<td><code>COMPLIANCE_ROLE</code></td>
+</tr>
+<tr>
+<td>Fee configuration</td>
+<td><code>setFeeBps</code> / <code>setFeeRecipient</code> / <code>setFeeExempt</code></td>
+<td><code>FEE_ROLE</code></td>
+</tr>
+<tr>
+<td>Industry index reporting</td>
+<td><code>setIndustryIndex(entertainment, music)</code></td>
+<td><code>ORACLE_ROLE</code></td>
+</tr>
+<tr>
+<td>Burn policy configuration</td>
+<td><code>setBurnPolicy(base, sensitivity, max, weight, enabled)</code></td>
+<td><code>BURNER_ROLE</code></td>
+</tr>
+<tr>
+<td>Batch distribution</td>
+<td><code>batchTransfer(recipients[], amounts[])</code></td>
+<td>Any holder</td>
+</tr>
+<tr>
+<td>Token rescue</td>
+<td><code>rescueToken(token, to, amount)</code></td>
+<td><code>DEFAULT_ADMIN_ROLE</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="5-3-security-design-highlights">5.3 Security design highlights</h3>
+<p><strong>On-chain hard limits, not trust</strong></p>
+<ul>
+<li>The hard cap <code>MAX_SUPPLY</code>, fee ceiling <code>MAX_FEE_BPS</code> and burn ceiling <code>MAX_BURN_BPS</code> are all contract constants</li>
+<li>Any operation exceeding a limit reverts at the contract level, rather than relying on governance self-restraint</li>
+<li><code>setBurnPolicy</code> adds further checks: base burn cannot exceed the ceiling, and the weight cannot exceed 100%</li>
+</ul>
+<p><strong>A single settlement entry point</strong></p>
+<p>All balance changes converge on the <code>_update</code> hook (the unified entry point in OpenZeppelin v5), guaranteeing that the ordering of blocklist checks, burning and fee charging is identical across <strong>every</strong> transfer path — there is no bypass channel.</p>
+<p><strong>External call safety</strong></p>
+<p>The token rescue function is only permitted to operate on ERC-20 tokens <strong>other than LAK itself</strong> (an explicit <code>token != address(this)</code> check), eliminating any possibility of an administrator draining the native token through the rescue path; it also uses <code>SafeERC20</code> and <code>nonReentrant</code>.</p>
+<p><strong>Complete event logging</strong></p>
+<p>Events such as <code>FeeUpdated</code>, <code>AddressBlocked</code>, <code>IndustryIndexUpdated</code>, <code>BurnPolicyUpdated</code>, <code>BurnFromAccount</code> and <code>TokensRescued</code> cover every governance action and can be tracked in real time by block explorers and third-party monitoring.</p>
+<p><strong>Test coverage</strong></p>
+<p>The project includes 22 unit tests covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer and permission boundaries. <strong>Passing tests are not a security guarantee</strong> — a third-party audit is required before mainnet issuance (see Section 9).</p>
+<hr>
+<h2 id="6-multi-chain-issuance-matrix">6. Multi-Chain Issuance Matrix</h2>
+<p>LAK follows a &quot;one economic model, three technical routes&quot; strategy:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Technical approach</th>
+<th>Decimals</th>
+<th>Supply cap</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>All EVM chains</strong></td>
+<td>ERC-20 + Permit contract</td>
+<td>18</td>
+<td>21,000,000</td>
+<td>Deployed on testnet (Sepolia) with verified source</td>
+</tr>
+<tr>
+<td><strong>Solana</strong></td>
+<td>SPL Token-2022</td>
+<td>9</td>
+<td>21,000,000</td>
+<td>Issuance tooling and documentation ready</td>
+</tr>
+<tr>
+<td><strong>Bitcoin</strong></td>
+<td>BRC-20 inscription</td>
+<td>18 (BRC-20 spec)</td>
+<td>21,000,000</td>
+<td>Inscription JSON prepared</td>
+</tr>
+</tbody></table></div>
+<p><strong>Cross-chain consistency principle</strong></p>
+<p>A <strong>lock — mint / burn — unlock</strong> mechanism links the three chains:</p>
+<ul>
+<li>When tokens are locked on the native chain (EVM), an equal amount is minted on the target chain</li>
+<li>When tokens are burned on the target chain, an equal amount is unlocked on the native chain</li>
+<li>At any moment, the <strong>sum of circulating supply across all three chains never exceeds the 21,000,000 hard cap</strong></li>
+</ul>
+<blockquote>
+<p>The bridge contracts and their verification mechanisms require an independent audit before launch. This is the highest-risk component of the entire design.</p>
+</blockquote>
+<hr>
+<h2 id="7-ecosystem-use-cases">7. Ecosystem Use Cases</h2>
+<h3 id="7-1-ticketing-and-nft-tickets">7.1 Ticketing and NFT tickets</h3>
+<p>Concert tickets become on-chain assets with identity binding, transferability and secondary-market royalty flow-back. Organisers can distribute benefits or process refunds to thousands of ticket holders in a single <code>batchTransfer</code> call.</p>
+<h3 id="7-2-royalty-distribution-for-electronic-music-artists">7.2 Royalty distribution for electronic music artists</h3>
+<p>Streaming and performance revenue is distributed automatically according to pre-set on-chain shares. Creators can query the source address and amount of every payment in real time, and the distribution rules are publicly verifiable.</p>
+<h3 id="7-3-club-membership-programmes">7.3 Club membership programmes</h3>
+<p>Token holdings map directly to benefits such as table reservations, beverage discounts and priority access to events. Because the membership credential is an on-chain address, benefits can circulate across venues and cities, forming an alliance-style membership network.</p>
+<h3 id="7-4-fan-tipping-and-support">7.4 Fan tipping and support</h3>
+<p>EIP-2612 Permit lets small tips skip the separate approve transaction — one signature completes the authorisation. Combined with a default zero fee, this substantially lowers the cost of high-frequency micro-payments.</p>
+<h3 id="7-5-performance-and-venue-settlement">7.5 Performance and venue settlement</h3>
+<p>Revenue splits among organisers, venues, artists and suppliers can be settled in a single batch transfer, with the on-chain record serving as the settlement receipt.</p>
+<hr>
+<h2 id="8-governance-and-permission-model">8. Governance and Permission Model</h2>
+<h3 id="8-1-seven-role-permission-matrix">8.1 Seven-role permission matrix</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+<th>Recommended holder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DEFAULT_ADMIN_ROLE</code></td>
+<td>Role management, asset rescue</td>
+<td>Gnosis Safe multisig (≥2/3)</td>
+</tr>
+<tr>
+<td><code>MINTER_ROLE</code></td>
+<td>Minting (capped by hard limit)</td>
+<td>Treasury multisig + timelock</td>
+</tr>
+<tr>
+<td><code>BURNER_ROLE</code></td>
+<td>Burn policy and recovery burns</td>
+<td>Economics committee</td>
+</tr>
+<tr>
+<td><code>PAUSER_ROLE</code></td>
+<td>Emergency pause</td>
+<td>Security-response multisig (may include a hot wallet)</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_ROLE</code></td>
+<td>Blocklist freezing</td>
+<td>Compliance officer</td>
+</tr>
+<tr>
+<td><code>FEE_ROLE</code></td>
+<td>Fees and exemption list</td>
+<td>Operations multisig</td>
+</tr>
+<tr>
+<td><code>ORACLE_ROLE</code></td>
+<td>Industry index reporting</td>
+<td>Market data oracle / data partner</td>
+</tr>
+</tbody></table></div>
+<h3 id="8-2-principles-of-permission-handover">8.2 Principles of permission handover</h3>
+<ul>
+<li><strong>Hand over at deployment</strong> — On mainnet, the <code>MULTISIG</code> parameter grants all roles to the multisig wallet and revokes the deployer&#39;s permissions directly</li>
+<li><strong>Least privilege</strong> — Each role goes only to the holders that genuinely need it; avoid a single point of control over all capabilities</li>
+<li><strong>Auditable</strong> — Every grant and revoke emits an on-chain event</li>
+<li><strong>Revocable</strong> — <code>DEFAULT_ADMIN_ROLE</code> can revoke any role at any time</li>
+</ul>
+<blockquote>
+<p>The project has completed a full permission-handover drill on testnet: create a multisig → grant all seven roles → have the multisig batch-revoke the deployer&#39;s permissions → confirm that the deployer&#39;s calls are rejected by the contract.</p>
+</blockquote>
+<h3 id="8-3-governance-evolution">8.3 Governance evolution</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Governance form</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Launch</td>
+<td>Core-team multisig (3–5 holders, threshold 2/3)</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Multisig + timelock on critical parameters (minting, fee changes take effect after a delay)</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>Community representatives join the multisig; major changes go through community discussion</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="9-security-and-audit">9. Security and Audit</h2>
+<h3 id="9-1-measures-already-in-place">9.1 Measures already in place</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Built on OpenZeppelin v5.0.2 standard library</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>On-chain enforced parameter ceilings (cap / fee / burn)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Reentrancy protection (<code>ReentrancyGuard</code>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Overflow protection (built into Solidity 0.8.24)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>External call safety (<code>SafeERC20</code> + native token rescue prohibited)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Permissions separated into seven roles</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Unit tests (22 cases)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Testnet deployment with verified source code</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Multisig permission-handover drill</td>
+<td>✅</td>
+</tr>
+</tbody></table></div>
+<h3 id="9-2-outstanding">9.2 Outstanding</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Third-party security audit</strong></td>
+<td>A prerequisite for mainnet issuance; an independent firm issues the audit report</td>
+</tr>
+<tr>
+<td><strong>Static analysis</strong></td>
+<td>Automated vulnerability scanning with tools such as Slither / Aderyn</td>
+</tr>
+<tr>
+<td><strong>Formal verification</strong></td>
+<td>Mathematical proof of core logic such as burn and fee calculations (optional, budget-dependent)</td>
+</tr>
+<tr>
+<td><strong>Bug bounty programme</strong></td>
+<td>Opened after launch to incentivise white-hat discovery</td>
+</tr>
+<tr>
+<td><strong>Bridge audit</strong></td>
+<td>Independent audit of the cross-chain component (if enabled)</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>Audit reports will be published on the official website and the GitHub repository for community verification.</p>
+</blockquote>
+<hr>
+<h2 id="10-roadmap">10. Roadmap</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Milestones</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Phase 1 · Contracts and infrastructure</strong></td>
+<td>Contract development and unit tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill</td>
+<td>✅ Complete</td>
+</tr>
+<tr>
+<td><strong>Phase 2 · Audit and compliance</strong></td>
+<td>Static-analysis self-check; third-party contract audit; Laos legal opinion; final whitepaper</td>
+<td>⏳ In progress</td>
+</tr>
+<tr>
+<td><strong>Phase 3 · Mainnet issuance</strong></td>
+<td>EVM mainnet deployment; source verification; permission handover to mainnet multisig (hardware wallets); public announcement and user education</td>
+<td>⏳ Pending</td>
+</tr>
+<tr>
+<td><strong>Phase 4 · Liquidity</strong></td>
+<td>DEX pair creation and initial liquidity; fee exemption for the pool; LP locking and disclosure</td>
+<td>⏳ Pending</td>
+</tr>
+<tr>
+<td><strong>Phase 5 · Ecosystem rollout</strong></td>
+<td>Airdrop and early-user incentives; first club / live-event integrations; ticketing and royalty modules in pilot; Solana / BRC-20 issuance</td>
+<td>⏳ Pending</td>
+</tr>
+<tr>
+<td><strong>Phase 6 · Governance maturity</strong></td>
+<td>Timelock on critical parameters; community governance; second exchange partnership; bridge audit and launch</td>
+<td>⏳ Pending</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>The <strong>absolute schedule</strong> for each phase will be published once the audit and compliance timeline is confirmed (see Appendix D).</p>
+</blockquote>
+<hr>
+<h2 id="11-compliance-and-risk-disclosure">11. Compliance and Risk Disclosure</h2>
+<h3 id="11-1-compliance-framework">11.1 Compliance framework</h3>
+<p>The project entity is established in the Lao People&#39;s Democratic Republic (Lao PDR) and conducts issuance and operations in accordance with applicable local regulations. The intended compliance path includes:</p>
+<ul>
+<li>Completing entity registration and tax-compliance procedures</li>
+<li>Implementing KYC / AML procedures and an address blocklist mechanism</li>
+<li>Conducting due diligence on partner exchanges, venues and market makers</li>
+<li>Providing contract-level <code>pause</code> and <code>setBlocked</code> capabilities to respond to regulatory requirements and judicial assistance requests</li>
+</ul>
+<blockquote>
+<p><strong>Important</strong>: Laos approaches digital assets through a pilot / regulatory sandbox / licensing framework, and token issuance is a regulated activity. The specific issuance structure, entity qualifications and compliance path for this project <strong>must be confirmed only after a legal opinion is issued by a professional qualified to practise law in Laos</strong>. Until that legal opinion is obtained, no public offering or sale should be conducted.</p>
+</blockquote>
+<h3 id="11-2-risk-disclosure">11.2 Risk disclosure</h3>
+<p><strong>Market risk</strong> — Token prices are affected by supply and demand, industry conditions and macroeconomic factors; they may fluctuate sharply or fall to zero.</p>
+<p><strong>Liquidity risk</strong> — Until the token is listed, it cannot be freely traded; insufficient liquidity may make it impossible to execute at an expected price.</p>
+<p><strong>Technical risk</strong> — Although the project uses a well-audited standard library and multiple safeguards, smart contracts may still contain undiscovered defects. Cross-chain bridge components carry higher risk than single-chain contracts.</p>
+<p><strong>Regulatory risk</strong> — Digital-asset regulation continues to evolve across jurisdictions and may adversely affect the circulation, trading and holding of the token. The classification of crypto assets in major jurisdictions such as the United States, the European Union and mainland China may differ from that in the project&#39;s own jurisdiction.</p>
+<p><strong>Governance risk</strong> — If multisig holders&#39; keys are lost or stolen, governance capability may be impaired; hardware wallets, geographically distributed storage and threshold signing are therefore recommended.</p>
+<p><strong>Concentration risk</strong> — During the genesis phase, tokens are concentrated in a small number of addresses, which may influence market price. The project will reduce concentration through staged release and public disclosure.</p>
+<p><strong>Immutability</strong> — Once a smart contract is deployed to mainnet it cannot be modified. All critical parameters must be finalised before deployment.</p>
+<blockquote>
+<p><strong>LAK is an ecosystem utility token and does not constitute any security, equity, debt instrument, or promise of return.</strong> Any individual or institution should fully understand the risks above and make an independent decision before participating.</p>
+</blockquote>
+<hr>
+<h2 id="12-appendices">12. Appendices</h2>
+<h3 id="appendix-a-deployed-contract-addresses">Appendix A · Deployed contract addresses</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Network</th>
+<th>Address</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sepolia testnet (chainId 11155111)</td>
+<td><code>0x4BFDa740050852c233DBfa0982dC7Ba19C4ffB9D</code></td>
+<td>Deployed, source verified</td>
+</tr>
+<tr>
+<td>Ethereum mainnet</td>
+<td>TBD</td>
+<td>Not deployed</td>
+</tr>
+<tr>
+<td>BNB Chain</td>
+<td>TBD</td>
+<td>Not deployed</td>
+</tr>
+</tbody></table></div>
+<p><strong>Testnet multisig address</strong> (permission holder): <code>0x61019DaD671064a840666241685E98cd973870D3</code></p>
+<h3 id="appendix-b-key-technical-parameters">Appendix B · Key technical parameters</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Solidity version</td>
+<td>0.8.24</td>
+</tr>
+<tr>
+<td>Optimiser</td>
+<td>Enabled, runs = 200</td>
+</tr>
+<tr>
+<td>EVM version</td>
+<td>paris</td>
+</tr>
+<tr>
+<td>OpenZeppelin Contracts</td>
+<td>v5.0.2</td>
+</tr>
+<tr>
+<td>Hard cap</td>
+<td>21,000,000 × 10¹⁸</td>
+</tr>
+<tr>
+<td>Maximum fee</td>
+<td>500 bps (5%)</td>
+</tr>
+<tr>
+<td>Maximum burn rate</td>
+<td>500 bps (5%)</td>
+</tr>
+<tr>
+<td>Index baseline</td>
+<td>1e18 (= 1.0)</td>
+</tr>
+<tr>
+<td>Default music index weight</td>
+<td>5000 bps (50%)</td>
+</tr>
+</tbody></table></div>
+<h3 id="appendix-c-contract-interface-reference">Appendix C · Contract interface reference</h3>
+<pre><code>// Read-only
+name() / symbol() / decimals() / totalSupply() / balanceOf(address)
+allowance(owner, spender) / MAX_SUPPLY() / currentBurnBps() / totalBurned()
+
+// Transfers and approvals
+transfer(to, amount) / approve(spender, amount) / transferFrom(from, to, amount)
+permit(owner, spender, value, deadline, v, r, s)       // EIP-2612 off-chain approval
+batchTransfer(address[] recipients, uint256[] amounts)  // batch distribution
+
+// Governance (role-gated)
+mint(to, amount)                          // MINTER_ROLE
+burnFromAccount(account, amount)          // BURNER_ROLE
+pause() / unpause()                       // PAUSER_ROLE
+setBlocked(account, blocked)              // COMPLIANCE_ROLE
+setFeeBps(bps) / setFeeRecipient(addr)    // FEE_ROLE
+setFeeExempt(account, exempt)             // FEE_ROLE
+setIndustryIndex(ent, music)              // ORACLE_ROLE
+setBurnPolicy(base, sens, max, weight, enabled)   // BURNER_ROLE
+rescueToken(token, to, amount)            // DEFAULT_ADMIN_ROLE
+</code></pre>
+<h3 id="appendix-d-items-to-be-confirmed">Appendix D · Items to be confirmed</h3>
+<p>The following must be finalised by the project team together with professional advisors before the official version is published:</p>
+<ol>
+<li><strong>Legal opinion</strong> — A written opinion from a law firm qualified to practise in Laos (issuance structure, entity qualifications, tax arrangements)</li>
+<li><strong>Audit report</strong> — Third-party smart-contract audit findings and a public link</li>
+<li><strong>Team information</strong> — Core members, advisors, engineering team size</li>
+<li><strong>Entity details</strong> — Registered name, registration number and registered address in Laos</li>
+<li><strong>Vesting details</strong> — Cliff period (if any) and linear-release schedule for the team allocation</li>
+<li><strong>Roadmap timing</strong> — Absolute schedule (month / quarter) for each phase</li>
+<li><strong>Exchange plan</strong> — Initial DEX choice and whether to pursue CEX listings</li>
+<li><strong>Liquidity size</strong> — Amount of capital for initial liquidity and the LP lock-up period</li>
+<li><strong>Airdrop rules</strong> — Eligibility, qualification criteria, anti-Sybil mechanism and claim method</li>
+<li><strong>Contact channels</strong> — Official announcement channel, community entry points, media contact</li>
+</ol>
+<h3 id="appendix-e-legal-notice">Appendix E · Legal notice</h3>
+<p>This document does not constitute investment advice, an offer of securities, or a solicitation of an offer in any jurisdiction to any person. The technical plans and roadmap described may change with market conditions, regulatory policy and technical constraints; the project reserves the right to make revisions, and material changes will be announced through official channels.</p>
+<p>Investing in digital assets carries extremely high risk and may result in the total loss of your capital. Please consult independent financial, legal and tax advisors before participating.</p>
+<hr>
+<p><em>Document version v1.0 Draft · September 2026 · LAKBTC.com</em></p>
+
+  </article>
+  <p class="doc-foot">This document is not investment advice, an offer of securities, or a promise of returns. Comply with the laws of your jurisdiction.</p>
+</main>
+
+<footer class="doc-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+        <strong>LAK</strong>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;margin:0">This document is not investment advice, an offer of securities, or a promise of returns. Comply with the laws of your jurisdiction.</p>
+    </div>
+    <div>
+      <h4>Documents</h4>
+      <ul>
+        <li><a href="whitepaper.html">白皮书</a></li>
+        <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">LAK © 2026 · MIT License · LAKBTC.com</div>
+</footer>
+
+</body>
+</html>
