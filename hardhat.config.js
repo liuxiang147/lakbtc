@@ -2,6 +2,7 @@ require("dotenv").config();
 require("@nomicfoundation/hardhat-ethers");
 require("@nomicfoundation/hardhat-chai-matchers");
 require("@nomicfoundation/hardhat-verify");
+require("solidity-coverage");
 
 /** 私钥支持逗号分隔多账号 */
 const accounts = (process.env.PRIVATE_KEY || "")

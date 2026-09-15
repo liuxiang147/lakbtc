@@ -34,6 +34,8 @@
     "dotenv": "^16.4.5",
     "ethers": "^6.13.4",
     "hardhat": "^2.22.17",
-    "marked": "^18.0.13"
+    "marked": "^18.0.13",
+    "solhint": "^6.2.4",
+    "solidity-coverage": "^0.8.17"
   }
 }
