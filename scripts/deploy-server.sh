@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
-# LAK 站点部署到本机 nginx：清空旧内容 -> 解压 dist -> 配置 lakbtc.com -> 重启
+# LAK 站点部署：清空旧内容 -> 解压 dist -> 重载 nginx
+#
+# ⚠️ 本脚本**不再改写 nginx vhost**。
+# vhost（80/443 监听、TLS 证书路径）由 scripts/deploy-tls.sh 统一管理；
+# 若在这里再覆盖一份「只有 80 端口」的配置，会把 HTTPS 打回原形，
+# 导致 Cloudflare Full (strict) 回源失败、全站 502。
+#
+# 首次部署顺序：先跑 deploy-tls.sh 生成 vhost，再跑本脚本上传站点文件。
 set -e
 
 ZIP=/tmp/lakbtc-site.zip
@@ -11,6 +18,10 @@ if ! command -v unzip > /dev/null 2>&1; then
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq unzip
 fi
 
+if [ ! -e /etc/nginx/sites-enabled/lakbtc.com ]; then
+  echo "!! 未发现已启用的 vhost，请先执行 scripts/deploy-tls.sh 生成 nginx 配置"
+fi
+
 echo "== clean old site"
 sudo rm -rf "$ROOT"
 sudo mkdir -p "$ROOT"
@@ -19,47 +30,14 @@ sudo chown -R www-data:www-data "$ROOT"
 sudo find "$ROOT" -type d -exec chmod 755 {} \;
 sudo find "$ROOT" -type f -exec chmod 644 {} \;
 
-echo "== nginx vhost"
-sudo tee /etc/nginx/sites-available/lakbtc.com > /dev/null <<'NGINX'
-server {
-    listen 80;
-    listen [::]:80;
-    server_name lakbtc.com www.lakbtc.com _;
-
-    root /var/www/lakbtc.com;
-    index index.html;
-    charset utf-8;
-
-    gzip on;
-    gzip_min_length 256;
-    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
-
-    add_header X-Content-Type-Options nosniff always;
-    add_header Referrer-Policy strict-origin-when-cross-origin always;
-
-    location / {
-        try_files $uri $uri.html $uri/ =404;
-    }
-
-    location ~* \.(css|js|json|csv|svg|jpg|jpeg|png|gif|ico|woff2?)$ {
-        expires 7d;
-        add_header Cache-Control "public" always;
-        try_files $uri =404;
-    }
-
-    access_log /var/log/nginx/lakbtc.access.log;
-    error_log  /var/log/nginx/lakbtc.error.log;
-}
-NGINX
-
-sudo rm -f /etc/nginx/sites-enabled/default
-sudo ln -sf /etc/nginx/sites-available/lakbtc.com /etc/nginx/sites-enabled/lakbtc.com
+echo "== 重载 nginx（不动 vhost）"
 sudo nginx -t
-sudo systemctl enable nginx > /dev/null 2>&1
-sudo systemctl restart nginx
+sudo systemctl reload nginx
 
 echo "== result"
 ls "$ROOT"
-curl -s -o /dev/null -w "local-http:%{http_code}\n" -H "Host: lakbtc.com" http://127.0.0.1/
-curl -s -o /dev/null -w "asset-http:%{http_code}\n" http://127.0.0.1/assets/img/lak-logo.svg
+curl -s  -o /dev/null -w "local-http    :%{http_code}\n" -H "Host: lakbtc.com" http://127.0.0.1/
+curl -sk -o /dev/null -w "local-https   :%{http_code}\n" -H "Host: lakbtc.com" https://127.0.0.1/
+curl -s  -o /dev/null -w "asset        :%{http_code}\n" http://127.0.0.1/assets/img/lak-logo.svg
+curl -s  -o /dev/null -w "board        :%{http_code}\n" -H "Host: lakbtc.com" http://127.0.0.1/board.html
 sudo systemctl is-active nginx
