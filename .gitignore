@@ -15,6 +15,9 @@ coverage.json
 dist/
 lakbtc-site.zip
 
+# 根目录下的临时截图（assets/img 里的正式图片不受影响）
+/*.png
+
 # ===== 凭据文件：绝不入库 =====
 .cf-token
 .cf-admin-token
