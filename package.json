@@ -29,6 +29,7 @@
     "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
     "@nomicfoundation/hardhat-ethers": "^3.0.8",
     "@nomicfoundation/hardhat-verify": "^2.0.10",
+    "@safe-global/protocol-kit": "^8.0.7",
     "chai": "^4.4.1",
     "dotenv": "^16.4.5",
     "ethers": "^6.13.4",
