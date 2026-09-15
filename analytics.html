@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAKBTC · 加密货币数据分析</title>
+<meta name="description" content="LAKBTC.COM 加密货币深度分析：K 线、均线、RSI、MACD、波动率、最大回撤、夏普、相关性矩阵、蒙特卡洛推演。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/board.css?v=2">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">₿</div>
+      <div>
+        <div class="brand-name">LAK<span>BTC</span></div>
+        <div class="brand-sub">Deep Analytics</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">官网</a>
+      <a href="board.html">实时看板</a>
+      <a href="analytics.html" class="active">数据分析</a>
+    </nav>
+    <div class="topbar-right">
+      <div id="status-slot"></div>
+      <button class="btn" id="btn-back">← 看板</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner-slot"></div>
+
+  <!-- 选择区 -->
+  <section class="card section">
+    <div class="toolbar">
+      <div class="field" style="min-width:220px;flex:1">
+        <label>分析标的</label>
+        <select id="coin-sel"><option>加载中…</option></select>
+      </div>
+      <div class="field" style="min-width:150px">
+        <label>时间区间</label>
+        <select id="days-sel">
+          <option value="30">近 30 天</option>
+          <option value="90" selected>近 90 天</option>
+          <option value="180">近 180 天</option>
+          <option value="365">近 1 年</option>
+        </select>
+      </div>
+      <div class="field" style="min-width:170px">
+        <label>对比标的（多选）</label>
+        <select id="compare-sel" multiple size="1" style="height:38px">
+          <option value="bitcoin" selected>BTC</option>
+          <option value="ethereum" selected>ETH</option>
+          <option value="solana" selected>SOL</option>
+          <option value="binancecoin">BNB</option>
+          <option value="ripple">XRP</option>
+          <option value="dogecoin">DOGE</option>
+        </select>
+      </div>
+      <button class="btn primary" id="btn-run" style="align-self:flex-end">生成分析</button>
+    </div>
+    <div class="hint" style="margin-top:10px" id="meta-line">—</div>
+  </section>
+
+  <!-- 概览 -->
+  <section class="card section" id="overview">
+    <div class="card-head">
+      <div class="card-title" id="ov-title">加载中…</div>
+      <div class="legend" id="ov-legend"></div>
+    </div>
+    <div class="stat-grid" id="stats">
+      <div class="stat"><div class="k">加载中</div><div class="v skeleton sk-title"></div></div>
+    </div>
+  </section>
+
+  <!-- 自动洞察 -->
+  <section class="card section">
+    <div class="card-head"><div class="card-title">量化洞察 <small>基于所选区间的指标自动解读</small></div></div>
+    <div id="insights" class="grid grid-2" style="gap:10px"></div>
+  </section>
+
+  <!-- K 线主图 -->
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">价格走势 <small>K 线 · 均线 · 布林带 · 成交量</small></div>
+      <div class="seg" id="chart-type">
+        <button data-type="candle" class="active">K 线</button>
+        <button data-type="line">面积</button>
+      </div>
+    </div>
+    <div class="chart-box" style="height:420px"><canvas id="main-chart"></canvas></div>
+    <div class="legend" style="margin-top:10px" id="main-legend"></div>
+  </section>
+
+  <!-- 指标 -->
+  <div class="grid grid-2 section">
+    <div class="card">
+      <div class="card-head"><div class="card-title">RSI(14) <small>超买 / 超卖</small></div><div id="rsi-now" class="pill flat">—</div></div>
+      <div class="chart-box" style="height:170px"><canvas id="rsi-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">MACD <small>12 / 26 / 9</small></div><div id="macd-now" class="pill flat">—</div></div>
+      <div class="chart-box" style="height:170px"><canvas id="macd-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2 section">
+    <div class="card">
+      <div class="card-head"><div class="card-title">日收益分布 <small>直方图</small></div><div class="hint" id="dist-hint"></div></div>
+      <div class="chart-box" style="height:210px"><canvas id="dist-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">滚动波动率 <small>30 日年化</small></div><div class="hint" id="vol-hint"></div></div>
+      <div class="chart-box" style="height:210px"><canvas id="vol-chart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 相关性 + 月度 -->
+  <div class="grid grid-2 section">
+    <div class="card">
+      <div class="card-head"><div class="card-title">相关性矩阵 <small>Top 10 · 日收益 · 30 天</small></div><button class="btn" id="btn-corr">重新计算</button></div>
+      <div class="chart-box matrix-box" style="height:330px"><canvas id="corr-chart"></canvas></div>
+      <div class="progress" style="margin-top:8px"><i id="corr-progress" style="width:0%"></i></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">月度收益热力图 <small>近 2 年</small></div><div class="hint" id="month-hint"></div></div>
+      <div class="chart-box matrix-box" style="height:330px"><canvas id="month-chart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 归一化对比 -->
+  <section class="card section">
+    <div class="card-head"><div class="card-title">多标的归一化对比 <small>起点 = 100</small></div><div class="legend" id="cmp-legend"></div></div>
+    <div class="chart-box" style="height:300px"><canvas id="cmp-chart"></canvas></div>
+  </section>
+
+  <!-- 蒙特卡洛 -->
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">蒙特卡洛推演 <small id="mc-hint">基于历史波动率的几何布朗运动</small></div>
+      <div class="toolbar">
+        <select id="mc-days" style="width:110px">
+          <option value="14">未来 14 天</option>
+          <option value="30" selected>未来 30 天</option>
+          <option value="60">未来 60 天</option>
+          <option value="90">未来 90 天</option>
+        </select>
+        <button class="btn" id="btn-mc">重新模拟</button>
+      </div>
+    </div>
+    <div class="chart-box" style="height:300px"><canvas id="mc-chart"></canvas></div>
+    <div class="stat-grid" id="mc-stats" style="margin-top:14px"></div>
+  </section>
+
+  <!-- 明细表 -->
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">日线明细 <small>最近 30 个交易日</small></div>
+      <button class="btn" id="btn-export">导出 CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="detail-table">
+        <thead><tr><th>日期</th><th>开盘</th><th>最高</th><th>最低</th><th>收盘</th><th>涨跌</th><th>振幅</th><th>成交量</th></tr></thead>
+        <tbody id="detail-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>LAKBTC.COM · 技术指标与统计模型在本地计算，结果仅供参考，不构成投资建议。</div>
+    <div id="footer-src" class="mono"></div>
+  </footer>
+</main>
+
+<script type="module" src="assets/js/analytics.js?v=2"></script>
+</body>
+</html>

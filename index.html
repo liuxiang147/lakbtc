@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LAK · 全球娱乐与电子音乐加密生态代币 · LAKBTC.com</title>
+<meta name="description" content="LAK 是面向全球娱乐行业、电子音乐与夜店场景的去中心化生态代币：2,100 万恒定硬顶、ERC-20 + Permit、批量分发、行情联动销毁，支持全部 EVM 链并可映射 Solana 与 Bitcoin。" />
+<link rel="icon" href="assets/img/lak-logo.svg" />
+<link rel="stylesheet" href="assets/css/style.css?v=2" />
+</head>
+<body>
+
+<div class="notice"><span><b>LAK v1 已上线</b> · 合约开源可验证 · 22 项链上测试全部通过 · 全 EVM 链可部署</span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+      <div>
+        <strong>LAK</strong>
+        <em>LAKBTC.COM · 娱乐 / 电子音乐 / Club</em>
+      </div>
+    </div>
+    <nav>
+      <a href="#econ">代币经济</a>
+      <a href="#eco">生态场景</a>
+      <a href="#chain">多链发行</a>
+      <a href="#app">链上交互</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button id="connectBtn" class="btn btn-primary">连接钱包</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">2,100 万硬顶 · 恒定稀缺</span>
+        <h1>为娱乐与<span class="grad">电子音乐</span><br />而生的加密代币</h1>
+        <p class="lead">
+          LAK 是面向全球娱乐行业、电子音乐与夜店场景的去中心化生态代币。参照 BTC 的稀缺发行、
+          ETH 的合约标准与 SOL 的低摩擦体验构建，让票务、打赏、版税与 Club 结算在同一层网络上完成。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#app">进入链上交互</a>
+          <a class="btn btn-ghost" href="#econ">查看代币经济</a>
+        </div>
+        <div class="stats">
+          <div><b data-count="21000000">0</b><span>恒定硬顶（BTC 模型）</span></div>
+          <div><b>18</b><span>精度（ETH 标准）</span></div>
+          <div><b>ERC-20</b><span>+ Permit 免 gas 授权</span></div>
+          <div><b>0–5%</b><span>费率 / 销毁率上限</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <img src="assets/img/lak-logo.svg" alt="LAK Logo" class="hero-logo" />
+            <div>
+              <strong>LAK</strong>
+              <em>Entertainment Token</em>
+            </div>
+          </div>
+          <div class="hero-lines">
+            <div class="hero-line"><span>总供应上限</span><b>21,000,000</b></div>
+            <div class="hero-line"><span>合约标准</span><b>ERC-20 + EIP-2612</b></div>
+            <div class="hero-line"><span>Solidity 版本</span><b>0.8.24</b></div>
+          </div>
+          <div class="chips">
+            <span>Ethereum</span><span>Sepolia</span><span>BNB Chain</span>
+            <span>Polygon</span><span>Base</span><span>Arbitrum</span>
+            <span>Solana SPL</span><span>BRC-20</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="app" class="panel">
+    <h2>链上交互</h2>
+    <p class="sub">填入已部署的 LAK 合约地址，连接 MetaMask 即可查询余额并发起转账（页面直连 RPC，无后端、无第三方库）。</p>
+    <div class="grid-2">
+      <div class="card">
+        <label>ERC-20 合约地址</label>
+        <div class="row">
+          <input id="tokenInput" placeholder="0x..." spellcheck="false" />
+          <button id="loadBtn" class="btn btn-primary">加载</button>
+        </div>
+        <div id="tokenMeta" class="meta"></div>
+      </div>
+      <div class="card">
+        <div class="bal">
+          <span>我的余额</span>
+          <strong id="balance">—</strong>
+          <em id="networkTag">未连接</em>
+        </div>
+        <div class="row"><input id="toInput" placeholder="收款地址 0x..." spellcheck="false" /></div>
+        <div class="row">
+          <input id="amountInput" placeholder="数量，如 100" inputmode="decimal" />
+          <button id="sendBtn" class="btn btn-primary">转账</button>
+        </div>
+        <div class="row"><button id="watchBtn" class="btn btn-ghost">添加 LAK 到 MetaMask</button></div>
+      </div>
+    </div>
+    <div id="msg" class="msg"></div>
+  </section>
+
+  <section id="econ" class="panel soft">
+    <h2>代币经济</h2>
+    <p class="sub">总量恒定 21,000,000 枚，合约层强制硬顶；销毁策略与娱乐 / 电子音乐行业景气指数联动。</p>
+    <div class="table">
+      <div class="tr head"><span>用途</span><span>比例</span><span>数量</span><span>说明</span></div>
+      <div class="tr"><span>生态与演出激励</span><b>35%</b><span>7,350,000</span><span>音乐节、DJ、粉丝任务奖励</span></div>
+      <div class="tr"><span>流动性</span><b>25%</b><span>5,250,000</span><span>DEX / CEX 做市</span></div>
+      <div class="tr"><span>Club 与场地方</span><b>15%</b><span>3,150,000</span><span>夜店会员、票务结算</span></div>
+      <div class="tr"><span>团队</span><b>15%</b><span>3,150,000</span><span>4 年线性解锁</span></div>
+      <div class="tr"><span>国库与空投</span><b>10%</b><span>2,100,000</span><span>多签托管 + 早期用户</span></div>
+    </div>
+
+    <div class="features">
+      <div class="card mini"><i class="ico">🔥</i><b>行情联动销毁</b><span>娱乐指数 + 电子音乐指数高于基准线时自动提高销毁率，行业越热通缩越强</span></div>
+      <div class="card mini"><i class="ico">🔒</i><b>硬顶不可突破</b><span>MAX_SUPPLY 常量校验，增发超限直接回滚</span></div>
+      <div class="card mini"><i class="ico">📦</i><b>批量分发</b><span>一次交易完成上百地址分成，节省 club 演出结算成本</span></div>
+      <div class="card mini"><i class="ico">🛡️</i><b>合规冻结</b><span>黑名单可冻结可疑地址，满足当地监管要求</span></div>
+    </div>
+  </section>
+
+  <section id="eco" class="panel">
+    <h2>生态场景</h2>
+    <p class="sub">从音乐节门票到深夜 club 的每一笔消费，LAK 都可作为统一结算与激励层。</p>
+    <div class="features">
+      <div class="card mini"><i class="ico">🎫</i><b>票务与 NFT 门票</b><span>演出门票链上化，支持转赠与二级市场版税回流</span></div>
+      <div class="card mini"><i class="ico">🎧</i><b>电子音乐人版税</b><span>串流与演出收入按链上份额自动分发</span></div>
+      <div class="card mini"><i class="ico">🍸</i><b>Club 会员体系</b><span>持币等级对应卡座、酒水与活动优先权</span></div>
+      <div class="card mini"><i class="ico">💜</i><b>粉丝打赏</b><span>Permit 授权 + 批量分发，降低小额打赏手续费</span></div>
+    </div>
+  </section>
+
+  <section id="chain" class="panel soft">
+    <h2>多链发行矩阵</h2>
+    <p class="sub">同一套经济模型，三条技术路线并行。</p>
+    <div class="features">
+      <div class="card mini"><i class="ico">⟠</i><b>EVM 全链</b><span>Solidity 合约：Ethereum、Sepolia、BSC、Polygon、Base、Arbitrum、Holesky</span></div>
+      <div class="card mini"><i class="ico">◎</i><b>Solana</b><span>SPL Token-2022，9 位精度，元数据与多签权限（见 chains/solana）</span></div>
+      <div class="card mini"><i class="ico">₿</i><b>Bitcoin</b><span>BRC-20 铭文发行，硬顶 21,000,000（见 chains/bitcoin）</span></div>
+      <div class="card mini"><i class="ico">🌉</i><b>跨链桥</b><span>锁定 + 铸造 / 销毁 + 解锁，保证总流通量恒定</span></div>
+    </div>
+  </section>
+
+  <section id="roles" class="panel">
+    <h2>权限与安全</h2>
+    <p class="sub">基于 OpenZeppelin AccessControl 的角色治理，全部角色可移交多签。</p>
+    <div class="table roles-table">
+      <div class="tr head"><span>角色</span><span>职责</span><span>建议持有者</span></div>
+      <div class="tr"><span>DEFAULT_ADMIN_ROLE</span><b>角色管理 / 资产救援</b><span>Gnosis Safe 多签</span></div>
+      <div class="tr"><span>MINTER_ROLE</span><b>增发（受硬顶限制）</b><span>金库多签 + 时间锁</span></div>
+      <div class="tr"><span>BURNER_ROLE</span><b>销毁策略与回收销毁</b><span>经济模型委员会</span></div>
+      <div class="tr"><span>PAUSER_ROLE</span><b>紧急暂停</b><span>安全响应多签（热钱包）</span></div>
+      <div class="tr"><span>COMPLIANCE_ROLE</span><b>黑名单冻结</b><span>合规负责人</span></div>
+      <div class="tr"><span>FEE_ROLE</span><b>手续费与豁免名单</b><span>运营多签</span></div>
+      <div class="tr"><span>ORACLE_ROLE</span><b>上报行业景气指数</b><span>行情预言机 / 数据合作方</span></div>
+    </div>
+    <div class="features">
+      <div class="card mini"><i class="ico">🔁</i><b>重入防护</b><span>批量转账与资产救援均使用 ReentrancyGuard</span></div>
+      <div class="card mini"><i class="ico">🧮</i><b>溢出防护</b><span>Solidity 0.8.24 内建检查，费率与销毁率链上封顶</span></div>
+      <div class="card mini"><i class="ico">🧰</i><b>外部调用安全</b><span>救援代币使用 SafeERC20，且禁止操作 LAK 自身</span></div>
+      <div class="card mini"><i class="ico">📜</i><b>完整事件日志</b><span>手续费、销毁、指数、黑名单变更全部可追溯</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>合规声明</h2>
+    <div class="card">
+      <p style="margin:0;color:var(--muted);font-size:14.5px">
+        项目主体位于老挝人民民主共和国（Lao PDR），按当地适用法规开展代币发行与运营：
+        完成主体登记与税务合规、执行 KYC/AML 与地址黑名单机制、对合作交易所与场地方进行尽职调查，
+        并在合约层提供暂停与冻结能力以应对监管要求。LAK 为生态实用型代币，不作为证券或收益承诺，
+        参与者应自行评估风险并遵守所在司法辖区法律。
+      </p>
+    </div>
+  </section>
+
+  <section id="faq" class="panel">
+    <h2>常见问题</h2>
+    <details><summary>LAK 与 BTC、ETH、SOL 的关系？</summary><p>LAK 是独立发行的生态代币：沿用 BTC 的 2,100 万硬顶稀缺模型，采用 ETH 的 ERC-20 / Permit 合约标准，并借鉴 SOL 的高并发低摩擦体验（批量转账、离线授权）。</p></details>
+    <details><summary>销毁策略如何随行情调整？</summary><p>ORACLE_ROLE 上报娱乐行业指数与电子音乐指数，合约按加权偏离度动态计算销毁率：<code>基础值 + 偏离基点 × 敏感度</code>，并受 maxBurnBps（≤5%）封顶；行业越热，销毁越多。</p></details>
+    <details><summary>手续费默认多少？</summary><p>默认 0。可由 FEE_ROLE 开启，上限 5%，并可对流动性池、金库、club 结算账户设置豁免。</p></details>
+    <details><summary>如何部署到我自己的链上？</summary><p><code>npm install</code> → 配置 <code>.env</code> → <code>npx hardhat run scripts/deploy.js --network sepolia</code>，部署结果写入 <code>deployments/&lt;网络&gt;.json</code>，再用 <code>npx hardhat verify</code> 验证源码。</p></details>
+    <details><summary>Solana 与 Bitcoin 版本如何发行？</summary><p>见 <code>chains/solana</code>（SPL Token-2022 命令行与脚本）与 <code>chains/bitcoin</code>（BRC-20 铭文 deploy/mint JSON）。</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+        <strong>LAK</strong>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;margin:0">面向全球娱乐、电子音乐与夜店场景的去中心化生态代币。</p>
+    </div>
+    <div>
+      <h4>产品</h4>
+      <ul>
+        <li><a href="#app">链上交互</a></li>
+        <li><a href="board.html">实时看板</a></li>
+        <li><a href="analytics.html">数据分析</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>资源</h4>
+      <ul>
+        <li><a href="#econ">代币经济</a></li>
+        <li><a href="#roles">权限与安全</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">LAK © 2026 · MIT License · 品牌域名 LAKBTC.com · 本页面为技术与品牌展示，不构成投资建议。</div>
+</footer>
+
+<script src="assets/js/token.js?v=2" type="module"></script>
+</body>
+</html>

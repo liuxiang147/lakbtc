@@ -1,0 +1,15 @@
+node_modules/
+artifacts/
+cache/
+deployments/
+.env
+.env.*
+!.env.example
+coverage/
+coverage.json
+.DS_Store
+*.log
+.codebuddy/
+dist/
+lakbtc-site.zip
+.cf-token

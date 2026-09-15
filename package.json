@@ -1,0 +1,37 @@
+{
+  "name": "lak-token",
+  "version": "2.0.0",
+  "description": "LAK —— 面向全球娱乐 / 电子音乐 / Club 生态的去中心化代币（EVM 全链 + Solana SPL + Bitcoin BRC-20）",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "compile": "hardhat compile",
+    "clean": "hardhat clean",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:eth": "hardhat run scripts/deploy.js --network ethereum",
+    "deploy:bsc": "hardhat run scripts/deploy.js --network bsc",
+    "verify:sepolia": "hardhat run scripts/verify.js --network sepolia",
+    "verify:eth": "hardhat run scripts/verify.js --network ethereum",
+    "airdrop:local": "hardhat run scripts/airdrop.js --network localhost",
+    "airdrop:sepolia": "hardhat run scripts/airdrop.js --network sepolia",
+    "roles": "hardhat run scripts/roles.js",
+    "info": "hardhat run scripts/interact.js",
+    "solana:mint": "node chains/solana/createMint.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@nomicfoundation/hardhat-verify": "^2.0.10",
+    "chai": "^4.4.1",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.4",
+    "hardhat": "^2.22.17"
+  }
+}

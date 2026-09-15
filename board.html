@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAKBTC · 加密货币实时看板</title>
+<meta name="description" content="LAKBTC.COM 加密货币实时行情看板：比特币价格、市值排行、涨跌幅、成交量与 WebSocket 实时推送。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/board.css?v=2">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">₿</div>
+      <div>
+        <div class="brand-name">LAK<span>BTC</span></div>
+        <div class="brand-sub">Crypto Live Board</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">官网</a>
+      <a href="board.html" class="active">实时看板</a>
+      <a href="analytics.html">数据分析</a>
+    </nav>
+    <div class="topbar-right">
+      <div id="status-slot"></div>
+      <button class="btn" id="btn-refresh" title="立即刷新">↻ 刷新</button>
+      <button class="btn primary" id="btn-auto" title="自动刷新">自动 60s：开</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div id="banner-slot"></div>
+
+  <!-- 全局指标 -->
+  <section class="section">
+    <div class="grid kpi-grid" id="kpis">
+      <div class="card kpi"><div class="kpi-label">总市值</div><div class="kpi-value skeleton sk-title" style="height:26px"></div><div class="kpi-foot">—</div></div>
+      <div class="card kpi"><div class="kpi-label">24H 成交量</div><div class="kpi-value skeleton sk-title" style="height:26px"></div><div class="kpi-foot">—</div></div>
+      <div class="card kpi"><div class="kpi-label">BTC 市值占比</div><div class="kpi-value skeleton sk-title" style="height:26px"></div><div class="kpi-foot">—</div></div>
+      <div class="card kpi"><div class="kpi-label">ETH 市值占比</div><div class="kpi-value skeleton sk-title" style="height:26px"></div><div class="kpi-foot">—</div></div>
+      <div class="card kpi"><div class="kpi-label">市场情绪</div><div class="kpi-value skeleton sk-title" style="height:26px"></div><div class="kpi-foot">—</div></div>
+      <div class="card kpi"><div class="kpi-label">追踪币种</div><div class="kpi-value skeleton sk-title" style="height:26px"></div><div class="kpi-foot">—</div></div>
+    </div>
+  </section>
+
+  <!-- 主图 + 侧栏 -->
+  <div class="grid main-grid section">
+    <div class="card">
+      <div class="hero">
+        <div>
+          <div class="hero-coin">
+            <img id="hero-icon" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E">
+            <div>
+              <div class="hero-name" id="hero-name">Bitcoin</div>
+              <div class="hero-symbol" id="hero-symbol">BTC / USD</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="hero-value" id="hero-price">—</div>
+          <div class="hero-change" id="hero-change"></div>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+
+      <div class="card-head" style="margin-top:14px">
+        <div class="seg" id="range-seg">
+          <button data-days="1">24H</button>
+          <button data-days="7" class="active">7D</button>
+          <button data-days="30">30D</button>
+          <button data-days="90">90D</button>
+          <button data-days="365">1Y</button>
+        </div>
+        <div class="legend" id="hero-legend"></div>
+      </div>
+      <div class="chart-box" style="height:320px">
+        <canvas id="hero-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:16px">
+      <div class="card">
+        <div class="card-head"><div class="card-title">恐惧 &amp; 贪婪指数</div><a class="btn icon" href="analytics.html" title="更多分析">↗</a></div>
+        <div class="chart-box" style="height:140px"><canvas id="fng-chart"></canvas></div>
+        <div class="hint" style="text-align:center;margin-top:6px" id="fng-label">加载中…</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">涨跌幅榜 <small>24H</small></div>
+          <div class="seg" id="mover-seg">
+            <button data-kind="gainers" class="active">涨幅</button>
+            <button data-kind="losers">跌幅</button>
+          </div>
+        </div>
+        <div class="rank-list" id="movers"><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 行情表 -->
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">市场行情 <small id="table-count"></small></div>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="搜索币种 / 代号…" style="width:190px">
+        <select id="limit-sel" style="width:120px">
+          <option value="50">Top 50</option>
+          <option value="100" selected>Top 100</option>
+          <option value="200">Top 200</option>
+        </select>
+        <button class="btn" id="btn-export">导出 CSV</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="market-table">
+        <thead>
+          <tr>
+            <th data-sort="rank">#</th>
+            <th data-sort="name">名称</th>
+            <th data-sort="price">价格</th>
+            <th data-sort="change1h">1H</th>
+            <th data-sort="change24h">24H</th>
+            <th data-sort="change7d">7D</th>
+            <th data-sort="marketCap">市值</th>
+            <th data-sort="volume">24H 成交额</th>
+            <th data-sort="supply">流通量</th>
+            <th>7 日走势</th>
+            <th>详情</th>
+          </tr>
+        </thead>
+        <tbody id="market-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 结构分析 -->
+  <div class="grid grid-2 section">
+    <div class="card">
+      <div class="card-head"><div class="card-title">市值结构 <small>Top 8 占比</small></div></div>
+      <div class="chart-box" style="height:250px"><canvas id="dom-chart"></canvas></div>
+      <div class="legend" id="dom-legend" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">成交额排行 <small>24H · Top 10</small></div></div>
+      <div class="chart-box" style="height:250px"><canvas id="vol-chart"></canvas></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>LAKBTC.COM · 数据源 CoinGecko / CoinCap / OKX / Binance，多源自动容灾。数据仅供参考，不构成投资建议。</div>
+    <div id="footer-src" class="mono"></div>
+  </footer>
+</main>
+
+<script type="module" src="assets/js/dashboard.js?v=2"></script>
+</body>
+</html>
