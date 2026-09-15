@@ -12,4 +12,12 @@ coverage.json
 .codebuddy/
 dist/
 lakbtc-site.zip
+
+# ===== 凭据文件：绝不入库 =====
 .cf-token
+.cf-admin-token
+.cf-credentials*
+*.pem
+*.key
+id_rsa*
+secrets/
