@@ -1,0 +1,17 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "protocol": "Uniswap V2",
+  "router": "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3",
+  "factory": "0xF62c03E08ada871A0bEb309762E260a7a6a880E6",
+  "weth": "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
+  "pair": "0xAfd0019f192332DA26F57CaC0bB25Bc7763D9507",
+  "lpToken": "0xAfd0019f192332DA26F57CaC0bB25Bc7763D9507",
+  "lpHolder": "0x61019DaD671064a840666241685E98cd973870D3",
+  "initialLak": "1000.0",
+  "initialEth": "0.01",
+  "txHash": "0xa10f4f81d57b5847766afb9c1b53a2bf2107199eeec74fb8625d24d033f02d83",
+  "blockNumber": 11714885,
+  "createdAt": "2026-09-16T05:58:41.784Z",
+  "note": "测试网演练用流动性池；初始比例不构成任何定价、参考价或价格承诺"
+}
