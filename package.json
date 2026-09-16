@@ -31,6 +31,8 @@
     "pool:create": "hardhat run scripts/create-pool.js --network sepolia",
     "pool:export": "hardhat run scripts/export-pool.js --network sepolia",
     "index:collect": "node scripts/collect-index.js",
+    "index:beatport": "node scripts/collect-beatport.js",
+    "index:build": "node scripts/build-index.js",
     "solana:mint": "node chains/solana/createMint.mjs"
   },
   "dependencies": {
