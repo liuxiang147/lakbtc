@@ -78,40 +78,26 @@ function drawBars() {
   //    传入 padding.l 会把它覆盖掉，导致系列名被画到画布外（实测踩过）。
   const common = { labelWidth: 108, padding: { t: 8, r: 78, b: 8 }, gap: 7 };
 
-  state.charts.push(
-    barChart($('chart-share'), {
+  // 每张图各自按自己的指标排序 —— 混用同一顺序会让读者误判「上长下短」
+  const sortBy = (pick, asc = false) =>
+    [...fams].sort((a, b) => (asc ? pick(a) - pick(b) : pick(b) - pick(a)));
+
+  const mk = (canvasId, sorted, pick, color, fmt) =>
+    barChart($(canvasId), {
       ...common,
-      items: fams.map((f) => ({
-        label: f.label,
-        value: f.D1.labelTop10Share ?? 0,
-        color: '#00e5ff',
-      })),
-      valueFormat: (v) => pct1(v),
-    })
-  );
+      items: sorted.map((f) => ({ label: f.label, value: pick(f) ?? 0, color })),
+      valueFormat: fmt,
+    });
 
   state.charts.push(
-    barChart($('chart-gini'), {
-      ...common,
-      items: fams.map((f) => ({
-        label: f.label,
-        value: f.D1.labelGini ?? 0,
-        color: '#a855f7',
-      })),
-      valueFormat: (v) => fix(v),
-    })
+    mk('chart-share', sortBy((f) => f.D1.labelTop10Share ?? 0), (f) => f.D1.labelTop10Share, '#00e5ff', (v) => pct1(v))
   );
-
   state.charts.push(
-    barChart($('chart-fresh'), {
-      ...common,
-      items: fams.map((f) => ({
-        label: f.label,
-        value: f.A1.medianAgeDays ?? 0,
-        color: '#00ff9d',
-      })),
-      valueFormat: (v) => Math.round(v) + ' 天',
-    })
+    mk('chart-gini', sortBy((f) => f.D1.labelGini ?? 0), (f) => f.D1.labelGini, '#a855f7', (v) => fix(v))
+  );
+  // 新鲜度：数值越小越新，故**升序**，这样最活跃的排在最上面
+  state.charts.push(
+    mk('chart-fresh', sortBy((f) => f.A1.medianAgeDays ?? 1e9, true), (f) => f.A1.medianAgeDays, '#00ff9d', (v) => Math.round(v) + ' 天')
   );
 }
 
