@@ -402,14 +402,30 @@ The roadmap follows one principle: **run the ecosystem on everything that does n
 
 ### 11.1 Compliance framework
 
-The project entity is established in the Lao People's Democratic Republic (Lao PDR) and conducts issuance and operations in accordance with applicable local regulations. The intended compliance path includes:
+The project entity is established in the Lao People's Democratic Republic (Lao PDR) and conducts issuance and operations in accordance with applicable local regulations. Compliance work follows a **"build first, trigger compliance at defined gates"** principle, aligned with the roadmap in Section 10:
 
-- Completing entity registration and tax-compliance procedures
-- Implementing KYC / AML procedures and an address blocklist mechanism
+| Activity | Compliance requirement | Phase |
+| --- | --- | --- |
+| Mainnet deployment, DEX pair creation | Contract security audit (self-audit completed); truthful project disclosure | Phase 2 |
+| Ecosystem settlement (USD pricing, LAK settlement discount) | Merchant agreements and consumer terms; no fiat exchange involved | Phase 3 |
+| **Public offering, sale or pre-sale** | ⛔ **Not conducted at any phase** — unless a legal opinion and the required licences are obtained | — |
+| **CEX listing application and due diligence** | Legal opinion + audit report | Phase 5 |
+| **Fiat on/off-ramp** | Local payment / money-services licence | Phase 5 onward |
+| Entity registration and tax compliance | Applicable Lao regulations | Phase 5 |
+
+**Mechanisms in place and planned**
+
+- Implementing KYC / AML procedures and an address blocklist mechanism (the contract already provides `setBlocked`)
 - Conducting due diligence on partner exchanges, venues and market makers
 - Providing contract-level `pause` and `setBlocked` capabilities to respond to regulatory requirements and judicial assistance requests
+- Completing entity registration and tax-compliance procedures
+- Commercial settlement uses a discount-based model (see 7.6) and provides **no fiat exchange service**
 
-> **Important**: Laos approaches digital assets through a pilot / regulatory sandbox / licensing framework, and token issuance is a regulated activity. The specific issuance structure, entity qualifications and compliance path for this project **must be confirmed only after a legal opinion is issued by a professional qualified to practise law in Laos**. Until that legal opinion is obtained, no public offering or sale should be conducted.
+> **Scope note**: compliance spending is phased according to the roadmap in Section 10.
+>
+> - Until the legal opinion is obtained, the project will **not conduct any public offering, sale or pre-sale**, and will **not submit CEX listing applications**;
+> - Mainnet deployment, DEX liquidity and ecosystem settlement are technical and commercial operations, and proceed according to each phase's prerequisites;
+> - Laos approaches digital assets through a pilot / regulatory sandbox / licensing framework, and token issuance is a regulated activity. The specific issuance structure, entity qualifications and compliance path **must be confirmed only after a legal opinion is issued by a professional qualified to practise law in Laos**.
 
 ### 11.2 Risk disclosure
 

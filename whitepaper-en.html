@@ -761,15 +761,61 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <hr>
 <h2 id="11-compliance-and-risk-disclosure">11. Compliance and Risk Disclosure</h2>
 <h3 id="11-1-compliance-framework">11.1 Compliance framework</h3>
-<p>The project entity is established in the Lao People&#39;s Democratic Republic (Lao PDR) and conducts issuance and operations in accordance with applicable local regulations. The intended compliance path includes:</p>
+<p>The project entity is established in the Lao People&#39;s Democratic Republic (Lao PDR) and conducts issuance and operations in accordance with applicable local regulations. Compliance work follows a <strong>&quot;build first, trigger compliance at defined gates&quot;</strong> principle, aligned with the roadmap in Section 10:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Compliance requirement</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mainnet deployment, DEX pair creation</td>
+<td>Contract security audit (self-audit completed); truthful project disclosure</td>
+<td>Phase 2</td>
+</tr>
+<tr>
+<td>Ecosystem settlement (USD pricing, LAK settlement discount)</td>
+<td>Merchant agreements and consumer terms; no fiat exchange involved</td>
+<td>Phase 3</td>
+</tr>
+<tr>
+<td><strong>Public offering, sale or pre-sale</strong></td>
+<td>⛔ <strong>Not conducted at any phase</strong> — unless a legal opinion and the required licences are obtained</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>CEX listing application and due diligence</strong></td>
+<td>Legal opinion + audit report</td>
+<td>Phase 5</td>
+</tr>
+<tr>
+<td><strong>Fiat on/off-ramp</strong></td>
+<td>Local payment / money-services licence</td>
+<td>Phase 5 onward</td>
+</tr>
+<tr>
+<td>Entity registration and tax compliance</td>
+<td>Applicable Lao regulations</td>
+<td>Phase 5</td>
+</tr>
+</tbody></table></div>
+<p><strong>Mechanisms in place and planned</strong></p>
 <ul>
-<li>Completing entity registration and tax-compliance procedures</li>
-<li>Implementing KYC / AML procedures and an address blocklist mechanism</li>
+<li>Implementing KYC / AML procedures and an address blocklist mechanism (the contract already provides <code>setBlocked</code>)</li>
 <li>Conducting due diligence on partner exchanges, venues and market makers</li>
 <li>Providing contract-level <code>pause</code> and <code>setBlocked</code> capabilities to respond to regulatory requirements and judicial assistance requests</li>
+<li>Completing entity registration and tax-compliance procedures</li>
+<li>Commercial settlement uses a discount-based model (see 7.6) and provides <strong>no fiat exchange service</strong></li>
 </ul>
 <blockquote>
-<p><strong>Important</strong>: Laos approaches digital assets through a pilot / regulatory sandbox / licensing framework, and token issuance is a regulated activity. The specific issuance structure, entity qualifications and compliance path for this project <strong>must be confirmed only after a legal opinion is issued by a professional qualified to practise law in Laos</strong>. Until that legal opinion is obtained, no public offering or sale should be conducted.</p>
+<p><strong>Scope note</strong>: compliance spending is phased according to the roadmap in Section 10.</p>
+<ul>
+<li>Until the legal opinion is obtained, the project will <strong>not conduct any public offering, sale or pre-sale</strong>, and will <strong>not submit CEX listing applications</strong>;</li>
+<li>Mainnet deployment, DEX liquidity and ecosystem settlement are technical and commercial operations, and proceed according to each phase&#39;s prerequisites;</li>
+<li>Laos approaches digital assets through a pilot / regulatory sandbox / licensing framework, and token issuance is a regulated activity. The specific issuance structure, entity qualifications and compliance path <strong>must be confirmed only after a legal opinion is issued by a professional qualified to practise law in Laos</strong>.</li>
+</ul>
 </blockquote>
 <h3 id="11-2-risk-disclosure">11.2 Risk disclosure</h3>
 <p><strong>Market risk</strong> — Token prices are affected by supply and demand, industry conditions and macroeconomic factors; they may fluctuate sharply or fall to zero.</p>
