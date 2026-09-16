@@ -487,11 +487,15 @@ Holding and using the token involves a range of risks, disclosed below by catego
 
 | Network | Address | Status |
 | --- | --- | --- |
-| Sepolia testnet (chainId 11155111) | `0x3856238452d751979C7892B6e9fd51419C52Dcd6` | Deployed, source verified |
+| Sepolia testnet (chainId 11155111) | `0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6` | Deployed, source verified |
 | Ethereum mainnet | TBD | Not deployed |
 | BNB Chain | TBD | Not deployed |
 
-**Testnet multisig address** (permission holder): `0x61019DaD671064a840666241685E98cd973870D3`
+**Testnet multisig address** (permission holder, holds all seven roles): `0x61019DaD671064a840666241685E98cd973870D3`
+
+**Testnet liquidity pool** (Uniswap V2 · LAK/WETH): `0xa948CE83ca05DdED1A1Ad2027c7C5a3eD3b910C2`
+
+> The addresses above are for **technical verification only**. Testnet assets have no market value, and the initial pool ratio does not constitute any pricing, reference price, or price commitment.
 
 ### Appendix B · Key technical parameters
 
