@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAKBTC · 流动性池 K 线</title>
+<meta name="description" content="LAKBTC.COM 流动性池链上 K 线：直接读取 Uniswap V2 交易对的链上事件日志，公开可验证。当前为 Sepolia 测试网演练数据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/board.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">₿</div>
+      <div>
+        <div class="brand-name">LAK<span>BTC</span></div>
+        <div class="brand-sub">Liquidity Pool</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">官网</a>
+      <a href="board.html">实时看板</a>
+      <a href="analytics.html">数据分析</a>
+      <a href="pool.html" class="active">流动性池</a>
+    </nav>
+    <div class="topbar-right">
+      <div id="status-slot"></div>
+      <button class="btn" id="btn-refresh" title="立即刷新">↻ 刷新</button>
+      <button class="btn primary" id="btn-auto" data-on="0" title="自动刷新">自动 60s：关</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner warn">
+    <b>Sepolia 测试网演练数据</b> · 本页所有价格与成交量均来自测试网链上真实事件，但测试网资产
+    <b>没有市场价值</b>，该价格不构成任何定价、参考价或投资依据。
+  </div>
+
+  <!-- KPI -->
+  <section class="section">
+    <div class="grid kpi-grid">
+      <div class="card kpi">
+        <div class="kpi-label">1 WETH 兑换</div>
+        <div class="kpi-value" id="kpi-price">—</div>
+        <div class="kpi-foot" id="kpi-price-foot">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">区间变化</div>
+        <div class="kpi-value" id="kpi-change">—</div>
+        <div class="kpi-foot" id="kpi-change-foot">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">池内储备</div>
+        <div class="kpi-value" id="kpi-res-lak">—</div>
+        <div class="kpi-foot" id="kpi-res-weth">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">累计成交</div>
+        <div class="kpi-value" id="kpi-trades">—</div>
+        <div class="kpi-foot">笔（链上 Swap 事件）</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">累计成交量</div>
+        <div class="kpi-value" id="kpi-volume">—</div>
+        <div class="kpi-foot">以 WETH 计</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- K 线主图 -->
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">LAK / WETH K 线 <small id="chart-count">加载中…</small></div>
+      <div class="seg" id="gran-seg">
+        <button data-ms="0" class="active">自动</button>
+        <button data-ms="3600000">1H</button>
+        <button data-ms="14400000">4H</button>
+        <button data-ms="86400000">1D</button>
+      </div>
+    </div>
+    <div class="chart-box" style="height:380px"><canvas id="pool-chart"></canvas></div>
+
+    <div id="chart-empty" class="notice-inline" style="display:none">
+      <div class="notice-inline-title">K 线数据不足</div>
+      <div id="chart-empty-text" class="hint">—</div>
+    </div>
+  </section>
+
+  <!-- 成交明细 + 池子信息 -->
+  <div class="grid main-grid section">
+    <div class="card">
+      <div class="card-head"><div class="card-title">成交明细 <small>源自链上 Swap 事件</small></div></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>时间</th><th>方向</th><th>支付</th><th>获得</th><th>当时价</th><th>区块</th><th>交易</th>
+            </tr>
+          </thead>
+          <tbody id="trade-body"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">池子信息</div></div>
+      <table class="data kv">
+        <tbody id="pool-info"><tr><td>加载中…</td><td></td></tr></tbody>
+      </table>
+      <div class="hint" style="margin-top:12px">
+        K 线由链上 <span class="mono">Sync</span> 事件的储备比值聚合而成，每个价格点都可在区块浏览器复核。
+        成交稀少时图会稀疏 —— 本页<b>不使用任何模拟或补齐数据</b>。
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>LAKBTC.COM · 流动性池数据来自链上事件日志，公开可验证。测试网演练数据，不构成投资建议或任何价格承诺。</div>
+    <div id="foot-src" class="mono">—</div>
+  </footer>
+</main>
+
+<script type="module" src="assets/js/pool.js?v=8"></script>
+</body>
+</html>

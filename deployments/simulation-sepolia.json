@@ -1,0 +1,66 @@
+{
+  "network": "sepolia",
+  "at": "2026-09-16T09:09:38.369Z",
+  "rounds": 12,
+  "buyCount": 5,
+  "sellCount": 6,
+  "failed": 1,
+  "txs": [
+    {
+      "hash": "0x14b81546c50cf791f88f3122f2ffbcef10084db28665968b63549ad0daabd9a7",
+      "block": 11715789,
+      "gas": "116216"
+    },
+    {
+      "hash": "0x7595f18edea8e89e27a897f840d8028955957530b98f1391caee93b85c408fc2",
+      "block": 11715790,
+      "gas": "116216"
+    },
+    {
+      "hash": "0xbb2d574a1c3f8fa340ba2f33fbb90acbfbe76cc6fde831169e78dc4c68b5922d",
+      "block": 11715791,
+      "gas": "116216"
+    },
+    {
+      "hash": "0xfe6c2d098a05225be4f8da1fb27ab9e8a73a8ace6092dad25e7d10ef0ae45a67",
+      "block": 11715793,
+      "gas": "125045"
+    },
+    {
+      "hash": "0x266c1b8567d113af10c7ae963caa9d53325933baf1d572c6b13b0f3c2ac64389",
+      "block": 11715794,
+      "gas": "125045"
+    },
+    {
+      "hash": "0x637016488adbf958ce037ea3379d273f5327dfac80d88ab1b1b6c411d89de800",
+      "block": 11715795,
+      "gas": "116216"
+    },
+    {
+      "hash": "0xe9b7dfd1e687b154c252fcbae730e779ecfa8d9f2b2838ec2b7e02bb7e822a71",
+      "block": 11715796,
+      "gas": "116216"
+    },
+    {
+      "hash": "0x846f7961c12f21859f6fc6d1c3eb835b43b8b179b9889f2e6497bbee78b79dcf",
+      "block": 11715797,
+      "gas": "125045"
+    },
+    {
+      "hash": "0xcccf2e54f9f3c84506e0e61805fe94191a7294d237df285ed83fa34dedc68715",
+      "block": 11715799,
+      "gas": "125045"
+    },
+    {
+      "hash": "0x4637325e91e4e0689648c0aabb934d8177566b9b2aa6d735bae78f3d2a41b01c",
+      "block": 11715800,
+      "gas": "125045"
+    },
+    {
+      "hash": "0x5b57e0a9cf4e9be98a3a5451beebbe9effa4ad97755a82d10dd997e0f2cec312",
+      "block": 11715801,
+      "gas": "125045"
+    }
+  ],
+  "warning": "测试网演练交易，无市场价值，不得用于宣传或定价"
+}
