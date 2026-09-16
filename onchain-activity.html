@@ -162,7 +162,7 @@
 <td>11715772</td>
 <td>37.6696</td>
 <td>池子 → 运营账户</td>
-<td>池子买入</td>
+<td>池子买入（经 Router <code>swapExactETHForTokens</code>）</td>
 <td><code>0x95b43d1a913703bf…</code></td>
 </tr>
 <tr>
@@ -280,7 +280,7 @@
 </tr>
 <tr>
 <td>第 6 笔说明</td>
-<td>该笔早于批量演练批次，<strong>不在已登记的操作记录内</strong>，来源待核（数据本身为链上真值）</td>
+<td>已核实：该笔为运营账户经 Uniswap Router 调用 <code>swapExactETHForTokens</code>（方法 ID <code>0x7ff36ab5</code>）从池子买入 LAK，<strong>性质与批量演练一致</strong>，仅时间早于该批次。与其余买入笔同属池子交互，无异常</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -510,7 +510,7 @@
 <h2 id="7-维护说明">7. 维护说明</h2>
 <ul>
 <li>本文所有数值均来自链上读取，<strong>任何数值变更后应同步更新</strong></li>
-<li>第 3 节第 6 笔的来源说明保留&quot;待核&quot;状态 —— 数据本身为链上真值，但不属于已登记的操作批次，不臆测原因</li>
+<li>第 3 节第 6 笔已完成核实（经 Router 的 <code>swapExactETHForTokens</code>，与其余买入笔同性质）；<strong>如后续再出现无法归因的链上交易，应保持&quot;待核&quot;标注而非臆测原因</strong></li>
 <li><strong>测试网数据无市场价值</strong>，池中比价不得用于宣传或定价引用</li>
 <li>主网部署后，本文应重写为正式版并公示</li>
 </ul>
