@@ -33,3 +33,6 @@ lakbtc-site.zip
 id_rsa*
 secrets/
 .certs/
+
+# 第三方 skills 仓库（clone 自 etherscan/skills）：仅本地参考，不入库
+skills/
