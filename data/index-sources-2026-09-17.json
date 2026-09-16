@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-09-16T21:22:15.447Z",
+  "methodology": "INDUSTRY-INDEX.md v0.1",
+  "note": "本文件只包含**采集到的原始数据**，不含指数合成结果。缺失项一律写入 error，不插值、不填默认值。",
+  "automated": {
+    "spotify": {
+      "code": "A3",
+      "dryRun": true
+    },
+    "beatport": {
+      "code": "A1/A2",
+      "skipped": true,
+      "reason": "默认关闭：端点路径未经验证。确认官方文档后设 ENABLE_BEATPORT=1"
+    }
+  },
+  "manual": [
+    {
+      "code": "C2",
+      "name": "夜场酒水与场地数量（英国）",
+      "source": "NTIA × NIQ《Night Time Economy Market Monitor》",
+      "url": "https://ntia.co.uk/",
+      "frequency": "季度",
+      "howTo": "下载季度 PDF，录入字段见下",
+      "fields": [
+        "nightclub_count_change_pct       夜店数量变化 %",
+        "bar_count_change_pct            酒吧数量变化 %",
+        "channel_trends                 酒水品类趋势（themed/craft/cocktail/wine 的方向）",
+        "jobs_lost                       岗位流失数",
+        "market_size_gbp                 夜经济规模"
+      ]
+    },
+    {
+      "code": "C1",
+      "name": "人均场内消费（全球）",
+      "source": "Live Nation Entertainment 季度财报 / 新闻稿",
+      "url": "https://news.livenationentertainment.com/",
+      "frequency": "季度",
+      "howTo": "从季度新闻稿中提取 on-site spending per fan 及相关表述",
+      "fields": [
+        "onsite_spend_per_fan_change_pct  人均场内消费变化 %（原文表述）",
+        "fan_count_millions              参与人次",
+        "festival_onsite_trend           音乐节场内消费趋势"
+      ]
+    },
+    {
+      "code": "B1",
+      "name": "演出市场（中国）",
+      "source": "中国演出行业协会《全国演出市场发展简报》",
+      "url": "http://www.chinacapa.cn/",
+      "frequency": "半年度",
+      "howTo": "简报网页/新闻稿录入",
+      "fields": [
+        "box_office_cny_100m             票房收入（亿元）",
+        "large_events_wan               5000 人以上大型演出场次（万场）",
+        "yoy_pct                        同比 %"
+      ],
+      "caveat": "⚠️ 口径为「不含娱乐场所演出」—— Livehouse / Club 不在覆盖内，报告中必须标注"
+    },
+    {
+      "code": "B2",
+      "name": "音乐节规模",
+      "source": "Pollstar / DJ Mag Top 100 Festivals",
+      "url": "https://www.pollstar.com/",
+      "frequency": "年度",
+      "howTo": "年度榜单录入",
+      "fields": [
+        "festival_count",
+        "avg_attendance",
+        "yoy_pct"
+      ]
+    }
+  ]
+}

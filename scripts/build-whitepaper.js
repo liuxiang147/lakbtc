@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * 把 WHITEPAPER.md（及英文版 WHITEPAPER.en.md，如存在）渲染为官网风格页面
+ * 把根目录的若干 Markdown 文档渲染为官网风格页面
  *
  *   node scripts/build-whitepaper.js
- *   → whitepaper.html / whitepaper-en.html
+ *   → whitepaper.html / whitepaper-en.html / onchain-activity.html
+ *     / contract-review.html / industry-index.html
  *
  * 说明：marked 默认不生成标题 id，这里手工补上，保证文档内目录锚点可用。
  * 表格统一包进 .table-wrap，窄屏可横向滚动而不撑破版面。
@@ -37,6 +38,7 @@ const NAV = (home, link, homeLabel, linkLabel) => `
       <a href="${home}#eco">Ecosystem</a>
       <a href="board.html">实时看板</a>
       <a href="pool.html">流动性池</a>
+      <a href="industry-index.html">行业指数</a>
       <a class="on" href="${link}">${linkLabel}</a>
     </nav>
     <a class="btn btn-primary" href="${home}">${homeLabel}</a>
@@ -101,6 +103,7 @@ ${html}
       <ul>
         <li><a href="whitepaper.html">白皮书</a></li>
         <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
+        <li><a href="industry-index.html">行业指数方法论</a></li>
         <li><a href="onchain-activity.html">链上活动</a></li>
         <li><a href="contract-review.html">合约审查</a></li>
         <li><a href="index.html">首页</a></li>
@@ -179,3 +182,19 @@ const review = {
 };
 
 render("CONTRACT-REVIEW.md", "contract-review.html", review);
+
+/* 行业指数方法论 —— 纯数据产品，与代币解耦，可自由引用与复核 */
+const indexDoc = {
+  lang: "zh-CN",
+  title: "娱乐 / 电子音乐行业景气指数 · 方法论 v0.1 · LAKBTC.com",
+  description:
+    "娱乐与电子音乐行业景气指数的公开方法论：四层指标框架（内容 / 活动 / 消费 / 分配）、数据源清单、计算公式与权重、地域与合规边界、发布与复核方式。指数不挂钩任何代币。",
+  badgeTitle: "行业指数方法论 v0.1",
+  badgeText: "四层框架 · 数据源与权重全公开 · 不挂钩任何代币 · 可自由引用",
+  linkLabel: "行业指数",
+  homeLabel: "返回首页",
+  home: "index.html",
+  footer: "本文档是统计方法论，不是金融产品说明书，不构成投资建议或收益承诺；指数不挂钩任何代币。",
+};
+
+render("INDUSTRY-INDEX.md", "industry-index.html", indexDoc);

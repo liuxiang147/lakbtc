@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>娱乐 / 电子音乐行业景气指数 · 方法论 v0.1 · LAKBTC.com</title>
+<meta name="description" content="娱乐与电子音乐行业景气指数的公开方法论：四层指标框架（内容 / 活动 / 消费 / 分配）、数据源清单、计算公式与权重、地域与合规边界、发布与复核方式。指数不挂钩任何代币。" />
+<link rel="icon" href="assets/img/lak-logo.svg" />
+<link rel="stylesheet" href="assets/css/style.css?v=3" />
+<link rel="stylesheet" href="assets/css/doc.css?v=2" />
+</head>
+<body class="doc-page">
+
+<div class="notice"><span><b>行业指数方法论 v0.1</b> · 四层框架 · 数据源与权重全公开 · 不挂钩任何代币 · 可自由引用</span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+      <div>
+        <strong>LAK</strong>
+        <em>LAKBTC.COM · Entertainment / Electronic Music / Club</em>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html#econ">Tokenomics</a>
+      <a href="index.html#eco">Ecosystem</a>
+      <a href="board.html">实时看板</a>
+      <a href="pool.html">流动性池</a>
+      <a href="industry-index.html">行业指数</a>
+      <a class="on" href="industry-index.html">行业指数</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html">返回首页</a>
+  </div>
+</header>
+
+<main class="doc">
+  <article class="doc-body">
+<h1>娱乐 / 电子音乐行业景气指数 · 方法论 v0.1</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>版本</td>
+<td><strong>v0.1（草案）</strong></td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-09-17</td>
+</tr>
+<tr>
+<td>发布频率</td>
+<td><strong>季度</strong>（内容层可月度更新）</td>
+</tr>
+<tr>
+<td>覆盖市场</td>
+<td>全球（英国为首个完整骨架，中国区单列）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td><strong>公开可自由引用</strong></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>⚠️ <strong>本文档是统计方法论，不是金融产品说明书。</strong>
+指数<strong>不挂钩任何代币</strong>、<strong>不是投资标的</strong>、<strong>不代表任何主体对任何资产或行业的估值意见</strong>。
+所有原始数据均来自公开来源，算法与权重全部公开，任何人可独立复核。</p>
+</blockquote>
+<hr>
+<h2 id="1-为什么需要这个指数">1. 为什么需要这个指数</h2>
+<h3 id="1-1-行业问题">1.1 行业问题</h3>
+<p>娱乐 / 电子音乐行业是<strong>现金流密集</strong>的行业，但它的资金分布极其不均：</p>
+<ul>
+<li>头部艺人、头部主办方、头部场地拿走了大部分收入</li>
+<li>中小 DJ、独立厂牌、单体 Club 现金流紧张、账期长、融资难</li>
+<li>跨境演出结算（艺人跨国巡演）成本高、周期长</li>
+<li><strong>行业真实的经济活动，长期缺少一个可以持续观察的公开刻度</strong></li>
+</ul>
+<h3 id="1-2-现有行业数据的三个缺口">1.2 现有行业数据的三个缺口</h3>
+<p>行业现有最权威的参考是 <strong>IMS Electronic Music Business Report</strong>（由 MIDiA Research 撰写，每年在 IMS Ibiza 发布；2026 年版给出全球电子音乐产业规模 <strong>$15.1B</strong>）。它很有价值，但存在三个结构性缺口：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>缺口</th>
+<th>具体表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>频率太低</strong></td>
+<td><strong>年度</strong>发布，滞后 6–12 个月，无法观察趋势变化</td>
+</tr>
+<tr>
+<td><strong>不公开取数</strong></td>
+<td>报告付费，且<strong>指标构成与数据源不在方法论层面公开</strong>，无法独立复核</td>
+</tr>
+<tr>
+<td><strong>只统计&quot;产业规模&quot;</strong></td>
+<td>关注总收入，<strong>不量化分配</strong>——不回答&quot;这笔钱最后进了谁的口袋&quot;</td>
+</tr>
+</tbody></table></div>
+<p>➡️ <strong>本指数的定位</strong>：做一个<strong>季度、免费、方法论全公开</strong>的补充刻度，并且<strong>把&quot;分配&quot;作为一等公民</strong>。</p>
+<h3 id="1-3-设计原则">1.3 设计原则</h3>
+<ol>
+<li><strong>可复核</strong> — 每个数据点的来源、取数方式、计算公式全部公开，第三方能独立重算</li>
+<li><strong>抗造假</strong> — 权重向&quot;真金白银&quot;倾斜（消费层权重最高），因为播放量、粉丝数、通稿都可注水，但酒水卖不动就是真的没人来</li>
+<li><strong>诚实</strong> — 明确标注数据滞后、地域不均衡、调研类指标的主观性</li>
+<li><strong>与代币解耦</strong> — 指数是纯数据产品，不驱动任何代币机制（理由见 §6）</li>
+</ol>
+<hr>
+<h2 id="2-指数结构">2. 指数结构</h2>
+<h3 id="2-1-四层框架">2.1 四层框架</h3>
+<pre><code>LKI 娱乐 / 电子音乐行业景气指数
+
+A 内容层 Content       作品与传播      权重 15%
+B 活动层 Activity      演出与音乐节    权重 25%
+C 消费层 Spending      真金白银        权重 40%   ← 最高
+D 分配层 Distribution  谁拿到了钱      权重 20%   ← 差异化核心
+</code></pre>
+<h3 id="2-2-权重设计理由-v0-1-公开可调整">2.2 权重设计理由（v0.1，公开可调整）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>权重</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>C 消费层</strong></td>
+<td><strong>40%</strong></td>
+<td><strong>最难作假</strong>。播放量可刷、粉丝可买、通稿可发，但酒水与门票消费是真实支付行为</td>
+</tr>
+<tr>
+<td><strong>B 活动层</strong></td>
+<td>25%</td>
+<td>行业主体。演出场次与场地数量直接反映行业活跃度</td>
+</tr>
+<tr>
+<td><strong>D 分配层</strong></td>
+<td>20%</td>
+<td>本指数的差异化所在，但数据依赖行业调研，粒度弱于财务数据，故不设最高权重</td>
+</tr>
+<tr>
+<td><strong>A 内容层</strong></td>
+<td>15%</td>
+<td><strong>最易被虚高误导</strong>（刷量、机器人播放），故权重最低</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>v0.1 的权重是<strong>先验设定</strong>，需在积累 4 期以上数据后回测调整。<strong>调整必须公开说明并保留历史版本</strong>，不得事后修改已发布的数值。</p>
+</blockquote>
+<hr>
+<h2 id="3-指标明细">3. 指标明细</h2>
+<blockquote>
+<p>每个指标给出：定义 / 数据源 / 频率 / 取数方式 / 局限。
+URL 为数据源官方入口，实际接口与授权以提供方为准。</p>
+</blockquote>
+<h3 id="a-层-内容层-content">A 层 · 内容层（Content）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>指标</th>
+<th>定义</th>
+<th>数据源</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A1</strong></td>
+<td>电子音乐新发行量</td>
+<td>期内新增电子音乐曲目 / EP / 专辑数量变化</td>
+<td><strong>Beatport</strong>（<code>api.beatport.com/v4/docs/</code>，官方开发者 API，OAuth）· <strong>SoundCloud</strong></td>
+<td>月</td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>榜单换手率</td>
+<td>Beatport Top 100 中「本期新进曲目」占比 —— 反映新作品能否进入主流视野</td>
+<td><strong>Beatport</strong> Top 100</td>
+<td>周</td>
+</tr>
+<tr>
+<td><strong>A3</strong></td>
+<td>流媒体热度</td>
+<td>电子音乐曲目的播放量变化</td>
+<td><strong>Spotify Web API</strong>（<code>developer.spotify.com</code>，免费）</td>
+<td>月</td>
+</tr>
+</tbody></table></div>
+<p><strong>局限</strong>：A2 的&quot;换手率&quot;是本指数自建指标，非行业标准；A3 无法区分真实收听与刷量，故整层权重设为最低。</p>
+<h3 id="b-层-活动层-activity">B 层 · 活动层（Activity）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>指标</th>
+<th>定义</th>
+<th>数据源</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>B1</strong></td>
+<td>大型演出场次与参与人数</td>
+<td>演唱会 / 音乐节场次、观众人次变化</td>
+<td><strong>Live Nation 财报</strong>（<code>news.livenationentertainment.com</code>）· <strong>中国演出行业协会</strong>（中国市场）</td>
+<td>季度 / 半年度</td>
+</tr>
+<tr>
+<td><strong>B2</strong></td>
+<td>音乐节数量与规模</td>
+<td>期内举办的电音节数量与平均规模</td>
+<td><strong>Pollstar</strong>（<code>pollstar.com</code>）· <strong>DJ Mag</strong> Top 100 Festivals</td>
+<td>年</td>
+</tr>
+<tr>
+<td><strong>B3</strong></td>
+<td>Club 活动场次</td>
+<td>夜店 / Livehouse 活动场次变化</td>
+<td><strong>Resident Advisor</strong>（<code>ra.co</code>）</td>
+<td>月</td>
+</tr>
+<tr>
+<td><strong>B4</strong></td>
+<td><strong>场地数量净变化</strong></td>
+<td>期内新增场地数 − 关闭场地数 —— <strong>行业内最直接的&quot;体温计&quot;</strong></td>
+<td><strong>NTIA × NIQ 夜经济监控</strong>（英国）· <strong>POI 数据源</strong>（其他市场，可自动化统计）</td>
+<td>季度</td>
+</tr>
+</tbody></table></div>
+<p><strong>局限</strong>：B2 为年度数据，与季度指数不同频，需在发布时注明&quot;沿用上一年度值&quot;；B3 依赖 RA 平台的覆盖率，非 RA 覆盖地区的活动会缺失。</p>
+<h3 id="c-层-消费层-spending-权重最高">C 层 · 消费层（Spending）—— 权重最高</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>指标</th>
+<th>定义</th>
+<th>数据源</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>C1</strong></td>
+<td>人均场内消费</td>
+<td>每位观众在场馆内的人均消费额（含<strong>酒水</strong>、餐饮、周边）</td>
+<td><strong>Live Nation 财报</strong> 之 <code>on-site spending per fan</code></td>
+<td>季度</td>
+</tr>
+<tr>
+<td><strong>C2</strong></td>
+<td>夜场酒水趋势</td>
+<td>酒吧 / 夜店的<strong>数量变化</strong>与<strong>酒水品类结构变化</strong></td>
+<td><strong>NTIA × NIQ《Night Time Economy Market Monitor》</strong>（<code>ntia.co.uk</code> / <code>nielseniq.com</code>，<strong>免费 PDF</strong>）</td>
+<td>季度</td>
+</tr>
+<tr>
+<td><strong>C3</strong></td>
+<td>酒类消费总量</td>
+<td>酒类销售与消费税统计数据</td>
+<td><strong>英国 HMRC</strong> · <strong>美国 TTB</strong> · 各国税务 / 统计机构</td>
+<td>月 / 季度</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么这一层最关键</strong>：夜场经济的结构是「<strong>门票覆盖成本，酒水贡献利润</strong>」。因此酒水与场内消费是行业<strong>最直接的盈利能力指标</strong>，也是<strong>最难注水</strong>的指标 —— 播放量可以买，但没人会为了数据好看去喝酒。</p>
+<p><strong>可引用的行业事实示例（来自 C2 数据源，2026 年）</strong>：</p>
+<ul>
+<li>英国夜店活动量自 2020 年<strong>下降 32.7%</strong></li>
+<li>2025 年英国夜经济<strong>约 28% 的企业消失、7.5 万个岗位流失</strong></li>
+<li>英国夜经济规模约 <strong>£160bn</strong></li>
+<li>品类分化：themed / craft bars 上升，<strong>cocktails 与 wine 下降</strong>；深夜酒吧与夜店渠道持续收缩</li>
+</ul>
+<h3 id="d-层-分配层-distribution-差异化核心">D 层 · 分配层（Distribution）—— 差异化核心</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>指标</th>
+<th>定义</th>
+<th>数据源</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>D1</strong></td>
+<td><strong>收入集中度</strong></td>
+<td>行业总收入中，<strong>Top 10% 从业者所占份额</strong>（外加 Gini 系数）—— 把「资金集中」这一现象<strong>量化</strong></td>
+<td><strong>行业内部调研</strong>（见下）</td>
+<td>季度</td>
+</tr>
+<tr>
+<td><strong>D2</strong></td>
+<td>票房 / 演出费分布</td>
+<td>不同量级艺人 / 场地的收入分布</td>
+<td><strong>Pollstar</strong> + 行业协会数据 + 行业调研</td>
+<td>季度</td>
+</tr>
+<tr>
+<td><strong>D3</strong></td>
+<td>中小从业者收入中位数</td>
+<td>中小 DJ、独立厂牌、单体场地的收入中位数变化</td>
+<td><strong>行业内部调研</strong></td>
+<td>季度</td>
+</tr>
+</tbody></table></div>
+<p><strong>数据获取方式（D 层）</strong>：
+D 层<strong>没有现成的公开数据源</strong>——这正是本指数的独家价值所在，也是难点所在。获取途径：</p>
+<ol>
+<li><strong>一手调研</strong>：面向 DJ、厂牌、场地、主办方的匿名问卷（收入区间、场次、结算周期）</li>
+<li><strong>合作方数据</strong>：参与方自愿提供的脱敏经营数据（脱敏口径需在报告中说明）</li>
+<li><strong>公开数据推算</strong>：由票房总额与演出场次推算收入分布的下界</li>
+</ol>
+<p><strong>局限（必须公开声明）</strong>：</p>
+<ul>
+<li>D 层依赖<strong>自愿参与的样本</strong>，存在<strong>自选择偏差</strong>（愿意填问卷的人未必代表全体）</li>
+<li>收入类问题敏感，回收率可能偏低，<strong>样本量小时应标注置信区间或直接标注&quot;样本不足&quot;</strong></li>
+<li><strong>绝不把推算值当作实测值发布</strong> —— 无法量化时必须如实写&quot;数据不足&quot;</li>
+</ul>
+<blockquote>
+<p><strong>D 层是本指数与所有现有行业报告的根本区别。</strong>
+现有报告回答&quot;这个行业值多少钱&quot;，本指数要回答&quot;<strong>这些钱流向了谁</strong>&quot;。</p>
+</blockquote>
+<hr>
+<h2 id="4-计算方式">4. 计算方式</h2>
+<h3 id="4-1-单指标处理">4.1 单指标处理</h3>
+<p>对每个子指标，计算<strong>同比变化率</strong>（消除季节性）：</p>
+<pre><code>r(i,t) = X(i,t) / X(i,t−4) − 1        （季度数据，t−4 = 去年同期）
+</code></pre>
+<p>对无季节性或不适用同比的指标（如 A2 换手率，本身已是比率），改用其<strong>绝对水平的变化</strong>。</p>
+<h3 id="4-2-指数合成">4.2 指数合成</h3>
+<pre><code>LKI(t) = 100 + Σ_i  w(i) × r(i,t) × 100
+</code></pre>
+<ul>
+<li><code>w(i)</code> = 该指标权重（层内先等权，再按 §2.2 的层权重缩放）</li>
+<li><strong>基期</strong>：首个完整可比期设为 <strong>LKI = 100</strong></li>
+<li><strong>方向统一</strong>：所有指标统一为「数值上升 = 行业景气度上升」，负向指标（如场地关闭数）取相反数</li>
+</ul>
+<h3 id="4-3-缺失值处理">4.3 缺失值处理</h3>
+<ul>
+<li>某指标当期数据缺失 → <strong>该指标权重按比例重新分配给同层其他指标</strong>，并在报告中明确标注</li>
+<li><strong>禁止用插值、平滑或预测值填补</strong> —— 宁可留空并说明，也不制造虚假精度</li>
+</ul>
+<hr>
+<h2 id="5-地域覆盖与合规边界">5. 地域覆盖与合规边界</h2>
+<h3 id="5-1-覆盖策略">5.1 覆盖策略</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>市场</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>英国</strong></td>
+<td>✅ <strong>v0.1 的完整骨架</strong></td>
+<td>NTIA / NIQ 体系成熟，C2 / B4 数据质量最高</td>
+</tr>
+<tr>
+<td><strong>美国 / 全球</strong></td>
+<td>✅ 部分覆盖</td>
+<td>Live Nation（C1 / B1）、Pollstar（B2）、TTB（C3）</td>
+</tr>
+<tr>
+<td><strong>东南亚</strong></td>
+<td>⏳ 待建</td>
+<td>项目目标市场，需自建场地与活动数据采集</td>
+</tr>
+<tr>
+<td><strong>中国大陆</strong></td>
+<td>✅ <strong>数据可用</strong>（见 5.2）</td>
+<td>数据来自公开的行业协会与官方统计</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-2-中国大陆-数据可用-业务不涉及">5.2 中国大陆：数据可用，业务不涉及</h3>
+<p><strong>数据层面</strong>：中国有官方口径的演出市场数据，本指数<strong>可以且应当纳入</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>内容</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>中国演出行业协会</strong></td>
+<td>《全国演出市场发展简报》：票房收入、场次、观众人次</td>
+<td><strong>半年度</strong>（例：2026 上半年全国营业性演出票房收入超 304 亿元；5,000 人以上大型演出 0.13 万场，同比 +13.06%）</td>
+</tr>
+<tr>
+<td><strong>文化和旅游部</strong></td>
+<td>演出市场简报</td>
+<td>季度 / 年度</td>
+</tr>
+<tr>
+<td><strong>国家统计局</strong></td>
+<td>文化及相关产业统计</td>
+<td>年度</td>
+</tr>
+<tr>
+<td><strong>腾讯音乐 (TME) / 网易云音乐</strong></td>
+<td>在线音乐业务数据（上市公司财报）</td>
+<td>季度</td>
+</tr>
+<tr>
+<td>POI 数据源</td>
+<td>夜店 / 酒吧 / Livehouse <strong>数量变化</strong>（自建统计）</td>
+<td>季度</td>
+</tr>
+</tbody></table></div>
+<p>⚠️ <strong>数据缺口必须如实标注</strong>：中国演出行业协会的简报口径为「<strong>不含娱乐场所演出</strong>」——
+也就是说 <strong>Livehouse、Club、夜店的演出不在其统计范围内</strong>，而这恰是电子音乐的主场。
+<strong>中国区在 v0.1 中只覆盖大型演出，不覆盖 Club 场景</strong>，报告中会明确标注该限制。</p>
+<p><strong>业务层面</strong>：本指数是<strong>统计产品</strong>，不涉及任何金融业务、不发行任何资产、不提供任何兑换或投资服务。
+因此其<strong>数据覆盖范围</strong>可以包含任何有公开统计的市场。
+但项目相关的任何<strong>代币 / 金融业务</strong>均<strong>不面向中国大陆用户</strong>、不在境内推广、不接受境内参与。</p>
+<blockquote>
+<p><strong>这条边界的意义</strong>：把「数据」与「业务」分开，指数就能合法地覆盖比业务大得多的市场；
+而数据覆盖面越大，指数的参考价值越高。<strong>解耦不是妥协，是扩张。</strong></p>
+</blockquote>
+<hr>
+<h2 id="6-与代币的关系-明确声明">6. 与代币的关系（明确声明）</h2>
+<p>本指数<strong>不驱动、不挂钩、不影响任何代币的机制</strong>，包括但不限于：供应量、销毁率、价格、治理权重。</p>
+<p><strong>为什么刻意解耦</strong>：</p>
+<pre><code>若同一主体既发布指数、又用该指数驱动自家代币的供应
+→ 该主体同时扮演「裁判」与「选手」
+→ 指数的任何变动都会被质疑「是否为了影响代币价格」
+→ 指数的公信力与代币的价值同时受损
+</code></pre>
+<p>指数公信力的唯一来源是：</p>
+<pre><code>数据可追溯  +  方法论公开  +  长期一致
+</code></pre>
+<p>（参照：主流链上价格预言机也并非由任何机构&quot;官方定价&quot;，而是多源聚合、算法公开，因而可被信任。）</p>
+<p><strong>若未来需要建立指数与链上机制的关联，必须先满足两个前提</strong>：</p>
+<ol>
+<li>指数已积累<strong>足够长的公开历史</strong>（建议 ≥ 8 期）且从未修改过已发布数值</li>
+<li>关联方式与利益冲突的处置方案<strong>事先公开</strong>，并接受第三方复核</li>
+</ol>
+<hr>
+<h2 id="7-发布与复核">7. 发布与复核</h2>
+<h3 id="7-1-发布内容">7.1 发布内容</h3>
+<p>每期发布应包含：</p>
+<ol>
+<li><strong>指数值</strong>与<strong>环比 / 同比变化</strong></li>
+<li><strong>分层贡献拆解</strong>（哪一层推动了变化）</li>
+<li><strong>原始数据附录</strong>（含来源、抓取时间、口径说明）</li>
+<li><strong>本期局限声明</strong>（缺失指标、样本量、数据滞后）</li>
+<li><strong>与上期的差异说明</strong>（若调整过权重或口径）</li>
+</ol>
+<h3 id="7-2-复核方式">7.2 复核方式</h3>
+<p>任何第三方均可复核：</p>
+<ul>
+<li>所有数据源为<strong>公开可访问</strong>（或可申请访问）</li>
+<li>所有公式在 §4 中给出，可逐步重算</li>
+<li>权重与基期明确，可复现</li>
+<li><strong>历史版本永久保留</strong>，修改需留痕</li>
+</ul>
+<h3 id="7-3-发布频率">7.3 发布频率</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 内容层</td>
+<td>月度</td>
+</tr>
+<tr>
+<td>B / C / D 层</td>
+<td>季度</td>
+</tr>
+<tr>
+<td><strong>指数整体</strong></td>
+<td><strong>季度发布</strong>（跟随最慢的权威数据源，避免制造虚假时效性）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="8-已知局限-诚实清单">8. 已知局限（诚实清单）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>局限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>数据滞后</strong></td>
+<td>最权威的数据源多为季度发布，指数无法领先于现实</td>
+</tr>
+<tr>
+<td><strong>地域不均衡</strong></td>
+<td>英国数据最完整，其他市场覆盖度较低；这是<strong>数据可得性</strong>而非重要性差异</td>
+</tr>
+<tr>
+<td><strong>D 层主观性</strong></td>
+<td>依赖自愿调研，存在自选择偏差，样本不足时结论不可靠</td>
+</tr>
+<tr>
+<td><strong>权重先验</strong></td>
+<td>v0.1 权重为经验设定，未经过回测</td>
+</tr>
+<tr>
+<td><strong>口径拼接</strong></td>
+<td>不同市场的数据口径不完全一致（如&quot;演出&quot;的定义），跨市场比较需谨慎</td>
+</tr>
+<tr>
+<td><strong>自建指标</strong></td>
+<td>A2（榜单换手率）等为本指数自建，非行业标准，解释力待验证</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>宁可暴露局限，也不制造精度幻觉。</strong> 一个标注了不确定性的指数，比一个看起来很精确但无法复核的指数更有用。</p>
+</blockquote>
+<hr>
+<h2 id="9-版本历史">9. 版本历史</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v0.1</td>
+<td>2026-09-17</td>
+<td>首版：四层框架（内容 / 活动 / 消费 / 分配）、权重先验设定、英国为完整骨架、中国区数据合入但标注 Club 场景缺口</td>
+</tr>
+</tbody></table></div>
+<hr>
+<p><em>本方法论为公开文件，可自由引用、转载与批评。所有数据来源均为公开渠道，算法与权重全部披露，欢迎独立复核。</em></p>
+
+  </article>
+  <p class="doc-foot">本文档是统计方法论，不是金融产品说明书，不构成投资建议或收益承诺；指数不挂钩任何代币。</p>
+</main>
+
+<footer class="doc-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+        <strong>LAK</strong>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;margin:0">本文档是统计方法论，不是金融产品说明书，不构成投资建议或收益承诺；指数不挂钩任何代币。</p>
+    </div>
+    <div>
+      <h4>Documents</h4>
+      <ul>
+        <li><a href="whitepaper.html">白皮书</a></li>
+        <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
+        <li><a href="industry-index.html">行业指数方法论</a></li>
+        <li><a href="onchain-activity.html">链上活动</a></li>
+        <li><a href="contract-review.html">合约审查</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">LAK © 2026 · MIT License · LAKBTC.com</div>
+</footer>
+
+</body>
+</html>
