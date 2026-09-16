@@ -1,16 +1,23 @@
 /**
- * LAK 流动性池（Uniswap V2）· 链上 K 线
+ * LAK / USDT 流动性池 · 链上 K 线
  *
- * 数据来源（两条互补路径）：
+ * 数据来源（两条互补路径，缺一会白屏）：
  *   ① 历史事件 → `data/pool-<network>.json`
  *      由 `scripts/export-pool.js` 在构建期从链上事件（Sync / Swap / Mint）导出为**同域静态文件**。
  *      为什么不直接在浏览器里读日志：公共 RPC 对 `eth_getLogs` 会返回**缺少 CORS 头**的响应
  *      或直接超时，而 `eth_call` 一直稳定 —— 实测结论，见 memory 记录。
  *   ② 当前储备 → 实时 `eth_call`（单次轻量调用，公共 RPC 可靠支持）
  *
- * 报价方向：**1 LAK = X WETH**（quote-per-base），与交易对命名「LAK / WETH」一致。
- *   价格**上升** = LAK 相对 WETH **升值**。储备比 r0/r1 与 r1/r0 互为倒数，
- *   本页全程只采用一种口径，避免「标题写 LAK/WETH、数值却是 LAK per WETH」这类反向误读。
+ * 🔴 报价口径（**链上不存在 LAK/USDT 交易对**，详见下方「关于 USDT 口径」）：
+ *   页面主口径 = **1 USDT 兑换的 LAK 数量**（LAK per USDT）。
+ *   ⚠️ 因此曲线**数值下降 = LAK 相对 USDT 升值**（同样的 USDT 能换到的 LAK 变少）。
+ *   而「LAK 估值变化」卡片改用 1 LAK 计价，涨跌与颜色符合直觉（升值为正、显示为绿）。
+ *
+ * 关于 USDT 口径：池子本身是 LAK/WETH。USDT 价 = (LAK/WETH) × (ETH/USD)，
+ *   其中 ETH/USD 取自**链上预言机**（Chainlink ETH/USD，读数公开可复核），
+ *   汇率在**构建期固定**（见 `oracle.ethUsd` / `oracle.updatedAt`）。
+ *   这与白皮书 7.6 节「按链上预言机市场参考价折算」是同一条思路。
+ *   测试网资产无价值，该数字**仅供机制演示**，不构成任何定价或估值依据。
  *
  * 原则：**不使用任何模拟或补齐数据**。测试网成交稀少时 K 线就稀疏，页面直白提示。
  */
@@ -19,8 +26,8 @@ import { price as fmtPrice, compact, dateMD, timeHM, dateTime, relTime } from '.
 
 const $ = (id) => document.getElementById(id);
 
-/** 1 LAK ≈ 2.7e-5 WETH，需 8 位小数才看得出波动 */
-const PD = 8;
+/** 1 USDT ≈ 15~42 LAK，2 位小数足够 */
+const PD = 2;
 const fmtQ = (v) => (v == null || Number.isNaN(v) ? '—' : fmtPrice(v, PD));
 
 const CFG = {
@@ -99,12 +106,18 @@ async function loadStatic() {
   }
 }
 
+/** WETH 计价 → LAK per USDT（与导出脚本同一口径，汇率取构建期固定的值） */
+function wethToQuote(priceWeth) {
+  const ethUsd = state.data?.oracle?.ethUsd;
+  if (!(priceWeth > 0) || !(ethUsd > 0)) return null;
+  return 1 / (priceWeth * ethUsd);
+}
+
 async function loadLive() {
   // 顺序请求（并发容易触发免费节点限流）；任一失败都会回退到导出快照
   const reservesHex = await rpc('eth_call', [{ to: state.data.pair, data: SEL.getReserves }, 'latest']);
   const r = decodeReserves(reservesHex);
-  // 1 LAK = ? WETH
-  const price = r && r.r0 > 0n ? Number(r.r1) / Number(r.r0) : null;
+  const priceWeth = r && r.r0 > 0n ? Number(r.r1) / Number(r.r0) : null;
 
   let supplyHex = null;
   try {
@@ -116,7 +129,7 @@ async function loadLive() {
   return {
     reserves: r ? { r0: r.r0.toString(), r1: r.r1.toString() } : null,
     lpSupply: supplyHex ? BigInt(supplyHex).toString() : null,
-    price,
+    price: wethToQuote(priceWeth), // LAK per USDT
   };
 }
 
@@ -125,6 +138,7 @@ async function loadLive() {
 function toCandles(points, bucketMs) {
   const map = new Map();
   for (const p of points || []) {
+    if (p.price == null) continue; // 无预言机时该字段为空，跳过而非补零
     const k = Math.floor(p.t / bucketMs) * bucketMs;
     let c = map.get(k);
     if (!c) {
@@ -155,7 +169,7 @@ function xLabel(t, points) {
 /** 自动粒度：按数据的实际时间跨度选桶，避免"整个区间只有 1 根 K 线" */
 function effectiveBucket() {
   if (state.bucketMs) return state.bucketMs;
-  const pts = state.data?.points || [];
+  const pts = (state.data?.points || []).filter((p) => p.price != null);
   const span = (pts.at(-1)?.t || 0) - (pts[0]?.t || 0);
   if (span <= 36e5 * 2) return MIN;        // ≤ 2 小时  → 1 分钟
   if (span <= 36e5 * 12) return 5 * MIN;   // ≤ 12 小时 → 5 分钟
@@ -174,7 +188,7 @@ function fmtBucket(ms) {
 
 function renderKpis() {
   const d = state.data;
-  const pts = d.points || [];
+  const pts = (d.points || []).filter((p) => p.price != null);
   const last = pts.at(-1);
   const first = pts[0];
 
@@ -182,25 +196,27 @@ function renderKpis() {
   const price = state.live?.price ?? (last ? last.price : null);
   const res = state.live?.reserves || d.reserves;
 
-  // 单位放副行：8 位小数 + "WETH" 会把卡片挤到换行（实测），主值只留数字
-  $('kpi-price').textContent = price ? fmtQ(price) : '—';
-  $('kpi-price-foot').textContent = price ? `WETH · 1 WETH ≈ ${fmtPrice(1 / price, 0)} LAK` : '—';
+  // 主口径：1 USDT 兑换的 LAK 数量
+  $('kpi-price').textContent = price ? fmtQ(price) + ' LAK' : '—';
+  $('kpi-price-foot').textContent = price ? `1 LAK ≈ ${fmtPrice(1 / price, 6)} USDT` : '—';
 
-  const change = first && last && first.price ? ((last.price - first.price) / first.price) * 100 : 0;
+  // 涨跌改用「1 LAK 计价」：升值为正，颜色符合直觉。
+  // （若直接用 LAK per USDT 的数值变化，LAK 升值会显示成负值，容易被读反。）
+  const change = first && last && first.price ? (first.price / last.price - 1) * 100 : 0;
   const chg = $('kpi-change');
   chg.textContent = last ? (change >= 0 ? '+' : '') + change.toFixed(2) + '%' : '—';
   chg.className = 'kpi-value ' + (change > 0 ? 'up' : change < 0 ? 'down' : '');
-  $('kpi-change-foot').textContent = first ? `自建池以来 · ${relTime(first.t)}起` : '—';
+  $('kpi-change-foot').textContent = first ? `自建池以来 · 以 1 LAK 计价` : '—';
 
   $('kpi-res-lak').textContent = res ? compact(Number(res.r0) / 1e18, 2) + ' LAK' : '—';
-  $('kpi-res-weth').textContent = res ? fmtPrice(Number(res.r1) / 1e18, 6) + ' WETH' : '—';
+  $('kpi-res-weth').textContent = res ? fmtPrice(Number(res.r1) / 1e18, 6) + ' ' + (d.nativeQuoteSymbol || 'WETH') : '—';
 
   $('kpi-trades').textContent = d.trades.length;
   $('kpi-volume').textContent = fmtPrice(d.trades.reduce((a, b) => a + b.weth, 0), 6) + ' WETH';
 }
 
 function renderChart() {
-  const pts = state.data.points || [];
+  const pts = (state.data.points || []).filter((p) => p.price != null);
   const bucket = effectiveBucket();
   const candles = toCandles(pts, bucket);
 
@@ -215,8 +231,7 @@ function renderChart() {
   const cfg = {
     candles,
     volume: true,
-    // 右侧留宽：报价为 0.00002720 这类 8 位小数
-    padding: { t: 14, r: 96, b: 22, l: 8 },
+    padding: { t: 14, r: 62, b: 22, l: 8 },
     yFormat: (v) => fmtQ(v),
     xFormat: (t) => xLabel(t, pts),
     onHover: (i) => {
@@ -266,13 +281,17 @@ function renderPoolInfo() {
   const d = state.data;
   const res = state.live?.reserves || d.reserves;
   const supply = state.live?.lpSupply || d.lpSupply;
+  const nat = d.nativeQuoteSymbol || 'WETH';
+  const rate = d.oracle && d.oracle.ethUsd ? fmtPrice(d.oracle.ethUsd, 2) : null;
   $('pool-info').innerHTML = `
     <tr><td>交易对</td><td class="mono"><a href="${CFG.explorer}/address/${d.pair}" target="_blank" rel="noopener">${d.pair.slice(0, 10)}…${d.pair.slice(-8)} ↗</a></td></tr>
     <tr><td>协议</td><td>${d.protocol}（${CFG.chainName}）</td></tr>
     <tr><td>储备 ${d.tokenSymbol}</td><td class="mono">${res ? fmtPrice(Number(res.r0) / 1e18, 4) : '—'}</td></tr>
-    <tr><td>储备 ${d.quoteSymbol}</td><td class="mono">${res ? fmtPrice(Number(res.r1) / 1e18, 6) : '—'}</td></tr>
+    <tr><td>储备 ${nat}</td><td class="mono">${res ? fmtPrice(Number(res.r1) / 1e18, 6) : '—'}</td></tr>
     <tr><td>LP 总供应</td><td class="mono">${supply ? fmtPrice(Number(supply) / 1e18, 6) : '—'}</td></tr>
     <tr><td>LP 持有者</td><td class="mono">国库多签（凭证锁进国库）</td></tr>
+    <tr><td>折算汇率</td><td class="mono">${rate ? `1 ETH = ${rate} USD` : '—'}</td></tr>
+    <tr><td>汇率来源</td><td class="mono">${d.oracle ? `<a href="${CFG.explorer}/address/${d.oracle.address}" target="_blank" rel="noopener">${d.oracle.label} ↗</a>` : '—'}</td></tr>
     <tr><td>建池区块</td><td class="mono">${d.createBlock}</td></tr>
     <tr><td>数据导出块</td><td class="mono">${d.latestBlock}</td></tr>`;
 }
@@ -310,9 +329,10 @@ async function load({ silent } = {}) {
         /* 实时读取失败不致命：页面继续使用导出快照 */
       });
     const d = state.data;
+    const seen = d.oracle ? ` · USDT 口径按 ${d.oracle.label} ${fmtPrice(d.oracle.ethUsd, 2)} USD 折算（${timeHM(new Date(d.oracle.updatedAt).getTime())}）` : '';
     $('foot-src').textContent =
       `历史事件：${d.pair.slice(0, 10)}… 的链上日志（区块 ${d.createBlock}–${d.latestBlock}），由 export-pool.js 于 ${timeHM(new Date(d.exportedAt).getTime())} 导出 · ` +
-      `当前储备：实时 eth_call · 更新于 ${timeHM(Date.now())}`;
+      `当前储备：实时 eth_call${seen}`;
   } catch (e) {
     $('status-slot').innerHTML = '<span class="pill down">读取失败</span>';
     $('foot-src').textContent = '读取数据失败：' + (e.message || e);

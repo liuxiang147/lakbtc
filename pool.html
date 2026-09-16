@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAKBTC · 流动性池 K 线</title>
-<meta name="description" content="LAKBTC.COM 流动性池链上 K 线：直接读取 Uniswap V2 交易对的链上事件日志，公开可验证。当前为 Sepolia 测试网演练数据。">
+<title>LAKBTC · LAK / USDT 流动性池</title>
+<meta name="description" content="LAKBTC.COM 流动性池链上行情：直接读取 Uniswap V2 交易对的链上事件日志，USDT 口径由链上预言机折算，公开可验证。当前为 Sepolia 测试网演练数据。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/board.css?v=4">
 </head>
@@ -38,18 +38,20 @@
   <div class="banner warn">
     <b>Sepolia 测试网演练数据</b> · 本页所有价格与成交量均来自测试网链上真实事件，但测试网资产
     <b>没有市场价值</b>，该价格不构成任何定价、参考价或投资依据。
+    链上<b>不存在 LAK/USDT 交易对</b>：USDT 口径由本池 LAK/WETH 储备比 ×
+    <b>链上预言机 ETH/USD</b> 折算而来，汇率在构建期固定，详见页脚与「池子信息」。
   </div>
 
   <!-- KPI -->
   <section class="section">
     <div class="grid kpi-grid">
       <div class="card kpi">
-        <div class="kpi-label">1 LAK 兑换</div>
+        <div class="kpi-label">1 USDT 兑换</div>
         <div class="kpi-value" id="kpi-price">—</div>
         <div class="kpi-foot" id="kpi-price-foot">—</div>
       </div>
       <div class="card kpi">
-        <div class="kpi-label">区间变化</div>
+        <div class="kpi-label">LAK 估值变化</div>
         <div class="kpi-value" id="kpi-change">—</div>
         <div class="kpi-foot" id="kpi-change-foot">—</div>
       </div>
@@ -66,7 +68,7 @@
       <div class="card kpi">
         <div class="kpi-label">累计成交量</div>
         <div class="kpi-value" id="kpi-volume">—</div>
-        <div class="kpi-foot">以 WETH 计</div>
+        <div class="kpi-foot">以 WETH 计（池内对手资产）</div>
       </div>
     </div>
   </section>
@@ -74,7 +76,7 @@
   <!-- K 线主图 -->
   <section class="card section">
     <div class="card-head">
-      <div class="card-title">LAK / WETH K 线 <small id="chart-count">加载中…</small></div>
+      <div class="card-title">LAK / USDT K 线 <small id="chart-count">加载中…</small></div>
       <div class="seg" id="gran-seg">
         <button data-ms="0" class="active">自动</button>
         <button data-ms="3600000">1H</button>
@@ -83,6 +85,11 @@
       </div>
     </div>
     <div class="chart-box" style="height:380px"><canvas id="pool-chart"></canvas></div>
+    <div class="hint" style="margin-top:10px">
+      报价为 <b>1 USDT 兑换的 LAK 数量</b>。
+      ⚠️ 因此曲线<b>数值下降 = LAK 相对 USDT 升值</b>（同样的 USDT 能换到的 LAK 变少）——
+      上方「LAK 估值变化」卡片已改用 1 LAK 计价，升值为正、显示为绿。
+    </div>
 
     <div id="chart-empty" class="notice-inline" style="display:none">
       <div class="notice-inline-title">K 线数据不足</div>
@@ -98,7 +105,7 @@
         <table class="data">
           <thead>
             <tr>
-              <th>时间</th><th>方向</th><th>支付</th><th>获得</th><th>成交均价</th><th>区块</th><th>交易</th>
+              <th>时间</th><th>方向</th><th>支付</th><th>获得</th><th>均价 LAK/USDT</th><th>区块</th><th>交易</th>
             </tr>
           </thead>
           <tbody id="trade-body"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
@@ -113,18 +120,17 @@
       </table>
       <div class="hint" style="margin-top:12px">
         K 线由链上 <span class="mono">Sync</span> 事件的储备比值聚合而成，每个价格点都可在区块浏览器复核。
-        报价方向为 <b>1 LAK = X WETH</b>（与交易对命名一致），数值<b>上升</b>代表 LAK 相对 WETH <b>升值</b>。
         成交稀少时图会稀疏 —— 本页<b>不使用任何模拟或补齐数据</b>。
       </div>
     </div>
   </div>
 
   <footer class="footer">
-    <div>LAKBTC.COM · 流动性池数据来自链上事件日志，公开可验证。测试网演练数据，不构成投资建议或任何价格承诺。</div>
+    <div>LAKBTC.COM · 数据来自链上事件日志与链上预言机，公开可验证。测试网演练数据，不构成投资建议或任何价格承诺。</div>
     <div id="foot-src" class="mono">—</div>
   </footer>
 </main>
 
-<script type="module" src="assets/js/pool.js?v=10"></script>
+<script type="module" src="assets/js/pool.js?v=11"></script>
 </body>
 </html>

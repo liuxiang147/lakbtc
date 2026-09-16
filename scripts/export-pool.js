@@ -36,6 +36,20 @@ const TOPIC = {
 
 const ERC20_LP = ["function totalSupply() view returns (uint256)", "function balanceOf(address) view returns (uint256)"];
 
+/* Chainlink 聚合器 —— 用于把「WETH 计价」折算成「USDT 计价」。
+   池子本身是 LAK/WETH（链上不存在 LAK/USDT 交易对），要按 USDT 报价只能
+   借用 ETH/USD 市场价折算收益：LAK/USDT = (LAK/WETH) × (ETH/USD)。
+   这正是白皮书 7.6 节「按链上预言机市场参考价折算」的同一思路，
+   且预言机地址与读数均公开、可在区块浏览器复核。 */
+const AGGREGATOR_ABI = [
+  "function latestRoundData() view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)",
+  "function decimals() view returns (uint8)",
+  "function description() view returns (string)",
+];
+const CHAINLINK = {
+  sepolia: { ethUsd: "0x694AA1769357215DE4FAC081bf1f309aDC325306", label: "Chainlink ETH/USD" },
+};
+
 function readJson(rel) {
   const f = path.join(__dirname, "..", rel);
   if (!fs.existsSync(f)) throw new Error("缺少文件: " + rel);
@@ -181,13 +195,56 @@ async function main() {
 
   /* ---------------------------- 3. LP 数据 ---------------------------- */
 
-  const lp = new ethers.Contract(pairAddress, ERC20_LP, new ethers.JsonRpcProvider(DEFAULT_RPCS[0]));
   const lpSupply = await tryAll("totalSupply", (p) =>
     new ethers.Contract(pairAddress, ERC20_LP, p).totalSupply()
   );
   const lpBalance = await tryAll("balanceOf", (p) =>
     new ethers.Contract(pairAddress, ERC20_LP, p).balanceOf(pool.lpHolder)
   );
+
+  /* ---------------- 3.5 预言机：WETH 计价 → USDT 计价 ---------------- */
+
+  const cl = CHAINLINK[network];
+  let oracle = null;
+  if (cl) {
+    oracle = await tryAll("chainlink", async (p) => {
+      const c = new ethers.Contract(cl.ethUsd, AGGREGATOR_ABI, p);
+      const [d, r, desc] = await Promise.all([c.decimals(), c.latestRoundData(), c.description()]);
+      const px = Number(r[1]) / 10 ** Number(d);
+      if (!(px > 0)) throw new Error("预言机返回非正数");
+      return {
+        label: cl.label,
+        address: cl.ethUsd,
+        ethUsd: px,
+        decimals: Number(d),
+        roundId: r[0].toString(),
+        updatedAt: new Date(Number(r[3]) * 1000).toISOString(),
+        description: desc,
+      };
+    });
+  }
+
+  /* 折算口径（必须与前端保持一致）：
+       原生（链上事实）  priceWeth = 1 LAK = ? WETH   ← 池子储备比，可直接复核
+       折算（派生）      1 LAK  = ? USDT = priceWeth × ethUsd
+                         1 USDT = ? LAK  = 1 / (priceWeth × ethUsd)   ← 页面主口径
+     ⚠️ 全量历史点统一用**导出时刻**的 ETH/USD：这样就只是「同一个常数倍缩放」，
+        K 线形状与相对变化完全不受影响；但绝对值会随下次导出的汇率整体平移，
+        故页面对汇率时点有明确标注。测试网资产无价值，该数字仅用于机制演示。 */
+  const ethUsd = oracle ? oracle.ethUsd : null;
+  const toQuote = (priceWeth) => {
+    if (!(priceWeth > 0) || !(ethUsd > 0)) return null;
+    return 1 / (priceWeth * ethUsd); // LAK per USDT
+  };
+
+  for (const p of points) {
+    p.priceWeth = p.price;          // 保留原生口径备查
+    p.price = toQuote(p.priceWeth);
+  }
+  for (const t of trades) {
+    t.priceWeth = t.price;
+    t.price = toQuote(t.priceWeth);
+  }
 
   /* ---------------------------- 4. 写出 ---------------------------- */
 
@@ -197,7 +254,8 @@ async function main() {
     pair: pairAddress,
     token: deployment.address,
     tokenSymbol: deployment.symbol || "LAK",
-    quoteSymbol: "WETH",
+    priceUnit: "LAK per USDT",
+    nativeQuoteSymbol: "WETH",
     protocol: "Uniswap V2",
     createBlock: fromBlock,
     latestBlock,
@@ -206,6 +264,10 @@ async function main() {
     lpSupply: lpSupply.toString(),
     lpHolder: pool.lpHolder,
     lpBalance: lpBalance.toString(),
+    oracle,
+    quoteNote: oracle
+      ? `链上不存在 LAK/USDT 交易对：本页 USDT 口径由本池 LAK/WETH 储备比 × ${oracle.label}（${oracle.ethUsd.toFixed(2)} USD）折算而来，预言机读数公开可验证`
+      : "未配置预言机，页面将回退为 WETH 原生计价",
     points,
     trades,
     note: "测试网演练数据；由 scripts/export-pool.js 于构建期从链上事件导出，不含任何模拟或补齐数据",
