@@ -1,10 +1,17 @@
 /**
  * LAKBTC 官网链上交互
  *
- * - 写入（转账 / 添加代币）：通过 window.ethereum 调用（MetaMask 等）
+ * - 写入（转账 / 添加代币）：通过浏览器钱包注入的 provider 调用
+ *   （MetaMask / OKX Wallet / Rabby / Coinbase Wallet / TokenPocket 等）
  * - 只读（名称 / 精度 / 总供应 / 余额）：优先走钱包；未安装或未连接钱包时，
  *   自动回退到公共 RPC 节点，保证任何访客都能看到真实链上数据。
  * 不依赖任何第三方库。
+ *
+ * ⚠️ 多钱包共存的两个坑（本文件为此统一走 state.wallet.provider）：
+ *   1. OKX Wallet 除了注入 window.ethereum，还提供独立的 window.okxwallet；
+ *      多扩展共存时它不一定出现在 window.ethereum.providers 数组里，必须单独收集。
+ *   2. 多个扩展会互相抢注 window.ethereum —— 直接读它会出现"点按钮却是另一个钱包弹窗"。
+ *      故检测到 2 个以上钱包时，由用户显式切换，而不是猜。
  */
 
 const $ = (id) => document.getElementById(id);
@@ -51,6 +58,58 @@ const PUBLIC_RPC = {
 // 页面默认展示的链（当前官方部署在 Sepolia 测试网）
 const DEFAULT_CHAIN_ID = 11155111;
 
+/* ------------------------- 浏览器钱包识别 ------------------------- */
+
+/**
+ * 各钱包的注入特征，按识别优先级排列。
+ * ⚠️ 每个 test 都包在 try 里：部分钱包把标志位写成 getter，读它会抛错，
+ *    一旦抛出就会打断整轮检测（"装了钱包却提示未检测到"多源于此）。
+ */
+const WALLET_HINTS = [
+  { name: "OKX Wallet", test: (p) => !!(p.isOkxWallet || p.isOKExWallet) },
+  { name: "MetaMask", test: (p) => !!p.isMetaMask && !p.isBraveWallet },
+  { name: "Rabby", test: (p) => !!p.isRabby },
+  { name: "Coinbase Wallet", test: (p) => !!(p.isCoinbaseWallet || p.isCoinbaseBrowser) },
+  { name: "TokenPocket", test: (p) => !!p.isTokenPocket },
+  { name: "Bitget Wallet", test: (p) => !!(p.isBitKeep || p.isBitgetWallet) },
+  { name: "imToken", test: (p) => !!p.isImToken },
+  { name: "Brave Wallet", test: (p) => !!p.isBraveWallet },
+];
+
+function walletNameOf(provider) {
+  for (const h of WALLET_HINTS) {
+    try {
+      if (h.test(provider)) return h.name;
+    } catch {
+      /* 标志位读取失败 → 继续试下一个特征 */
+    }
+  }
+  return "浏览器钱包";
+}
+
+/** 收集页面里所有可用的钱包 provider（按对象引用去重） */
+function detectWallets() {
+  const out = [];
+  const push = (p) => {
+    if (!p || typeof p.request !== "function") return;
+    if (out.some((w) => w.provider === p)) return;
+    out.push({ provider: p, name: walletNameOf(p) });
+  };
+
+  // 多扩展共存时，各钱包会被收进 window.ethereum.providers 数组
+  const eth = window.ethereum;
+  const list = Array.isArray(eth?.providers) && eth.providers.length ? eth.providers : eth ? [eth] : [];
+  list.forEach(push);
+
+  // OKX Wallet 的独立命名空间：多扩展共存时不一定出现在上面的数组里，必须单独收集
+  push(window.okxwallet);
+
+  return out;
+}
+
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
 /* ------------------------- ERC-20 编码工具 ------------------------- */
 
 const SIG = {
@@ -65,9 +124,17 @@ const SIG = {
 const pad = (hex) => hex.replace(/^0x/, "").padStart(64, "0");
 const toHex = (v) => BigInt(v).toString(16).padStart(64, "0");
 
+/** 所有写入 / 读取钱包的操作都走当前选中的钱包，而不是盲目用 window.ethereum */
 async function rpc(method, params) {
-  if (!window.ethereum) throw new Error("未检测到钱包，请先安装 MetaMask");
-  return window.ethereum.request({ method, params });
+  const provider = state.wallet && state.wallet.provider;
+  if (!provider) {
+    throw new Error(
+      state.wallets.length
+        ? "请在页面上选择一个钱包后再试"
+        : "未检测到浏览器钱包 —— 可安装 MetaMask / OKX Wallet 等扩展；手机钱包请复制合约地址手动「导入代币」"
+    );
+  }
+  return provider.request({ method, params });
 }
 
 function decodeUint(hex) {
@@ -107,6 +174,8 @@ const state = {
   account: "",
   chainId: DEFAULT_CHAIN_ID, // 当前查看的合约所在链
   walletChainId: null, // 钱包实际所在链
+  wallets: [], // 检测到的全部钱包
+  wallet: null, // 当前选中的 { provider, name }
 };
 
 const chainLabel = (id) => NETWORKS[id] || `Chain ${id}`;
@@ -119,14 +188,114 @@ function setMsg(text, kind = "") {
 
 function updateNetworkTag() {
   const node = $("networkTag");
+  const walletName = state.wallet ? state.wallet.name : "";
   if (!state.walletChainId) {
-    node.textContent = `未连接 · 只读 ${chainLabel(state.chainId)}`;
+    node.textContent = `未连接 · 只读 ${chainLabel(state.chainId)}` + (walletName ? ` · ${walletName}` : "");
     return;
   }
   node.textContent =
     state.walletChainId === state.chainId
-      ? chainLabel(state.walletChainId)
+      ? `${chainLabel(state.walletChainId)}${walletName ? " · " + walletName : ""}`
       : `钱包在 ${chainLabel(state.walletChainId)} · 合约在 ${chainLabel(state.chainId)}`;
+}
+
+/* --------------------------- 钱包列表渲染 --------------------------- */
+
+const boundProviders = new WeakSet(); // 避免对同一 provider 重复绑定事件
+
+function bindWalletEvents(provider) {
+  if (!provider || typeof provider.on !== "function" || boundProviders.has(provider)) return;
+  boundProviders.add(provider);
+  provider.on("accountsChanged", (accs) => {
+    state.account = accs[0] || "";
+    $("connectBtn").textContent = state.account
+      ? state.account.slice(0, 6) + "..." + state.account.slice(-4)
+      : "连接钱包";
+    updateNetworkTag();
+    refresh();
+  });
+  provider.on("chainChanged", () => location.reload());
+}
+
+function renderWallets() {
+  const slot = $("walletSlot");
+  const btn = $("watchBtn");
+  if (!slot || !btn) return;
+
+  if (!state.wallets.length) {
+    slot.textContent =
+      "未检测到浏览器钱包 —— 可安装 MetaMask、OKX Wallet 等扩展；手机钱包请复制上方合约地址手动「导入代币」。";
+    btn.textContent = "添加 LAK 到钱包";
+    return;
+  }
+
+  const active = state.wallet || state.wallets[0];
+  btn.textContent = `添加 LAK 到 ${active.name}`;
+
+  const others = state.wallets.filter((w) => w !== active);
+  slot.innerHTML = others.length
+    ? `已选用 <b>${esc(active.name)}</b>，可切换：` +
+      others
+        .map(
+          (w) =>
+            `<button type="button" class="btn btn-ghost wallet-pick" data-w="${esc(w.name)}"` +
+            ` style="padding:2px 10px;font-size:12.5px;margin:4px 4px 0 0">${esc(w.name)}</button>`
+        )
+        .join("")
+    : `已检测到 <b>${esc(active.name)}</b>`;
+
+  slot.querySelectorAll(".wallet-pick").forEach((b) => {
+    b.addEventListener("click", () => selectWallet(b.dataset.w));
+  });
+}
+
+async function selectWallet(name) {
+  const w = state.wallets.find((x) => x.name === name);
+  if (!w || w === state.wallet) return;
+
+  state.wallet = w;
+  state.account = ""; // 换了钱包，之前的账户与链状态一律作废
+  state.walletChainId = null;
+  $("connectBtn").textContent = "连接钱包";
+  bindWalletEvents(w.provider);
+  renderWallets();
+  updateNetworkTag();
+  await refresh();
+  setMsg(`已切换到 ${w.name}，请重新点击「连接钱包」`, "ok");
+}
+
+/**
+ * ⚠️ 给钱包请求加超时。
+ *    某些扩展在「未解锁 / 未初始化」时既不返回结果也不抛错 —— 裸 await 会把调用方永久挂住。
+ *    这里每个钱包最多等 1.2 秒，超时按「未授权」处理。
+ */
+const withTimeout = (promise, ms, label) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} 超时`)), ms)),
+  ]);
+
+async function initWallets() {
+  state.wallets = detectWallets();
+
+  // 优先选「已经授权过账号」的那个（eth_accounts 非空），否则取检测到的第一个
+  let chosen = null;
+  for (const w of state.wallets) {
+    try {
+      // EIP-1193：request 收的是一个 { method, params } 对象，不是字符串
+      const accs = await withTimeout(w.provider.request({ method: "eth_accounts" }), 1200, w.name);
+      if (accs && accs.length) {
+        chosen = w;
+        break;
+      }
+    } catch {
+      /* 钱包抛错或超时 → 当作未授权，继续试下一个 */
+    }
+  }
+
+  state.wallet = chosen || state.wallets[0] || null;
+  if (state.wallet) bindWalletEvents(state.wallet.provider);
+  renderWallets();
 }
 
 /* ------------------------------ 链上调用 ----------------------------- */
@@ -153,7 +322,7 @@ async function publicCall(sig, data = "") {
 
 /** 钱包已连接且链一致时优先走钱包，否则回退公共节点 */
 async function ethCall(sig, data = "") {
-  if (window.ethereum && state.account && state.walletChainId === state.chainId) {
+  if (state.wallet && state.account && state.walletChainId === state.chainId) {
     const res = await rpc("eth_call", [{ to: state.token, data: sig + data }, "latest"]);
     return res && res !== "0x" ? res : "0x0";
   }
@@ -170,6 +339,7 @@ async function connect() {
     $("connectBtn").textContent = state.account.slice(0, 6) + "..." + state.account.slice(-4);
     updateNetworkTag();
     await refresh();
+    setMsg(`已连接 ${state.wallet ? state.wallet.name : "钱包"}：${state.account}`, "ok");
   } catch (e) {
     setMsg(e.message || String(e), "err");
   }
@@ -267,7 +437,6 @@ async function send() {
 
 async function watch() {
   try {
-    if (!state.account) await connect();
     if (!state.token) return setMsg("请先加载合约地址", "err");
     const added = await rpc("wallet_watchAsset", [
       {
@@ -275,9 +444,13 @@ async function watch() {
         options: { address: state.token, symbol: state.symbol, decimals: state.decimals, image: LOGO_URL },
       },
     ]);
-    setMsg(added ? "已添加到钱包" : "已取消", added ? "ok" : "");
+    setMsg(added ? `已添加到 ${state.wallet.name}` : "已取消", added ? "ok" : "");
   } catch (e) {
-    setMsg(e.message || String(e), "err");
+    // 部分钱包不支持 wallet_watchAsset（或用户拒绝）—— 与其只报错，不如给出可手动添加的地址
+    setMsg(
+      `自动添加失败（${e.message || e}）。可在钱包里手动「导入代币」，合约地址：${state.token}`,
+      "err"
+    );
   }
 }
 
@@ -303,25 +476,19 @@ $("loadBtn").addEventListener("click", () => loadToken());
 $("sendBtn").addEventListener("click", send);
 $("watchBtn").addEventListener("click", watch);
 
-(function boot() {
+(async function boot() {
+  // 先加载合约：只读走公共 RPC，不受「是否装了钱包 / 钱包是否卡住」影响。
+  // ⚠️ 顺序不能反过来 —— 若先 await initWallets()，某个扩展在未解锁时可能一直不返回，
+  //    会把链上数据一起卡成空白。钱包探测只影响写入功能（连接 / 转账 / 添加代币）。
   const saved = localStorage.getItem(STORE_KEY);
   const addr = saved || DEPLOYED[DEFAULT_CHAIN_ID];
-  if (!addr) return;
-  $("tokenInput").value = addr;
-  if (!saved) setMsg("已自动载入官方合约，无需连接钱包即可查看链上数据", "ok");
-  loadToken(addr);
-})();
+  if (addr) {
+    $("tokenInput").value = addr;
+    if (!saved) setMsg("已自动载入官方合约，无需连接钱包即可查看链上数据", "ok");
+    loadToken(addr);
+  }
 
-if (window.ethereum) {
-  window.ethereum.on?.("accountsChanged", (accs) => {
-    state.account = accs[0] || "";
-    $("connectBtn").textContent = state.account
-      ? state.account.slice(0, 6) + "..." + state.account.slice(-4)
-      : "连接钱包";
-    updateNetworkTag();
-    refresh();
-  });
-  window.ethereum.on?.("chainChanged", () => location.reload());
-}
+  await initWallets();
+})();
 
 animateCount();

@@ -83,7 +83,7 @@
 
   <section id="app" class="panel">
     <h2>链上交互</h2>
-    <p class="sub">已内置 Sepolia 官方合约，<b>无需连接钱包即可查看链上实时数据</b>；连接 MetaMask 后可查询余额并发起转账（页面直连 RPC，无后端、无第三方库）。</p>
+    <p class="sub">已内置 Sepolia 官方合约，<b>无需连接钱包即可查看链上实时数据</b>；连接浏览器钱包（MetaMask / OKX Wallet 等）后可查询余额、发起转账，并把 LAK 一键添加进钱包（页面直连 RPC，无后端、无第三方库）。</p>
     <div class="grid-2">
       <div class="card">
         <label>ERC-20 合约地址</label>
@@ -104,7 +104,8 @@
           <input id="amountInput" placeholder="数量，如 100" inputmode="decimal" />
           <button id="sendBtn" class="btn btn-primary">转账</button>
         </div>
-        <div class="row"><button id="watchBtn" class="btn btn-ghost">添加 LAK 到 MetaMask</button></div>
+        <div class="row"><button id="watchBtn" class="btn btn-ghost">添加 LAK 到钱包</button></div>
+        <div id="walletSlot" class="meta"></div>
       </div>
     </div>
     <div id="msg" class="msg"></div>
@@ -231,6 +232,6 @@
 </footer>
 
 <script src="assets/js/cyber-bg.js?v=1"></script>
-<script src="assets/js/token.js?v=5" type="module"></script>
+<script src="assets/js/token.js?v=7" type="module"></script>
 </body>
 </html>
