@@ -38,7 +38,7 @@ const NAV = (home, link, homeLabel, linkLabel) => `
       <a href="${home}#eco">Ecosystem</a>
       <a href="board.html">实时看板</a>
       <a href="pool.html">流动性池</a>
-      <a href="industry-index.html">行业指数</a>
+      ${link === "industry-index.html" ? "" : '<a href="industry-index.html">行业指数</a>'}
       <a class="on" href="${link}">${linkLabel}</a>
     </nav>
     <a class="btn btn-primary" href="${home}">${homeLabel}</a>
