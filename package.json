@@ -33,6 +33,7 @@
     "index:collect": "node scripts/collect-index.js",
     "index:beatport": "node scripts/collect-beatport.js",
     "index:build": "node scripts/build-index.js",
+    "trade": "node scripts/trade.js",
     "solana:mint": "node chains/solana/createMint.mjs"
   },
   "dependencies": {
