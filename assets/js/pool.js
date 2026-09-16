@@ -8,12 +8,20 @@
  *      或直接超时，而 `eth_call` 一直稳定 —— 实测结论，见 memory 记录。
  *   ② 当前储备 → 实时 `eth_call`（单次轻量调用，公共 RPC 可靠支持）
  *
+ * 报价方向：**1 LAK = X WETH**（quote-per-base），与交易对命名「LAK / WETH」一致。
+ *   价格**上升** = LAK 相对 WETH **升值**。储备比 r0/r1 与 r1/r0 互为倒数，
+ *   本页全程只采用一种口径，避免「标题写 LAK/WETH、数值却是 LAK per WETH」这类反向误读。
+ *
  * 原则：**不使用任何模拟或补齐数据**。测试网成交稀少时 K 线就稀疏，页面直白提示。
  */
 import { candleChart } from './core/charts.js';
 import { price as fmtPrice, compact, dateMD, timeHM, dateTime, relTime } from './core/format.js';
 
 const $ = (id) => document.getElementById(id);
+
+/** 1 LAK ≈ 2.7e-5 WETH，需 8 位小数才看得出波动 */
+const PD = 8;
+const fmtQ = (v) => (v == null || Number.isNaN(v) ? '—' : fmtPrice(v, PD));
 
 const CFG = {
   chainName: 'Sepolia 测试网',
@@ -95,7 +103,8 @@ async function loadLive() {
   // 顺序请求（并发容易触发免费节点限流）；任一失败都会回退到导出快照
   const reservesHex = await rpc('eth_call', [{ to: state.data.pair, data: SEL.getReserves }, 'latest']);
   const r = decodeReserves(reservesHex);
-  const price = r ? Number(r.r0) / Number(r.r1) : null;
+  // 1 LAK = ? WETH
+  const price = r && r.r0 > 0n ? Number(r.r1) / Number(r.r0) : null;
 
   let supplyHex = null;
   try {
@@ -173,8 +182,9 @@ function renderKpis() {
   const price = state.live?.price ?? (last ? last.price : null);
   const res = state.live?.reserves || d.reserves;
 
-  $('kpi-price').textContent = price ? fmtPrice(price, 0) + ' LAK' : '—';
-  $('kpi-price-foot').textContent = price ? `1 LAK ≈ ${fmtPrice(1 / price)} WETH` : '—';
+  // 单位放副行：8 位小数 + "WETH" 会把卡片挤到换行（实测），主值只留数字
+  $('kpi-price').textContent = price ? fmtQ(price) : '—';
+  $('kpi-price-foot').textContent = price ? `WETH · 1 WETH ≈ ${fmtPrice(1 / price, 0)} LAK` : '—';
 
   const change = first && last && first.price ? ((last.price - first.price) / first.price) * 100 : 0;
   const chg = $('kpi-change');
@@ -205,14 +215,15 @@ function renderChart() {
   const cfg = {
     candles,
     volume: true,
-    padding: { t: 14, r: 78, b: 22, l: 8 },
-    yFormat: (v) => fmtPrice(v, 0),
+    // 右侧留宽：报价为 0.00002720 这类 8 位小数
+    padding: { t: 14, r: 96, b: 22, l: 8 },
+    yFormat: (v) => fmtQ(v),
     xFormat: (t) => xLabel(t, pts),
     onHover: (i) => {
       const c = candles[i];
       if (!c) return null;
       return `<b>${dateTime(c.t)}</b><br>` +
-        `开 ${fmtPrice(c.o, 0)}<br>高 ${fmtPrice(c.h, 0)}<br>低 ${fmtPrice(c.l, 0)}<br>收 ${fmtPrice(c.c, 0)}<br>` +
+        `开 ${fmtQ(c.o)}<br>高 ${fmtQ(c.h)}<br>低 ${fmtQ(c.l)}<br>收 ${fmtQ(c.c)}<br>` +
         `成交 ${c.trades} 笔 · ${fmtPrice(c.v, 6)} WETH`;
     },
   };
@@ -243,7 +254,7 @@ function renderTrades() {
         <td><span class="pill ${cls}">${txt}</span></td>
         <td class="mono">${pay}</td>
         <td class="mono">${got}</td>
-        <td class="mono">${t.price ? fmtPrice(t.price, 0) + ' LAK' : '—'}</td>
+        <td class="mono">${fmtQ(t.price)}</td>
         <td class="mono">${t.bn}</td>
         <td><a class="btn icon" href="${CFG.explorer}/tx/${t.tx}" target="_blank" rel="noopener" title="区块浏览器查看">↗</a></td>
       </tr>`;

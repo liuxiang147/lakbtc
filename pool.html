@@ -6,7 +6,7 @@
 <title>LAKBTC · 流动性池 K 线</title>
 <meta name="description" content="LAKBTC.COM 流动性池链上 K 线：直接读取 Uniswap V2 交易对的链上事件日志，公开可验证。当前为 Sepolia 测试网演练数据。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/board.css?v=3">
+<link rel="stylesheet" href="assets/css/board.css?v=4">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
   <section class="section">
     <div class="grid kpi-grid">
       <div class="card kpi">
-        <div class="kpi-label">1 WETH 兑换</div>
+        <div class="kpi-label">1 LAK 兑换</div>
         <div class="kpi-value" id="kpi-price">—</div>
         <div class="kpi-foot" id="kpi-price-foot">—</div>
       </div>
@@ -98,7 +98,7 @@
         <table class="data">
           <thead>
             <tr>
-              <th>时间</th><th>方向</th><th>支付</th><th>获得</th><th>当时价</th><th>区块</th><th>交易</th>
+              <th>时间</th><th>方向</th><th>支付</th><th>获得</th><th>成交均价</th><th>区块</th><th>交易</th>
             </tr>
           </thead>
           <tbody id="trade-body"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
@@ -113,6 +113,7 @@
       </table>
       <div class="hint" style="margin-top:12px">
         K 线由链上 <span class="mono">Sync</span> 事件的储备比值聚合而成，每个价格点都可在区块浏览器复核。
+        报价方向为 <b>1 LAK = X WETH</b>（与交易对命名一致），数值<b>上升</b>代表 LAK 相对 WETH <b>升值</b>。
         成交稀少时图会稀疏 —— 本页<b>不使用任何模拟或补齐数据</b>。
       </div>
     </div>
@@ -124,6 +125,6 @@
   </footer>
 </main>
 
-<script type="module" src="assets/js/pool.js?v=8"></script>
+<script type="module" src="assets/js/pool.js?v=10"></script>
 </body>
 </html>

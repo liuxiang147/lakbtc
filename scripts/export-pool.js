@@ -105,30 +105,53 @@ async function main() {
 
   /* --------------------- 2. 还原价格点与成交明细 --------------------- */
 
+  /** 把事件 data 切成 32 字节字（去掉 0x 后每 64 字符一段） */
+  const splitWords = (data) => {
+    const d = (data || "0x").slice(2);
+    const w = [];
+    for (let i = 0; i < d.length; i += 64) w.push("0x" + d.slice(i, i + 64));
+    return w;
+  };
+
+  /* ⚠️ 顺序陷阱（曾致成交量整体错位一格、且最后一笔成交永久丢失）：
+     Uniswap V2 的 Pair.swap() 内部**先**调用 _update()（emit Sync），**后** emit Swap，
+     所以同一区块内 Sync 的 logIndex **小于** Swap 的 logIndex。
+     若边遍历边累积（遇 Swap 攒、遇 Sync 取），成交量就会挂到「下一根」K 线上。
+     正确做法：先按区块把 Swap 成交量归集完，再在遇到 Sync 时取用。 */
+  const volByBlock = new Map();
+  for (const l of logs) {
+    if (l.topics[0] !== TOPIC.Swap) continue;
+    const w = splitWords(l.data);
+    const weth = dec18(BigInt(w[1]) + BigInt(w[3]));
+    const cur = volByBlock.get(l.bn) || { volQuote: 0, trades: 0 };
+    cur.volQuote += weth;
+    cur.trades += 1;
+    volByBlock.set(l.bn, cur);
+  }
+
   const points = [];
   const trades = [];
   let reserve = null;
-  let pending = null;
 
   for (const l of logs) {
     const base = { bn: l.bn, t: timeMap[l.bn], tx: l.transactionHash };
-    const d = (l.data || "0x").slice(2);
-    const w = [];
-    for (let i = 0; i < d.length; i += 64) w.push("0x" + d.slice(i, i + 64));
+    const w = splitWords(l.data);
 
     if (l.topics[0] === TOPIC.Sync) {
       const r0 = BigInt(w[0]), r1 = BigInt(w[1]);
       if (!r0 || !r1) continue;
       reserve = { r0, r1 };
+      const vol = volByBlock.get(l.bn) || { volQuote: 0, trades: 0 };
       points.push({
         t: base.t,
         bn: base.bn,
         tx: base.tx,
-        price: Number(r0) / Number(r1), // 1 WETH = ? LAK
-        volQuote: pending ? pending.volQuote : 0,
-        trades: pending ? pending.trades : 0,
+        // 报价方向统一为「1 LAK = ? WETH」（quote-per-base），与交易对命名 LAK/WETH 一致。
+        // 这样价格上升 = LAK 升值，避免用储备比 r0/r1 时出现「标题 LAK/WETH、数值却反向」的误读。
+        price: Number(r1) / Number(r0),
+        volQuote: vol.volQuote,
+        trades: vol.trades,
       });
-      pending = null;
     } else if (l.topics[0] === TOPIC.Swap) {
       const a0in = BigInt(w[0]), a1in = BigInt(w[1]), a0out = BigInt(w[2]), a1out = BigInt(w[3]);
       const isBuy = a1in > 0n && a0out > 0n;   // 用 WETH 买 LAK
@@ -139,6 +162,8 @@ async function main() {
         t: base.t,
         bn: base.bn,
         tx: base.tx,
+        // ⚠️ Swap 的 `to` 是「代币接收方」而非发起人：经 Router 买入时是用户地址，
+        //    经 Router 卖出时是 Router 自身（Router 代收后再转给用户）。不可当作交易者展示。
         to: "0x" + l.topics[2].slice(26),
         side: isBuy ? "buy" : isSell ? "sell" : "swap",
         lakIn: dec18(a0in),
@@ -147,11 +172,10 @@ async function main() {
         wethOut: dec18(a1out),
         lak,
         weth,
-        price: reserve ? Number(reserve.r0) / Number(reserve.r1) : null,
+        // 实际成交均价（而非储备比）：统一为「1 LAK = ? WETH」，
+        // 如 0.001 WETH / 90.66 LAK ≈ 0.00001103 WETH/LAK
+        price: weth > 0 && lak > 0 ? weth / lak : null,
       });
-      if (!pending) pending = { volQuote: 0, trades: 0 };
-      pending.volQuote += weth;
-      pending.trades += 1;
     }
   }
 
@@ -194,7 +218,7 @@ async function main() {
   console.log();
   console.log(`价格点       : ${points.length}`);
   console.log(`成交笔数     : ${trades.length}`);
-  console.log(`最新储备     : ${dec18(reserve.r0).toFixed(4)} LAK + ${dec18(reserve.r1).toFixed(6)} WETH`);
+  console.log(`最新储备     : ${reserve ? `${dec18(reserve.r0).toFixed(4)} LAK + ${dec18(reserve.r1).toFixed(6)} WETH` : "（无 Sync 事件）"}`);
   console.log(`LP 总供应    : ${dec18(lpSupply).toFixed(6)}（持有 ${dec18(lpBalance).toFixed(6)}）`);
   console.log(`已写入       : ${outRel}  (${(fs.statSync(outPath).size / 1024).toFixed(1)} KB)`);
 }
