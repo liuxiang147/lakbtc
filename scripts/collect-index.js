@@ -98,37 +98,55 @@ async function spotifyToken() {
   return body.access_token;
 }
 
+/* ── 流派家族（与 INDUSTRY-INDEX.md §2.2 保持一致）────────────────────
+   电子音乐风格分化显著：子流派走势经常相反，合并成一个数只会互相抵消。
+   故指数按 **7 个家族**分别计算，见方法论 v0.2。
+
+   ⚠️ 家族是**本指数为分析引入的聚合层**，不是 Beatport 的官方层级
+      （官方只有 genre 与 sub-genre 两级）。
+   ⚠️ Spotify 的 `genre:` 过滤**不精确**（并非所有端点支持，标签由平台决定），
+      因此这里只把它当作「检索命中数」的**代理**，**不作流派归属的权威依据**。
+      权威流派标签应以 Beatport 的 genre / sub-genre 为准。            */
+const FAMILIES = {
+  techno: { label: "Techno", queries: ['genre:"techno"', 'genre:"minimal"'] },
+  house: {
+    label: "House",
+    queries: ['genre:"house"', 'genre:"tech house"', 'genre:"deep house"', 'genre:"progressive house"'],
+  },
+  trance: { label: "Trance / Psy", queries: ['genre:"trance"', 'genre:"psytrance"'] },
+  bass: { label: "Bass", queries: ['genre:"drum and bass"', 'genre:"dubstep"'] },
+  hard: { label: "Hard", queries: ['genre:"hardstyle"', 'genre:"hardcore"'] },
+  discoIndie: { label: "Disco / Indie", queries: ['genre:"disco"', 'genre:"indie dance"'] },
+  other: { label: "Electronic / 其他", queries: ['genre:"electronica"', 'genre:"ambient"', 'genre:"downtempo"'] },
+};
+
 /**
- * A3 流媒体热度（代理指标）
+ * A3 流媒体热度（**分流派**，代理指标）
  *
  * ⚠️ 诚实说明：Spotify 的公开 API **不提供"某曲目播放量"**，
  *    也**不支持精确的 genre 过滤**（`genre:` 仅部分端点有效）。
  *    因此这里用「按关键词检索命中的曲目总数 + 新发行」作为**活跃度代理**，
- *    **不是播放量**。报告中必须按代理指标披露，不得写成"播放量"。
+ *    **不是播放量**。发布时必须按代理指标披露，不得写成"播放量"。
  */
 async function collectSpotify() {
   const token = await spotifyToken();
   const auth = { Authorization: `Bearer ${token}` };
 
-  // ① 电子音乐相关曲目总量（检索命中数，作为活跃度代理）
-  const queries = {
-    electronic: 'genre:"electro"',
-    house: 'genre:"house"',
-    techno: 'genre:"techno"',
-    drumAndBass: 'genre:"drum and bass"',
-  };
-
-  const counts = {};
-  for (const [key, q] of Object.entries(queries)) {
-    const body = await fetchJSON(
-      `https://api.spotify.com/v1/search?type=track&limit=1&q=${encodeURIComponent(q)}`,
-      { headers: auth }
-    );
-    // 只取 total，不拉具体曲目（省配额，且这里只需要规模）
-    counts[key] = body?.tracks?.total ?? null;
+  // ① 分家族的相关曲目总量（检索命中数，作为活跃度代理）
+  const families = {};
+  for (const [key, fam] of Object.entries(FAMILIES)) {
+    families[key] = { label: fam.label, queries: {} };
+    for (const q of fam.queries) {
+      const body = await fetchJSON(
+        `https://api.spotify.com/v1/search?type=track&limit=1&q=${encodeURIComponent(q)}`,
+        { headers: auth }
+      );
+      // 只取 total，不拉具体曲目（省配额，且这里只需要规模）
+      families[key].queries[q] = body?.tracks?.total ?? null;
+    }
   }
 
-  // ② 新发行（可作为"内容供给"的近似）
+  // ② 新发行（可作为"内容供给"的近似）—— 平台级，无法按流派拆
   const releases = await fetchJSON(
     "https://api.spotify.com/v1/browse/new-releases?limit=50",
     { headers: auth }
@@ -137,9 +155,13 @@ async function collectSpotify() {
 
   return {
     source: "Spotify Web API",
-    endpoint: "search / browse",
-    disclaimer: "检索命中数与新发行条目数均为**活跃度代理指标**，不是播放量",
-    metrics: { trackTotals: counts, newReleasesSampled: newReleaseCount },
+    endpoint: "search（分家族）/ browse",
+    disclaimer:
+      "检索命中数与新发行条目数均为**活跃度代理指标**，不是播放量；且 Spotify 的 genre 标签不精确，流派归属以 Beatport 为准",
+    metrics: {
+      families,
+      newReleasesSampled: { value: newReleaseCount, note: "平台级，无法按流派拆分" },
+    },
   };
 }
 

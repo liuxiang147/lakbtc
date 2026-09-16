@@ -36,7 +36,7 @@
 
 <main class="doc">
   <article class="doc-body">
-<h1>娱乐 / 电子音乐行业景气指数 · 方法论 v0.1</h1>
+<h1>娱乐 / 电子音乐行业景气指数 · 方法论 v0.2</h1>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -46,7 +46,7 @@
 </thead>
 <tbody><tr>
 <td>版本</td>
-<td><strong>v0.1（草案）</strong></td>
+<td><strong>v0.2（草案）</strong></td>
 </tr>
 <tr>
 <td>日期</td>
@@ -70,6 +70,36 @@
 指数<strong>不挂钩任何代币</strong>、<strong>不是投资标的</strong>、<strong>不代表任何主体对任何资产或行业的估值意见</strong>。
 所有原始数据均来自公开来源，算法与权重全部公开，任何人可独立复核。</p>
 </blockquote>
+<hr>
+<h2 id="0-v0-2-相比-v0-1-改了什么-以及为什么">0. v0.2 相比 v0.1 改了什么（以及为什么）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>改动</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>指数改为两层结构</strong>（总指数 / 流派指数）</td>
+<td><strong>电子音乐不是一种音乐。</strong> 子流派之间的走势经常相反——把 Techno 与 Dubstep 合成一个数，只会互相抵消，什么都看不出来。一个&quot;大一统&quot;的总指数在这种行业里没有诊断价值</td>
+</tr>
+<tr>
+<td><strong>引入 Beatport 官方流派体系作为骨架</strong></td>
+<td>不自己发明分类。Beatport 的流派划分是行业事实标准，且每个流派有独立榜单与发行通道</td>
+</tr>
+<tr>
+<td><strong>新增「流派家族」聚合层</strong></td>
+<td>45 个主流派逐个发布不现实，按家族（7 个）聚合，兼顾粒度与可读性</td>
+</tr>
+<tr>
+<td><strong>D 层主线改为「注意力 / 销量集中度」</strong></td>
+<td>原设计依赖&quot;收入调研&quot;，需要隐私数据、样本有自选择偏差、无法复核。改用<strong>公开数据算集中度</strong>后：数据可追溯、第三方能重算，<strong>且仍然回答&quot;钱和注意力有多集中&quot;这个核心问题</strong>。「收入集中度」降为可选补充</td>
+</tr>
+<tr>
+<td><strong>权重由&quot;先验设定&quot;改为&quot;数据推导&quot;</strong></td>
+<td>流派权重 = 该流派当期发行量占比。<strong>权重本身的变化就是&quot;风格迁移&quot;的信号</strong></td>
+</tr>
+</tbody></table></div>
 <hr>
 <h2 id="1-为什么需要这个指数">1. 为什么需要这个指数</h2>
 <h3 id="1-1-行业问题">1.1 行业问题</h3>
@@ -98,29 +128,127 @@
 <td>报告付费，且<strong>指标构成与数据源不在方法论层面公开</strong>，无法独立复核</td>
 </tr>
 <tr>
-<td><strong>只统计&quot;产业规模&quot;</strong></td>
-<td>关注总收入，<strong>不量化分配</strong>——不回答&quot;这笔钱最后进了谁的口袋&quot;</td>
+<td><strong>粒度太粗</strong></td>
+<td>只给一个产业总规模。<strong>不区分流派</strong>，也<strong>不量化分配</strong>——既不回答&quot;哪个流派在涨&quot;，也不回答&quot;这笔钱最后进了谁的口袋&quot;</td>
 </tr>
 </tbody></table></div>
-<p>➡️ <strong>本指数的定位</strong>：做一个<strong>季度、免费、方法论全公开</strong>的补充刻度，并且<strong>把&quot;分配&quot;作为一等公民</strong>。</p>
+<p>➡️ <strong>本指数的定位</strong>：做一个<strong>季度、免费、方法论全公开</strong>的补充刻度，并且<strong>把&quot;流派分化&quot;和&quot;分配&quot;都作为一等公民</strong>。</p>
 <h3 id="1-3-设计原则">1.3 设计原则</h3>
 <ol>
 <li><strong>可复核</strong> — 每个数据点的来源、取数方式、计算公式全部公开，第三方能独立重算</li>
+<li><strong>分子流派</strong> — 电子音乐的风格分化是行业最重要的结构特征，指数必须体现它</li>
 <li><strong>抗造假</strong> — 权重向&quot;真金白银&quot;倾斜（消费层权重最高），因为播放量、粉丝数、通稿都可注水，但酒水卖不动就是真的没人来</li>
-<li><strong>诚实</strong> — 明确标注数据滞后、地域不均衡、调研类指标的主观性</li>
+<li><strong>诚实</strong> — 明确标注数据滞后、地域不均衡、代理指标的局限</li>
 <li><strong>与代币解耦</strong> — 指数是纯数据产品，不驱动任何代币机制（理由见 §6）</li>
 </ol>
 <hr>
 <h2 id="2-指数结构">2. 指数结构</h2>
-<h3 id="2-1-四层框架">2.1 四层框架</h3>
-<pre><code>LKI 娱乐 / 电子音乐行业景气指数
-
-A 内容层 Content       作品与传播      权重 15%
+<h3 id="2-1-两层结构">2.1 两层结构</h3>
+<pre><code>                    总指数 LKI
+                        │
+        ┌───────────────┼───────────────┐
+        │               │               │
+    流派指数①       流派指数②   ...   流派指数⑦      ← 每个流派独立计算
+        │               │               │
+   A/B/C/D 四层     A/B/C/D 四层     A/B/C/D 四层
+</code></pre>
+<pre><code>总指数   LKI(t)  =  Σ_f  W(f,t) × 流派指数_f(t)        W = 该流派当期权重
+流派指数_f(t)    =  Σ_i  w(i) × r(i,f,t) × 100 + 100   （该流派内四层指标加权）
+</code></pre>
+<p><strong>为什么必须分</strong>：不同流派的驱动因素完全不同 —— Trance 的景气与 Club 酒水关联弱，Drum &amp; Bass 的社群结构与 Techno 差异明显。<strong>合并会抹掉信号。</strong></p>
+<h3 id="2-2-流派骨架-采用-beatport-官方分类">2.2 流派骨架（采用 Beatport 官方分类）</h3>
+<p><strong>不自己发明流派分类。</strong> 采用 Beatport 官方帮助中心公布的体系：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>体系结构</td>
+<td>1 个主流派 + 最多 2 个附加子流派</td>
+</tr>
+<tr>
+<td>主流派数量</td>
+<td><strong>37 个</strong>（Legacy）+ <strong>8 个</strong>（2025 年 9 月新增 Open Format）= <strong>45 个</strong></td>
+</tr>
+<tr>
+<td>子流派数量</td>
+<td>约 <strong>90 个</strong></td>
+</tr>
+<tr>
+<td>重要特性</td>
+<td><strong>每个流派 / 子流派有独立榜单</strong>，竞争强度差异极大（例如 Tech House 每周投稿数千首，Organic House 少得多）</td>
+</tr>
+</tbody></table></div>
+<p><strong>45 个流派逐个发布不现实，故按「流派家族」聚合为 7 组。</strong>
+⚠️ <strong>流派家族是本指数为分析引入的聚合层，不是 Beatport 的官方层级</strong>（官方只有 genre 与 sub-genre 两级）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>家族</th>
+<th>包含的 Beatport 主流派</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① Techno</strong></td>
+<td>Techno (Peak Time / Driving)、Techno (Raw / Deep / Hypnotic)、<strong>Hard Techno</strong>、Minimal / Deep Tech</td>
+</tr>
+<tr>
+<td><strong>② House</strong></td>
+<td>House、Tech House、Deep House、Progressive House、Melodic House &amp; Techno、Afro House、Organic House、Amapiano、Funky House、Jackin House</td>
+</tr>
+<tr>
+<td><strong>③ Trance / Psy</strong></td>
+<td>Trance (Main Floor)、Trance (Raw / Deep / Hypnotic)、Psy-Trance</td>
+</tr>
+<tr>
+<td><strong>④ Bass</strong></td>
+<td>Drum &amp; Bass、Dubstep、Bass House、Bass / Club、140 / Deep Dubstep / Grime、Breaks / Breakbeat / UK Bass、UK Garage / Bassline、Trap / Future Bass</td>
+</tr>
+<tr>
+<td><strong>⑤ Hard</strong></td>
+<td>Hard Dance / Hardcore / Neo Rave（含 Hardstyle、Uptempo、Hardcore、Neo Rave 等子流派）</td>
+</tr>
+<tr>
+<td><strong>⑥ Disco / Indie</strong></td>
+<td>Indie Dance、Nu Disco / Disco</td>
+</tr>
+<tr>
+<td><strong>⑦ Electronic / 其他</strong></td>
+<td>Electronica、Ambient / Experimental、Downtempo、Electro、Mainstage、Dance / Pop、Brazilian Funk、Latin Electronic、DJ Tools</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>完整流派与子流派清单以 Beatport 官方帮助中心《Beatport Genres》一文为准。<strong>该清单会变动</strong>（2025 年 9 月新增 8 个 Open Format 流派），每次变动时本指数同步调整并记录在版本历史中。</p>
+</blockquote>
+<h3 id="2-3-权重设计">2.3 权重设计</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>权重来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>流派家族权重</strong> <code>W(f,t)</code></td>
+<td><strong>该家族当期发行量占总发行量的比例</strong>（可由 Beatport 各流派新发行数直接算出）</td>
+</tr>
+<tr>
+<td>层内指标权重</td>
+<td>先验设定，见 §2.4</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>🔴 <strong>权重变化本身就是信号。</strong> 若某家族的发行量占比连续上升，说明创作者正在向该风格迁移——这比任何主观判断都更早、更客观。因此权重<strong>每期重新计算并公开</strong>。</p>
+</blockquote>
+<h3 id="2-4-四层指标与层内权重">2.4 四层指标与层内权重</h3>
+<pre><code>A 内容层 Content       作品与传播      权重 15%
 B 活动层 Activity      演出与音乐节    权重 25%
 C 消费层 Spending      真金白银        权重 40%   ← 最高
-D 分配层 Distribution  谁拿到了钱      权重 20%   ← 差异化核心
+D 分配层 Distribution  注意力集中度    权重 20%   ← 差异化核心
 </code></pre>
-<h3 id="2-2-权重设计理由-v0-1-公开可调整">2.2 权重设计理由（v0.1，公开可调整）</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -142,7 +270,7 @@ D 分配层 Distribution  谁拿到了钱      权重 20%   ← 差异化核心
 <tr>
 <td><strong>D 分配层</strong></td>
 <td>20%</td>
-<td>本指数的差异化所在，但数据依赖行业调研，粒度弱于财务数据，故不设最高权重</td>
+<td>本指数的差异化所在，但集中度指标依赖平台数据可及性，故不设最高权重</td>
 </tr>
 <tr>
 <td><strong>A 内容层</strong></td>
@@ -151,13 +279,13 @@ D 分配层 Distribution  谁拿到了钱      权重 20%   ← 差异化核心
 </tr>
 </tbody></table></div>
 <blockquote>
-<p>v0.1 的权重是<strong>先验设定</strong>，需在积累 4 期以上数据后回测调整。<strong>调整必须公开说明并保留历史版本</strong>，不得事后修改已发布的数值。</p>
+<p>v0.2 的<strong>层内权重仍是先验设定</strong>，需在积累 4 期以上数据后回测调整。<strong>调整必须公开说明并保留历史版本</strong>，不得事后修改已发布的数值。</p>
 </blockquote>
 <hr>
 <h2 id="3-指标明细">3. 指标明细</h2>
 <blockquote>
-<p>每个指标给出：定义 / 数据源 / 频率 / 取数方式 / 局限。
-URL 为数据源官方入口，实际接口与授权以提供方为准。</p>
+<p>以下指标<strong>在每一个流派家族内分别计算</strong>，再按 §4 合成。
+每个指标给出：定义 / 数据源 / 频率 / 局限。URL 为数据源官方入口。</p>
 </blockquote>
 <h3 id="a-层-内容层-content">A 层 · 内容层（Content）</h3>
 <div class="table-wrap"><table>
@@ -172,27 +300,31 @@ URL 为数据源官方入口，实际接口与授权以提供方为准。</p>
 </thead>
 <tbody><tr>
 <td><strong>A1</strong></td>
-<td>电子音乐新发行量</td>
-<td>期内新增电子音乐曲目 / EP / 专辑数量变化</td>
-<td><strong>Beatport</strong>（<code>api.beatport.com/v4/docs/</code>，官方开发者 API，OAuth）· <strong>SoundCloud</strong></td>
+<td>该流派新发行量</td>
+<td>期内该流派新增曲目 / EP / 专辑数量</td>
+<td><strong>Beatport API</strong>（<code>catalog/tracks</code> 按 genre 过滤）· SoundCloud</td>
 <td>月</td>
 </tr>
 <tr>
 <td><strong>A2</strong></td>
 <td>榜单换手率</td>
-<td>Beatport Top 100 中「本期新进曲目」占比 —— 反映新作品能否进入主流视野</td>
-<td><strong>Beatport</strong> Top 100</td>
+<td>该流派 Top 100 中「本期新进曲目」占比</td>
+<td><strong>Beatport</strong> 各流派 Top 100</td>
 <td>周</td>
 </tr>
 <tr>
 <td><strong>A3</strong></td>
 <td>流媒体热度</td>
-<td>电子音乐曲目的播放量变化</td>
-<td><strong>Spotify Web API</strong>（<code>developer.spotify.com</code>，免费）</td>
+<td>该流派相关曲目的活跃度</td>
+<td><strong>Spotify Web API</strong></td>
 <td>月</td>
 </tr>
 </tbody></table></div>
-<p><strong>局限</strong>：A2 的&quot;换手率&quot;是本指数自建指标，非行业标准；A3 无法区分真实收听与刷量，故整层权重设为最低。</p>
+<p><strong>局限</strong>：</p>
+<ul>
+<li>Beatport API 的 genre / sub-genre 标签由厂牌与平台审核共同决定，<strong>存在错标</strong>（Beatport 官方明确说明流派更新须联系厂牌经理，系统不通过 XML 更新修改流派）</li>
+<li>Spotify 的公开 API <strong>不提供播放量</strong>，也<strong>不支持精确的 genre 过滤</strong>。A3 使用&quot;检索命中数&quot;作<strong>活跃度代理指标</strong>，<strong>不是播放量</strong>。发布时必须按代理指标披露</li>
+</ul>
 <h3 id="b-层-活动层-activity">B 层 · 活动层（Activity）</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -206,34 +338,34 @@ URL 为数据源官方入口，实际接口与授权以提供方为准。</p>
 </thead>
 <tbody><tr>
 <td><strong>B1</strong></td>
-<td>大型演出场次与参与人数</td>
-<td>演唱会 / 音乐节场次、观众人次变化</td>
-<td><strong>Live Nation 财报</strong>（<code>news.livenationentertainment.com</code>）· <strong>中国演出行业协会</strong>（中国市场）</td>
+<td>演出场次与参与人数</td>
+<td>演唱会 / 音乐节场次、观众人次</td>
+<td><strong>Live Nation 财报</strong> · <strong>中国演出行业协会</strong>（中国市场）</td>
 <td>季度 / 半年度</td>
 </tr>
 <tr>
 <td><strong>B2</strong></td>
 <td>音乐节数量与规模</td>
-<td>期内举办的电音节数量与平均规模</td>
-<td><strong>Pollstar</strong>（<code>pollstar.com</code>）· <strong>DJ Mag</strong> Top 100 Festivals</td>
+<td>期内举办的音乐节数量与平均规模</td>
+<td><strong>Pollstar</strong> · <strong>DJ Mag</strong> Top 100 Festivals</td>
 <td>年</td>
 </tr>
 <tr>
 <td><strong>B3</strong></td>
 <td>Club 活动场次</td>
-<td>夜店 / Livehouse 活动场次变化</td>
-<td><strong>Resident Advisor</strong>（<code>ra.co</code>）</td>
+<td>夜店 / Livehouse 活动场次</td>
+<td><strong>Resident Advisor</strong> 按流派筛选</td>
 <td>月</td>
 </tr>
 <tr>
 <td><strong>B4</strong></td>
 <td><strong>场地数量净变化</strong></td>
-<td>期内新增场地数 − 关闭场地数 —— <strong>行业内最直接的&quot;体温计&quot;</strong></td>
-<td><strong>NTIA × NIQ 夜经济监控</strong>（英国）· <strong>POI 数据源</strong>（其他市场，可自动化统计）</td>
+<td>新增 − 关闭 —— 行业最直接的&quot;体温计&quot;</td>
+<td><strong>NTIA × NIQ 夜经济监控</strong>（英国）· POI 数据源（其他市场）</td>
 <td>季度</td>
 </tr>
 </tbody></table></div>
-<p><strong>局限</strong>：B2 为年度数据，与季度指数不同频，需在发布时注明&quot;沿用上一年度值&quot;；B3 依赖 RA 平台的覆盖率，非 RA 覆盖地区的活动会缺失。</p>
+<p><strong>局限</strong>：B2 为年度数据，与季度指数不同频，发布时注明&quot;沿用上一年度值&quot;；B3 依赖 RA 的平台覆盖率。</p>
 <h3 id="c-层-消费层-spending-权重最高">C 层 · 消费层（Spending）—— 权重最高</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -254,27 +386,23 @@ URL 为数据源官方入口，实际接口与授权以提供方为准。</p>
 </tr>
 <tr>
 <td><strong>C2</strong></td>
-<td>夜场酒水趋势</td>
-<td>酒吧 / 夜店的<strong>数量变化</strong>与<strong>酒水品类结构变化</strong></td>
-<td><strong>NTIA × NIQ《Night Time Economy Market Monitor》</strong>（<code>ntia.co.uk</code> / <code>nielseniq.com</code>，<strong>免费 PDF</strong>）</td>
+<td>夜场酒水与场地趋势</td>
+<td>酒吧 / 夜店<strong>数量变化</strong>与<strong>酒水品类结构变化</strong></td>
+<td><strong>NTIA × NIQ《Night Time Economy Market Monitor》</strong>（<strong>免费 PDF</strong>）</td>
 <td>季度</td>
 </tr>
 <tr>
 <td><strong>C3</strong></td>
 <td>酒类消费总量</td>
-<td>酒类销售与消费税统计数据</td>
+<td>酒类销售与消费税统计</td>
 <td><strong>英国 HMRC</strong> · <strong>美国 TTB</strong> · 各国税务 / 统计机构</td>
 <td>月 / 季度</td>
 </tr>
 </tbody></table></div>
-<p><strong>为什么这一层最关键</strong>：夜场经济的结构是「<strong>门票覆盖成本，酒水贡献利润</strong>」。因此酒水与场内消费是行业<strong>最直接的盈利能力指标</strong>，也是<strong>最难注水</strong>的指标 —— 播放量可以买，但没人会为了数据好看去喝酒。</p>
-<p><strong>可引用的行业事实示例（来自 C2 数据源，2026 年）</strong>：</p>
-<ul>
-<li>英国夜店活动量自 2020 年<strong>下降 32.7%</strong></li>
-<li>2025 年英国夜经济<strong>约 28% 的企业消失、7.5 万个岗位流失</strong></li>
-<li>英国夜经济规模约 <strong>£160bn</strong></li>
-<li>品类分化：themed / craft bars 上升，<strong>cocktails 与 wine 下降</strong>；深夜酒吧与夜店渠道持续收缩</li>
-</ul>
+<p><strong>为什么这一层最关键</strong>：夜场经济的结构是「<strong>门票覆盖成本，酒水贡献利润</strong>」。酒水与场内消费是行业<strong>最直接的盈利能力指标</strong>，也是<strong>最难注水</strong>的指标 —— 播放量可以买，但没人会为了数据好看去喝酒。</p>
+<p>⚠️ <strong>诚实声明</strong>：C 层数据<strong>无法按电子音乐流派拆分</strong>。酒水消费不区分你放的是 Techno 还是 Trance。
+因此 <strong>C 层在各流派间共用同一数值</strong>，它反映的是&quot;夜经济整体&quot;而非&quot;该流派&quot;。
+这是本指数目前最重要的结构性局限，已在 §8 中列出。</p>
 <h3 id="d-层-分配层-distribution-差异化核心">D 层 · 分配层（Distribution）—— 差异化核心</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -288,62 +416,69 @@ URL 为数据源官方入口，实际接口与授权以提供方为准。</p>
 </thead>
 <tbody><tr>
 <td><strong>D1</strong></td>
-<td><strong>收入集中度</strong></td>
-<td>行业总收入中，<strong>Top 10% 从业者所占份额</strong>（外加 Gini 系数）—— 把「资金集中」这一现象<strong>量化</strong></td>
-<td><strong>行业内部调研</strong>（见下）</td>
+<td><strong>销量集中度</strong></td>
+<td>该流派内 Top 10% 曲目 / 厂牌所占的销量（或榜单在榜时长）份额</td>
+<td><strong>Beatport API</strong>（榜单与销量排序可得）</td>
 <td>季度</td>
 </tr>
 <tr>
 <td><strong>D2</strong></td>
-<td>票房 / 演出费分布</td>
-<td>不同量级艺人 / 场地的收入分布</td>
-<td><strong>Pollstar</strong> + 行业协会数据 + 行业调研</td>
+<td><strong>注意力集中度</strong></td>
+<td>该流派内播放量分布的 <strong>Gini 系数</strong></td>
+<td><strong>Spotify Web API</strong></td>
 <td>季度</td>
 </tr>
 <tr>
 <td><strong>D3</strong></td>
-<td>中小从业者收入中位数</td>
-<td>中小 DJ、独立厂牌、单体场地的收入中位数变化</td>
-<td><strong>行业内部调研</strong></td>
+<td>榜单固化度</td>
+<td>该流派 Top 100 中&quot;连续在榜 ≥ 2 期&quot;的曲目占比 —— 越高说明<strong>新作品越难进入</strong></td>
+<td><strong>Beatport</strong> 榜单两期快照对比</td>
 <td>季度</td>
 </tr>
+<tr>
+<td><em>D4</em></td>
+<td><em>收入集中度（可选补充）</em></td>
+<td><em>从业者收入分布的 Gini</em></td>
+<td><em>自愿参与的行业调研</em></td>
+<td><em>季度</em></td>
+</tr>
 </tbody></table></div>
-<p><strong>数据获取方式（D 层）</strong>：
-D 层<strong>没有现成的公开数据源</strong>——这正是本指数的独家价值所在，也是难点所在。获取途径：</p>
-<ol>
-<li><strong>一手调研</strong>：面向 DJ、厂牌、场地、主办方的匿名问卷（收入区间、场次、结算周期）</li>
-<li><strong>合作方数据</strong>：参与方自愿提供的脱敏经营数据（脱敏口径需在报告中说明）</li>
-<li><strong>公开数据推算</strong>：由票房总额与演出场次推算收入分布的下界</li>
-</ol>
-<p><strong>局限（必须公开声明）</strong>：</p>
-<ul>
-<li>D 层依赖<strong>自愿参与的样本</strong>，存在<strong>自选择偏差</strong>（愿意填问卷的人未必代表全体）</li>
-<li>收入类问题敏感，回收率可能偏低，<strong>样本量小时应标注置信区间或直接标注&quot;样本不足&quot;</strong></li>
-<li><strong>绝不把推算值当作实测值发布</strong> —— 无法量化时必须如实写&quot;数据不足&quot;</li>
-</ul>
 <blockquote>
-<p><strong>D 层是本指数与所有现有行业报告的根本区别。</strong>
-现有报告回答&quot;这个行业值多少钱&quot;，本指数要回答&quot;<strong>这些钱流向了谁</strong>&quot;。</p>
+<p>🔴 <strong>D 层主线已从&quot;收入分布&quot;改为&quot;集中度&quot;</strong>（v0.2 变更）。
+<strong>原因</strong>：收入数据是隐私数据，只能靠自愿调研——样本有自选择偏差、无法复核、回收率低。
+而<strong>集中度可以用公开数据算出</strong>：数据可追溯、第三方能重算、<strong>且仍然回答&quot;钱和注意力有多集中&quot;这个核心问题</strong>。
+D4 保留为可选补充：有人愿意提供就锦上添花，<strong>没有也不影响指数成立</strong>。</p>
 </blockquote>
+<p><strong>D3 的设计意图</strong>：它直接量化行业流动性。若某流派的榜单长期被同一批曲目占据，说明<strong>新进入者难以获得曝光</strong>——这是&quot;90% 资源集中在 10% 人手里&quot;在数据上的一个可观测投影。</p>
 <hr>
 <h2 id="4-计算方式">4. 计算方式</h2>
-<h3 id="4-1-单指标处理">4.1 单指标处理</h3>
-<p>对每个子指标，计算<strong>同比变化率</strong>（消除季节性）：</p>
-<pre><code>r(i,t) = X(i,t) / X(i,t−4) − 1        （季度数据，t−4 = 去年同期）
+<h3 id="4-1-单指标-流派指数">4.1 单指标 → 流派指数</h3>
+<p>对每个流派家族的每个子指标，计算<strong>同比变化率</strong>（消除季节性）：</p>
+<pre><code>r(i,f,t) = X(i,f,t) / X(i,f,t−4) − 1        （t−4 = 去年同期）
 </code></pre>
-<p>对无季节性或不适用同比的指标（如 A2 换手率，本身已是比率），改用其<strong>绝对水平的变化</strong>。</p>
-<h3 id="4-2-指数合成">4.2 指数合成</h3>
-<pre><code>LKI(t) = 100 + Σ_i  w(i) × r(i,t) × 100
+<p>对已是比率的指标（如 D2 的 Gini、A2 的换手率），改用其<strong>绝对水平的变化</strong>。</p>
+<pre><code>流派指数_f(t) = 100 + Σ_i  w(i) × r(i,f,t) × 100
+</code></pre>
+<h3 id="4-2-流派指数-总指数">4.2 流派指数 → 总指数</h3>
+<pre><code>W(f,t) = 该家族当期发行量 / 全部家族当期发行量      （数据推导，非先验）
+LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 </code></pre>
 <ul>
-<li><code>w(i)</code> = 该指标权重（层内先等权，再按 §2.2 的层权重缩放）</li>
-<li><strong>基期</strong>：首个完整可比期设为 <strong>LKI = 100</strong></li>
-<li><strong>方向统一</strong>：所有指标统一为「数值上升 = 行业景气度上升」，负向指标（如场地关闭数）取相反数</li>
+<li><strong>基期</strong>：首个完整可比期设为 <strong>LKI = 100</strong>（各流派指数同期设 100）</li>
+<li><strong>方向统一</strong>：所有指标统一为「数值上升 = 景气度上升」，负向指标取相反数</li>
 </ul>
-<h3 id="4-3-缺失值处理">4.3 缺失值处理</h3>
+<h3 id="4-3-共用指标的处理">4.3 共用指标的处理</h3>
+<p>C 层（消费）无法按流派拆分（见 §3）。处理方式：</p>
 <ul>
-<li>某指标当期数据缺失 → <strong>该指标权重按比例重新分配给同层其他指标</strong>，并在报告中明确标注</li>
-<li><strong>禁止用插值、平滑或预测值填补</strong> —— 宁可留空并说明，也不制造虚假精度</li>
+<li>C 层各指标在<strong>所有流派间取同一数值</strong></li>
+<li><strong>发布时必须明示</strong>：C 层反映的是夜经济整体，不构成流派之间的差异</li>
+<li>若未来获得可拆分的数据源，立即切换并在版本历史中记录</li>
+</ul>
+<h3 id="4-4-缺失值处理">4.4 缺失值处理</h3>
+<ul>
+<li>某指标当期缺失 → <strong>该指标权重按比例重新分配给同层其他指标</strong>，并明确标注</li>
+<li><strong>禁止插值、平滑或用预测值填补</strong> —— 宁可留空并说明，也不制造虚假精度</li>
+<li>某流派数据<strong>整体不可得</strong> → 该流派当期<strong>不发布数值</strong>，并在总指数中<strong>剔除其权重</strong>（重新归一化），不得默认为 0 或 100</li>
 </ul>
 <hr>
 <h2 id="5-地域覆盖与合规边界">5. 地域覆盖与合规边界</h2>
@@ -358,7 +493,7 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 </thead>
 <tbody><tr>
 <td><strong>英国</strong></td>
-<td>✅ <strong>v0.1 的完整骨架</strong></td>
+<td>✅ <strong>v0.2 的完整骨架</strong></td>
 <td>NTIA / NIQ 体系成熟，C2 / B4 数据质量最高</td>
 </tr>
 <tr>
@@ -389,7 +524,7 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 </thead>
 <tbody><tr>
 <td><strong>中国演出行业协会</strong></td>
-<td>《全国演出市场发展简报》：票房收入、场次、观众人次</td>
+<td>《全国演出市场发展简报》：票房、场次、观众人次</td>
 <td><strong>半年度</strong>（例：2026 上半年全国营业性演出票房收入超 304 亿元；5,000 人以上大型演出 0.13 万场，同比 +13.06%）</td>
 </tr>
 <tr>
@@ -414,8 +549,8 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 </tr>
 </tbody></table></div>
 <p>⚠️ <strong>数据缺口必须如实标注</strong>：中国演出行业协会的简报口径为「<strong>不含娱乐场所演出</strong>」——
-也就是说 <strong>Livehouse、Club、夜店的演出不在其统计范围内</strong>，而这恰是电子音乐的主场。
-<strong>中国区在 v0.1 中只覆盖大型演出，不覆盖 Club 场景</strong>，报告中会明确标注该限制。</p>
+<strong>Livehouse、Club、夜店的演出不在其统计范围内</strong>，而这恰是电子音乐的主场。
+<strong>中国区目前只覆盖大型演出，不覆盖 Club 场景。</strong></p>
 <p><strong>业务层面</strong>：本指数是<strong>统计产品</strong>，不涉及任何金融业务、不发行任何资产、不提供任何兑换或投资服务。
 因此其<strong>数据覆盖范围</strong>可以包含任何有公开统计的市场。
 但项目相关的任何<strong>代币 / 金融业务</strong>均<strong>不面向中国大陆用户</strong>、不在境内推广、不接受境内参与。</p>
@@ -446,18 +581,19 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 <h3 id="7-1-发布内容">7.1 发布内容</h3>
 <p>每期发布应包含：</p>
 <ol>
-<li><strong>指数值</strong>与<strong>环比 / 同比变化</strong></li>
-<li><strong>分层贡献拆解</strong>（哪一层推动了变化）</li>
-<li><strong>原始数据附录</strong>（含来源、抓取时间、口径说明）</li>
-<li><strong>本期局限声明</strong>（缺失指标、样本量、数据滞后）</li>
+<li><strong>总指数值</strong>与环比 / 同比变化</li>
+<li><strong>七个流派家族各自的指数值</strong>（这是本指数最重要的输出）</li>
+<li><strong>权重变化</strong>（家族发行量占比的迁移）</li>
+<li><strong>分层贡献拆解</strong></li>
+<li><strong>原始数据附录</strong>（来源、抓取时间、口径）</li>
+<li><strong>本期局限声明</strong>（缺失指标、代理指标、C 层共用说明）</li>
 <li><strong>与上期的差异说明</strong>（若调整过权重或口径）</li>
 </ol>
 <h3 id="7-2-复核方式">7.2 复核方式</h3>
-<p>任何第三方均可复核：</p>
 <ul>
-<li>所有数据源为<strong>公开可访问</strong>（或可申请访问）</li>
+<li>所有数据源<strong>公开可访问</strong>（或可申请访问）</li>
 <li>所有公式在 §4 中给出，可逐步重算</li>
-<li>权重与基期明确，可复现</li>
+<li>权重由公开的发行量数据推导，<strong>可复现</strong></li>
 <li><strong>历史版本永久保留</strong>，修改需留痕</li>
 </ul>
 <h3 id="7-3-发布频率">7.3 发布频率</h3>
@@ -491,6 +627,10 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 </tr>
 </thead>
 <tbody><tr>
+<td><strong>C 层无法按流派拆分</strong> ⚠️</td>
+<td><strong>目前最重要的结构性局限</strong>。酒水与场内消费不区分音乐风格，各流派共用同一数值，仅反映夜经济整体</td>
+</tr>
+<tr>
 <td><strong>数据滞后</strong></td>
 <td>最权威的数据源多为季度发布，指数无法领先于现实</td>
 </tr>
@@ -499,20 +639,24 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 <td>英国数据最完整，其他市场覆盖度较低；这是<strong>数据可得性</strong>而非重要性差异</td>
 </tr>
 <tr>
-<td><strong>D 层主观性</strong></td>
-<td>依赖自愿调研，存在自选择偏差，样本不足时结论不可靠</td>
+<td><strong>流派标签存在错标</strong></td>
+<td>Beatport 的流派标签由厂牌与平台共同决定，官方明确说明系统不通过 XML 更新修改流派，存在归类偏差</td>
+</tr>
+<tr>
+<td><strong>代理指标</strong></td>
+<td>A3 用检索命中数代理&quot;流媒体热度&quot;；集中度指标受平台样本限制</td>
 </tr>
 <tr>
 <td><strong>权重先验</strong></td>
-<td>v0.1 权重为经验设定，未经过回测</td>
+<td>家族权重由数据推导（可复核），但<strong>层内权重仍为先验设定</strong>，未经过回测</td>
 </tr>
 <tr>
 <td><strong>口径拼接</strong></td>
 <td>不同市场的数据口径不完全一致（如&quot;演出&quot;的定义），跨市场比较需谨慎</td>
 </tr>
 <tr>
-<td><strong>自建指标</strong></td>
-<td>A2（榜单换手率）等为本指数自建，非行业标准，解释力待验证</td>
+<td><strong>流派家族是自建聚合</strong></td>
+<td>七大家族为本指数引入，非 Beatport 官方层级；不同的聚合方式会得到不同的流派指数</td>
 </tr>
 </tbody></table></div>
 <blockquote>
@@ -532,6 +676,11 @@ D 层<strong>没有现成的公开数据源</strong>——这正是本指数的�
 <td>v0.1</td>
 <td>2026-09-17</td>
 <td>首版：四层框架（内容 / 活动 / 消费 / 分配）、权重先验设定、英国为完整骨架、中国区数据合入但标注 Club 场景缺口</td>
+</tr>
+<tr>
+<td><strong>v0.2</strong></td>
+<td>2026-09-17</td>
+<td>① <strong>改为两层结构</strong>（总指数 / 流派指数）——电子音乐风格分化显著，统一指数会互相抵消、失去诊断价值；② <strong>采用 Beatport 官方流派体系</strong>（37 + 8 = 45 个主流派，约 90 子流派）作骨架，按 <strong>7 个流派家族</strong>聚合；③ <strong>权重由数据推导</strong>（家族发行量占比），权重迁移本身即&quot;风格迁移&quot;信号；④ <strong>D 层主线改为集中度</strong>（销量 / 注意力 / 榜单固化度，全部可由公开数据算出），收入集中度降为可选补充；⑤ 新增 D3「榜单固化度」；⑥ §4.3 补充共用指标（C 层）的处理与披露要求</td>
 </tr>
 </tbody></table></div>
 <hr>
