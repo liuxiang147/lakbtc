@@ -93,6 +93,32 @@ async function main() {
       data: token.interface.encodeFunctionData("setFeeBps", [current]),
     });
     console.log(`预设 verify-flow：调用 setFeeBps(${current})（幂等，仅用于验证多签执行链路）`);
+  } else if (process.env.PRESET === "timelock-migrate") {
+    // 把六个角色转交时间锁；PAUSER_ROLE 有意保留在多签（应急响应，已白皮书披露）
+    const timelock = process.env.TIMELOCK || readJson(`deployments/timelock-${network.name}.json`).address;
+    if (!timelock) throw new Error("缺少时间锁地址，请先部署或设置 TIMELOCK");
+    const KEEP = ["PAUSER_ROLE"];
+    const migrate = ROLE_NAMES.filter((n) => !KEEP.includes(n));
+    // DEFAULT_ADMIN_ROLE 必须最后撤销（它是其余角色的管理员，先撤会失去操作能力）
+    const revokeOrder = migrate.filter((n) => n !== "DEFAULT_ADMIN_ROLE").concat("DEFAULT_ADMIN_ROLE");
+
+    for (const name of migrate) {
+      transactions.push({
+        to: tokenAddress,
+        value: "0",
+        data: token.interface.encodeFunctionData("grantRole", [await token[name](), timelock]),
+      });
+    }
+    for (const name of revokeOrder) {
+      transactions.push({
+        to: tokenAddress,
+        value: "0",
+        data: token.interface.encodeFunctionData("revokeRole", [await token[name](), safeAddress]),
+      });
+    }
+    console.log(`预设 timelock-migrate：时间锁 ${timelock}`);
+    console.log(`  授予 ${migrate.length} 个角色给时间锁，再从多签撤销（共 ${transactions.length} 笔）`);
+    console.log(`  保留在多签：${KEEP.join(" / ")}（应急暂停，不纳入时间锁）`);
   } else if (process.env.TO && process.env.DATA) {
     transactions.push({ to: process.env.TO, value: process.env.VALUE || "0", data: process.env.DATA });
   } else {

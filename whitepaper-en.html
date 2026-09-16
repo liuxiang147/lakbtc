@@ -600,9 +600,10 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <li><strong>Least privilege</strong> — Each role goes only to the holders that genuinely need it; avoid a single point of control over all capabilities</li>
 <li><strong>Auditable</strong> — Every grant and revoke emits an on-chain event</li>
 <li><strong>Revocable</strong> — <code>DEFAULT_ADMIN_ROLE</code> can revoke any role at any time</li>
+<li><strong>Delayed effect</strong> — Changes to critical parameters are subject to the on-chain governance timelock and take effect only after a <strong>48-hour</strong> queue (see 8.4)</li>
 </ul>
 <blockquote>
-<p>The project has completed a full permission-handover drill on testnet: create a multisig → grant all seven roles → have the multisig batch-revoke the deployer&#39;s permissions → confirm that the deployer&#39;s calls are rejected by the contract.</p>
+<p>The project has completed a full governance drill on testnet: create a multisig → grant all seven roles → have the multisig batch-revoke the deployer&#39;s permissions → confirm the deployer&#39;s calls are rejected by the contract → expand the multisig to <strong>3 holders / threshold 2</strong> → deploy the governance timelock (48 hours) → hand <strong>six roles</strong> to the timelock while keeping <code>PAUSER_ROLE</code> on the multisig → verify the multisig execution path (including signature collection and threshold validation).</p>
 </blockquote>
 <h3 id="8-3-governance-evolution">8.3 Governance evolution</h3>
 <div class="table-wrap"><table>
@@ -610,21 +611,73 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <tr>
 <th>Stage</th>
 <th>Governance form</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Launch</td>
 <td>Core-team multisig (3–5 holders, threshold 2/3)</td>
+<td>✅ Completed on testnet (3 holders / threshold 2)</td>
 </tr>
 <tr>
 <td>Growth</td>
 <td>Multisig + timelock on critical parameters (minting, fee changes take effect after a delay)</td>
+<td>✅ In place (see 8.4)</td>
 </tr>
 <tr>
 <td>Maturity</td>
-<td>Community representatives join the multisig; major changes go through community discussion</td>
+<td>A separate security-response multisig holds <code>PAUSER_ROLE</code>; community representatives join the multisig; major changes go through community discussion</td>
+<td>Planned</td>
 </tr>
 </tbody></table></div>
+<h3 id="8-4-governance-timelock-and-permission-exception">8.4 Governance timelock and permission exception</h3>
+<p>To reduce the risk of governance powers being misused, the project has introduced an on-chain <strong>governance timelock</strong> (built on OpenZeppelin <code>TimelockController</code> with <strong>no custom logic added</strong>). Changes to critical parameters must be proposed by the multisig and remain publicly queued on-chain for <strong>48 hours</strong> before they can be executed:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Permission subject to the timelock</th>
+<th>Queue time before effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MINTER_ROLE</code> — minting</td>
+<td>48 hours</td>
+</tr>
+<tr>
+<td><code>BURNER_ROLE</code> — burn policy and recovery burns</td>
+<td>48 hours</td>
+</tr>
+<tr>
+<td><code>FEE_ROLE</code> — fees and exemption list</td>
+<td>48 hours</td>
+</tr>
+<tr>
+<td><code>COMPLIANCE_ROLE</code> — address freezing</td>
+<td>48 hours</td>
+</tr>
+<tr>
+<td><code>ORACLE_ROLE</code> — industry index reporting</td>
+<td>48 hours</td>
+</tr>
+<tr>
+<td><code>DEFAULT_ADMIN_ROLE</code> — role grants and revocations</td>
+<td>48 hours</td>
+</tr>
+</tbody></table></div>
+<p>Once a proposal enters the queue, its <strong>full payload becomes publicly visible</strong>, and anyone can inspect the execution time and calldata on a block explorer. The community therefore has ample time to evaluate, discuss and react.</p>
+<p>The timelock is <strong>self-administered</strong>: its administrative role belongs to the timelock contract itself, and the deployer retains no privilege. Even changing the delay length must go through the full 48-hour process.</p>
+<h4 id="deliberate-exception-pauser_role-is-not-subject-to-the-timelock">Deliberate exception: <code>PAUSER_ROLE</code> is not subject to the timelock</h4>
+<p><strong>The emergency pause permission is held by the multisig with immediate effect and does not pass through the timelock.</strong> This is a deliberate, considered design choice, for the following reasons:</p>
+<ol>
+<li><strong>Low risk profile</strong> — A pause <strong>cannot transfer, mint or burn any asset</strong>; it can only halt all transfers (a recoverable service interruption). Its potential harm is materially lower than permissions that can directly dispose of assets, such as minting, fees and burn rate;</li>
+<li><strong>Fully transparent</strong> — On-chain <code>Paused</code> / <code>Unpaused</code> events are publicly queryable, so any pause is immediately visible;</li>
+<li><strong>Reversible</strong> — Calling <code>unpause</code> restores the previous state;</li>
+<li><strong>Operationally necessary</strong> — Security incidents are often completed within minutes; if pausing also required a 48-hour wait, emergency response would be effectively useless.</li>
+</ol>
+<blockquote>
+<p><strong>Technical note on why this cannot be split</strong>: in the LAK contract <code>pause()</code> and <code>unpause()</code> share the same <code>PAUSER_ROLE</code>, so a partial split (&quot;instant pause, timelocked resume&quot;) is not possible — the choice is all or nothing. The project chooses to keep immediate response capability and to <strong>disclose this exception proactively</strong> rather than conceal it. Readers should be aware that this is a genuine, but explicitly documented, concentration of permission.</p>
+<p><strong>Long-term plan</strong>: establish a <strong>separate security-response multisig</strong> holding <code>PAUSER_ROLE</code> alone, independent of the governance multisig. Then even if the governance multisig misbehaves it cannot pause the network instantly, while the security multisig — even if fully compromised — <strong>can only pause, never move any asset</strong>.</p>
+</blockquote>
 <hr>
 <h2 id="9-security-and-audit">9. Security and Audit</h2>
 <h3 id="9-1-measures-already-in-place">9.1 Measures already in place</h3>
@@ -676,7 +729,11 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <td>✅</td>
 </tr>
 <tr>
-<td>Multisig permission-handover drill</td>
+<td>Multisig permission-handover drill (3 holders / threshold 2, with signature collection and threshold validation)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Governance timelock — six roles take effect only after a 48-hour delay</td>
 <td>✅</td>
 </tr>
 </tbody></table></div>
@@ -878,17 +935,17 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <tr>
 <td><strong>Administrative-power risk</strong></td>
 <td>Seven roles are retained, enabling: <strong>minting</strong> (capped by the 21,000,000 hard limit), <strong>emergency pause of all transfers</strong>, <strong>freezing of specific addresses</strong>, <strong>fee and burn-rate adjustment</strong> (each capped at 5%) and <strong>industry-index reporting</strong></td>
-<td>All roles held by a Gnosis Safe multisig; full handover drill completed on testnet</td>
+<td>All roles held by a Gnosis Safe multisig (3 holders / threshold 2); <strong>six of them have been handed to the on-chain governance timelock, so changes must queue for 48 hours</strong>; <code>PAUSER_ROLE</code> remains on the multisig with immediate effect for incident response (see 8.4); full handover drill completed on testnet</td>
 </tr>
 <tr>
 <td><strong>Blocklist / freeze risk</strong></td>
 <td>Addresses flagged by <code>COMPLIANCE_ROLE</code> <strong>cannot transfer out, receive, or be minted to</strong>. Freezing may occur due to compliance determinations or judicial assistance requests</td>
-<td>Intentional feature (supporting KYC/AML); governance can lift the flag</td>
+<td>Intentional feature (supporting KYC/AML); governance can lift the flag; <strong>freezing is subject to the 48-hour timelock</strong></td>
 </tr>
 <tr>
 <td><strong>Pause risk</strong></td>
 <td>While an emergency pause is active via <code>PAUSER_ROLE</code>, <strong>all transfers and minting are blocked</strong> until resumed</td>
-<td>Used for security incidents and regulatory requirements</td>
+<td>Used for security incidents and regulatory requirements; <strong>this permission is deliberately not subject to the timelock and is held by the multisig with immediate effect</strong> (see 8.4)</td>
 </tr>
 <tr>
 <td><strong>Governance-key risk</strong></td>
