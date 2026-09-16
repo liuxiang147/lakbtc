@@ -103,6 +103,7 @@ TOKEN=0x... ACTION=grant ROLE=MINTER_ROLE ACCOUNT=0x... npx hardhat run scripts/
 contracts/LAK.sol              # 主合约（ERC-20 + Permit + 角色治理 + 行情销毁）
 test/LAK.test.js               # 22 项核心单元测试
 test/LAK.edge.test.js          # 20 项边界与防御分支测试
+test/LAK.burn-params.test.js   #  9 项行情销毁参数边界（含治理参数溢出实证）
 scripts/
   deploy.js                    # 部署（支持多签交接）
   verify.js                    # 区块浏览器源码验证
@@ -124,7 +125,7 @@ index.html                     # 品牌官网 + 钱包链上交互
 npm install
 copy .env.example .env     # 填 PRIVATE_KEY 与 RPC（macOS/Linux: cp）
 npm run compile
-npm test                   # 42 passing（语句覆盖 100% / 分支 96.74%）
+npm test                   # 51 passing（语句覆盖 100% / 分支 96.74%）
 ```
 
 本地链：

@@ -22,7 +22,7 @@
 | 分支覆盖率 | **96.74%** | ✅ 补测后大幅提升（原 70.65%） |
 | 函数覆盖率 | **100%** | ✅ |
 | 行覆盖率 | **100%** | ✅ |
-| 自动化测试 | **42 个用例全部通过** | ✅ 原有 22 + 新增 20 |
+| 自动化测试 | **51 个用例全部通过** | ✅ 原有 22 + 边界 20 + 参数边界 9 |
 | 未发现项 | 重入、整数溢出、访问控制绕过、拒绝服务、任意外部调用 | ✅ |
 
 **总体判断：未发现高危或中危漏洞。** 代码基于经过长期验证的 OpenZeppelin 标准库构建，自定义逻辑集中在转账结算顺序、行情联动销毁与权限分离三处，均已被测试覆盖。
@@ -107,7 +107,7 @@ uint256 public constant indexTarget = INDEX_SCALE;
 
 **该改进已实施**（与合约内参照体系注释补充 OKX 的改动一并进行）。
 
-由于源码任何改动都会改变编译产物的 metadata 哈希、使字节码与旧部署版本不一致，本次已同步执行：重新编译 → 42 项测试通过 → 重新部署至 Sepolia → 重新完成源码验证 → 重新执行多签交接（授予七个角色 + 多签批量撤销部署者）。**当前状态：仓库源码与链上已验证源码完全一致。**
+由于源码任何改动都会改变编译产物的 metadata 哈希、使字节码与旧部署版本不一致，本次已同步执行：重新编译 → 全量测试通过 → 重新部署至 Sepolia → 重新完成源码验证 → 重新执行多签交接（授予七个角色 + 多签批量撤销部署者）。**当前状态：仓库源码与链上已验证源码完全一致**（2026-09-16 经字节码逐位比对复核，差异仅为 OZ `EIP712` 的 immutable 填充位）。
 
 ### 5.2 【建议采纳】补齐 NatSpec 文档注释
 
@@ -146,6 +146,43 @@ address recipient = feeRecipient == address(0) ? address(0) : feeRecipient;
 | 上报行业指数 | `ORACLE_ROLE` | 驱动行情联动销毁 | 仅影响销毁率，不直接触碰余额 |
 
 **已采取的风险缓释措施**：全部角色已可在部署时直接授予多签；项目已在测试网完成「创建多签 → 授予全部角色 → 多签批量撤销部署者权限 → 验证部署者被合约拒绝」的完整演练。
+
+### 5.6 【本次新增】治理参数缺少上限，可导致转账全局回滚
+
+> 来源：2026-09-16 的合约行为审查（`CONTRACT-REVIEW.md` 第 6.3 节），并已由 `test/LAK.burn-params.test.js` **实证复现**。
+> 这是**自动化工具（Solhint / Slither / 覆盖率）不会报告**的一类问题 —— 它不属于"代码缺陷"，而属于"参数组合在运行期造成的可用性故障"。
+
+**现象**
+
+`currentBurnBps()`（`LAK.sol:229`）中存在两处乘法，其操作数缺少上限约束：
+
+| 变量 | 约束 | 位置 |
+| --- | --- | --- |
+| `entertainmentIndex` / `musicIndex` | 仅校验 ≠ 0 | `setIndustryIndex`（`:202`） |
+| `burnSensitivity` | **完全无约束** | `setBurnPolicy`（`:216-218` 只校验了另外三项） |
+
+当 `autoBurnEnabled = true` 且参数被设为极端值（如指数 `2^200`、敏感度 `10^40`）时，
+`weightedDev * burnSensitivity` 超过 `2^256` → Solidity 0.8 溢出检查回滚。
+
+**后果（已实证）**
+
+`currentBurnBps()` 会在**符合计费条件的每一笔转账**中被调用（`:291`），因此：
+
+1. 所有此类转账全部 revert；
+2. `pause()` / `unpause()` **无法解救**（问题在算术本身，不在暂停状态）；
+3. 恢复必须由治理方重新设定参数 —— 即**需要一次额外治理操作才能恢复可用性**。
+
+**风险评级：低**（需 `ORACLE_ROLE` + `BURNER_ROLE` 同时设置极端参数，两者当前均由多签持有），
+但**后果严重**（链上等价于全局冻结），且**恢复路径不在合约的常规应急手段内**。
+
+**建议（合并进主网版本，与第三方审计发现一并处理）**
+
+1. 为 `entertainmentIndex` / `musicIndex` 增加合理上限（如 ≤ 100 × `INDEX_SCALE`）；
+2. 为 `burnSensitivity` 增加上限校验；
+3. 在 `setIndustryIndex` / `setBurnPolicy` 中加入参数试算，确认不溢出后再写入；
+4. 运营规程补充：调整销毁参数的治理动作，应先在小额转账上验证可用性。
+
+**已增加回归测试**：`test/LAK.burn-params.test.js`（9 个用例）记录当前行为，供主网版本补校验后作为回归基线。
 
 ---
 
@@ -211,7 +248,7 @@ address recipient = feeRecipient == address(0) ? address(0) : feeRecipient;
 3. 编译器配置（`hardhat.config.js`：0.8.24 / optimizer runs 200 / evmVersion paris）
 
 **测试与工具报告**
-4. 测试套件：`test/LAK.test.js` + `test/LAK.edge.test.js`（42 用例）
+4. 测试套件：`test/LAK.test.js` + `test/LAK.edge.test.js` + `test/LAK.burn-params.test.js`（共 51 用例）
 5. 覆盖率报告：`coverage/`（HTML）与 `coverage.json`
 6. 本自查报告：`AUDIT-SELF-CHECK.md`
 7. Solhint 配置与结果：`.solhint.json`

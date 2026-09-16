@@ -233,7 +233,7 @@ Events such as `FeeUpdated`, `AddressBlocked`, `IndustryIndexUpdated`, `BurnPoli
 
 **Test coverage**
 
-The project includes **42 unit tests** covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer, permission boundaries and defensive branches, with **100% statement coverage and 96.74% branch coverage**. **Passing tests are not a security guarantee** — a third-party audit is required before mainnet issuance (see Section 9).
+The project includes **51 unit tests** covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer, permission boundaries, defensive branches and governance parameter boundaries, with **100% statement coverage and 96.74% branch coverage**. **Passing tests are not a security guarantee** — a third-party audit is required before mainnet issuance (see Section 9).
 
 ---
 
@@ -358,7 +358,7 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 | Overflow protection (built into Solidity 0.8.24) | ✅ |
 | External call safety (`SafeERC20` + native token rescue prohibited) | ✅ |
 | Permissions separated into seven roles | ✅ |
-| Unit tests (**42 cases**) | ✅ |
+| Unit tests (**51 cases**) | ✅ |
 | Test coverage — statements/functions/lines **100%**, branches **96.74%** | ✅ |
 | Static analysis — Solhint **0 errors**; Slither findings confined to standard-library code | ✅ |
 | Testnet deployment with verified source code | ✅ |
@@ -385,7 +385,7 @@ The roadmap follows one principle: **run the ecosystem on everything that does n
 
 | Phase | Milestones | Prerequisite | Status |
 | --- | --- | --- | --- |
-| **Phase 1 · Contracts and infrastructure** | Contract development and 42 tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill | — | ✅ Complete |
+| **Phase 1 · Contracts and infrastructure** | Contract development and 51 tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill | — | ✅ Complete |
 | **Phase 2 · Mainnet issuance and liquidity** | EVM mainnet deployment; source verification; handover to mainnet multisig (hardware wallets); DEX pair creation and initial liquidity; LP locking and disclosure | Contract self-audit complete | ⏳ Pending |
 | **Phase 3 · Ecosystem rollout and settlement** | Club / live-event integrations; USD-priced, LAK-settled pilot; ticketing and royalty modules in pilot; airdrop and early-user incentives; Solana / BRC-20 issuance | Phase 2 live | ⏳ Pending |
 | **Phase 4 · Security audit** | Third-party contract audit; publication of the audit report; bug bounty programme | Mainnet running stably | ⏳ Pending |
