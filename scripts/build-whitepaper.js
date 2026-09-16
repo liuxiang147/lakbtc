@@ -72,8 +72,8 @@ function render(mdFile, outFile, meta) {
 <title>${meta.title}</title>
 <meta name="description" content="${meta.description}" />
 <link rel="icon" href="assets/img/lak-logo.svg" />
-<link rel="stylesheet" href="assets/css/style.css?v=2" />
-<link rel="stylesheet" href="assets/css/doc.css?v=1" />
+<link rel="stylesheet" href="assets/css/style.css?v=3" />
+<link rel="stylesheet" href="assets/css/doc.css?v=2" />
 </head>
 <body class="doc-page">
 
