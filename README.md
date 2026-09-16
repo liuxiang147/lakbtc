@@ -25,7 +25,7 @@
 | 代币持仓 | 创世 6,300,000 LAK **全额由多签持有** |
 | 流动性池 | Uniswap V2 · LAK/WETH `0xa948CE83ca05DdED1A1Ad2027c7C5a3eD3b910C2`（测试网演练用，不构成定价） |
 | 主网 | ❌ 未部署（前置：第三方合约审计） |
-| 网站 | [lakbtc.com](https://lakbtc.com) —— 白皮书（中英）、实时看板、数据分析、流动性池 K 线 |
+| 网站 | [lakbtc.com](https://lakbtc.com) —— 白皮书（中英）、流动性池 K 线、行业指数方法论与数据 |
 
 ---
 
