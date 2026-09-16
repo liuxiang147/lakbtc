@@ -110,6 +110,53 @@ DEX 建池需要**按比例同时投入两种资产**。你愿意垫付的对手
 
 > **本文不替项目方决定。** 但需记录：附录 D 第 8 项「流动性规模」目前仍为待确认，**该项确认后 7.6 示例应同步校准**。
 
+### 4.5 修订措辞草案（可直接选用）
+
+> ⚠️ 以下为**草稿**，采用前需经项目方确认；涉及对外表述的，还需律师确认。中英双语必须同步。
+> 无论选哪一项，都应同时保留 7.6 节现有的第 1、3 条免责与 11.2「估值差异风险」。
+
+**选项 A · 改为相对表述（推荐）**
+
+删去绝对数量示例，改为：
+
+> 生态商户以 USD 标价。用户选择以 LAK 支付时，可享受商户自行设定的**生态折让**。折让比例由各商户
+> 结合自身商业策略与结算时的市场条件自行确定并公示；生态层面仅提供**建议下限**（例如不低于标价的 X%），
+> **不承诺任何固定的折让比例或兑换比率**。需要市场化换算时，按结算时刻链上预言机读取的市场参考价折算。
+
+> Merchants price in USD. When paying with LAK, users may receive an **ecosystem discount** set by the merchant.
+> The discount rate is determined and published by each merchant according to its own commercial policy and prevailing
+> market conditions; the ecosystem provides only a **suggested floor** (e.g. no less than X% of the listed price) and
+> **makes no commitment to any fixed discount rate or exchange ratio**. Where market conversion is required, it is
+> calculated using the market reference price read from the on-chain oracle at settlement time.
+
+**选项 B · 保留示例但加限定（改动最小）**
+
+保留原三行示例表，在表下补充：
+
+> 上表仅为**计算方式的演示**，用于说明「USD 标价 → LAK 支付」的折算逻辑；其中出现的 LAK 数量
+> **不代表任何实际结算比例**，实际支付数量以结算时刻链上预言机读取的市场参考价折算结果为准。
+
+> The table above is a **worked illustration of the calculation method** only, to explain how a "USD price → LAK payment"
+> conversion works. The LAK amounts shown **do not represent any actual settlement ratio**; the actual amount payable is
+> derived from the market reference price read from the on-chain oracle at the time of settlement.
+
+**选项 C · 维持现状**
+
+依赖 7.6 节第 1、3 条免责与 11.2「估值差异风险」兜底。**法律上站得住，但商业预期会失真** ——
+读者会按示例中的绝对数量形成价格印象，而实际池子深度很可能远达不到该价格所隐含的资金规模。
+
+---
+
+### 4.6 与第 9 节决策清单的联动
+
+| 若先定下… | 则 7.6 可采取的写法 |
+| --- | --- |
+| **流动性规模 = 象征性**（如 $5k–10k） | 必须走选项 A 或 B；价格会很低，绝对数量示例会严重误导 |
+| **流动性规模 = 有意义的深度**（如 $100k+） | 选项 A 仍最稳；若坚持要示例，需按实际初始价重算 |
+| **不做 DEX、先走 CEX** | 7.6 应改为"以结算时刻市场参考价为准"，不出现任何绝对数量 |
+
+> 结论：**7.6 的写法取决于流动性决策，不宜先改 7.6 再定资金。**
+
 ---
 
 ## 5. 三种候选方案
