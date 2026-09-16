@@ -1,9 +1,10 @@
 node_modules/
 artifacts/
 cache/
-# 部署记录：真实网络地址需要入库留档，只忽略本地临时链
+# 部署记录：真实网络地址需要入库留档，只忽略本地临时链与待签交易暂存
 deployments/localhost.json
 deployments/hardhat.json
+deployments/pending-safe-*.json
 .env
 .env.*
 !.env.example
