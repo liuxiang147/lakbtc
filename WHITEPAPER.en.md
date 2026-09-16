@@ -396,6 +396,7 @@ The timelock is **self-administered**: its administrative role belongs to the ti
 | Testnet deployment with verified source code | ✅ |
 | Multisig permission-handover drill (3 holders / threshold 2, with signature collection and threshold validation) | ✅ |
 | Governance timelock — six roles take effect only after a 48-hour delay | ✅ |
+| Governance flow drill: propose → queue → expire → execute → cancel, including rejection boundaries (unauthorised / premature / duplicate execution) | ✅ |
 
 ### 9.2 Outstanding
 
