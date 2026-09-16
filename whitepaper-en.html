@@ -419,7 +419,7 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <p><strong>Complete event logging</strong></p>
 <p>Events such as <code>FeeUpdated</code>, <code>AddressBlocked</code>, <code>IndustryIndexUpdated</code>, <code>BurnPolicyUpdated</code>, <code>BurnFromAccount</code> and <code>TokensRescued</code> cover every governance action and can be tracked in real time by block explorers and third-party monitoring.</p>
 <p><strong>Test coverage</strong></p>
-<p>The project includes 22 unit tests covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer and permission boundaries. <strong>Passing tests are not a security guarantee</strong> — a third-party audit is required before mainnet issuance (see Section 9).</p>
+<p>The project includes <strong>42 unit tests</strong> covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer, permission boundaries and defensive branches, with <strong>100% statement coverage and 96.74% branch coverage</strong>. <strong>Passing tests are not a security guarantee</strong> — a third-party audit is required before mainnet issuance (see Section 9).</p>
 <hr>
 <h2 id="6-multi-chain-issuance-matrix">6. Multi-Chain Issuance Matrix</h2>
 <p>LAK follows a &quot;one economic model, three technical routes&quot; strategy:</p>
@@ -660,7 +660,15 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <td>✅</td>
 </tr>
 <tr>
-<td>Unit tests (22 cases)</td>
+<td>Unit tests (<strong>42 cases</strong>)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Test coverage — statements/functions/lines <strong>100%</strong>, branches <strong>96.74%</strong></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Static analysis — Solhint <strong>0 errors</strong>; Slither findings confined to standard-library code</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -685,10 +693,6 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <td>A prerequisite for mainnet issuance; an independent firm issues the audit report</td>
 </tr>
 <tr>
-<td><strong>Static analysis</strong></td>
-<td>Automated vulnerability scanning with tools such as Slither / Aderyn</td>
-</tr>
-<tr>
 <td><strong>Formal verification</strong></td>
 <td>Mathematical proof of core logic such as burn and fee calculations (optional, budget-dependent)</td>
 </tr>
@@ -701,6 +705,9 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <td>Independent audit of the cross-chain component (if enabled)</td>
 </tr>
 </tbody></table></div>
+<blockquote>
+<p>The project has completed a <strong>self-audit</strong> (see <code>AUDIT-SELF-CHECK.md</code>): Solhint reports no errors, Slither&#39;s only finding against project code has been implemented, and the full report is available to auditors as a pre-audit package.</p>
+</blockquote>
 <blockquote>
 <p>Audit reports will be published on the official website and the GitHub repository for community verification.</p>
 </blockquote>

@@ -412,7 +412,7 @@
 <p><strong>完整事件日志</strong></p>
 <p><code>FeeUpdated</code>、<code>AddressBlocked</code>、<code>IndustryIndexUpdated</code>、<code>BurnPolicyUpdated</code>、<code>BurnFromAccount</code>、<code>TokensRescued</code> 等事件覆盖全部治理动作，可被区块浏览器与第三方监控实时追踪。</p>
 <p><strong>测试覆盖</strong></p>
-<p>项目包含 22 项单元测试，覆盖发行、销毁、手续费、黑名单、暂停、行情联动策略、批量转账与权限边界等场景。<strong>测试通过不等于安全保证</strong>，正式发行前需经第三方审计（见第 9 节）。</p>
+<p>项目包含 <strong>42 项单元测试</strong>，覆盖发行、销毁、手续费、黑名单、暂停、行情联动策略、批量转账、权限边界与防御分支等场景，<strong>语句覆盖 100%、分支覆盖 96.74%</strong>。<strong>测试通过不等于安全保证</strong>，正式发行前需经第三方审计（见第 9 节）。</p>
 <hr>
 <h2 id="6-多链发行矩阵">6. 多链发行矩阵</h2>
 <p>LAK 采用「同一经济模型、三条技术路线并行」的发行策略：</p>
@@ -653,7 +653,15 @@
 <td>✅</td>
 </tr>
 <tr>
-<td>单元测试（22 项）</td>
+<td>单元测试（<strong>42 项</strong>）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>测试覆盖率 —— 语句 / 函数 / 行 <strong>100%</strong>，分支 <strong>96.74%</strong></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>静态分析 —— Solhint <strong>0 错误</strong>；Slither 发现仅存在于标准库代码</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -678,10 +686,6 @@
 <td>正式发行（主网）前的必要步骤，由独立机构出具审计报告</td>
 </tr>
 <tr>
-<td><strong>静态分析</strong></td>
-<td>使用 Slither / Aderyn 等工具做自动化漏洞扫描</td>
-</tr>
-<tr>
 <td><strong>形式化验证</strong></td>
 <td>对销毁与费率计算等核心逻辑做数学证明（可选，视预算）</td>
 </tr>
@@ -695,6 +699,7 @@
 </tr>
 </tbody></table></div>
 <blockquote>
+<p>项目已完成<strong>安全自查</strong>（见 <code>AUDIT-SELF-CHECK.md</code>）：Solhint 无错误，Slither 针对本项目代码的唯一发现已实施，完整报告可作为预审计材料提交给审计机构。</p>
 <p>审计报告将在官网与 GitHub 仓库公开，供社区查验。</p>
 </blockquote>
 <hr>

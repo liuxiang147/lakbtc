@@ -233,7 +233,7 @@ Events such as `FeeUpdated`, `AddressBlocked`, `IndustryIndexUpdated`, `BurnPoli
 
 **Test coverage**
 
-The project includes 22 unit tests covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer and permission boundaries. **Passing tests are not a security guarantee** — a third-party audit is required before mainnet issuance (see Section 9).
+The project includes **42 unit tests** covering issuance, burning, fees, blocklisting, pausing, market-linked burn policy, batch transfer, permission boundaries and defensive branches, with **100% statement coverage and 96.74% branch coverage**. **Passing tests are not a security guarantee** — a third-party audit is required before mainnet issuance (see Section 9).
 
 ---
 
@@ -359,7 +359,9 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 | Overflow protection (built into Solidity 0.8.24) | ✅ |
 | External call safety (`SafeERC20` + native token rescue prohibited) | ✅ |
 | Permissions separated into seven roles | ✅ |
-| Unit tests (22 cases) | ✅ |
+| Unit tests (**42 cases**) | ✅ |
+| Test coverage — statements/functions/lines **100%**, branches **96.74%** | ✅ |
+| Static analysis — Solhint **0 errors**; Slither findings confined to standard-library code | ✅ |
 | Testnet deployment with verified source code | ✅ |
 | Multisig permission-handover drill | ✅ |
 
@@ -368,10 +370,11 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 | Measure | Notes |
 | --- | --- |
 | **Third-party security audit** | A prerequisite for mainnet issuance; an independent firm issues the audit report |
-| **Static analysis** | Automated vulnerability scanning with tools such as Slither / Aderyn |
 | **Formal verification** | Mathematical proof of core logic such as burn and fee calculations (optional, budget-dependent) |
 | **Bug bounty programme** | Opened after launch to incentivise white-hat discovery |
 | **Bridge audit** | Independent audit of the cross-chain component (if enabled) |
+
+> The project has completed a **self-audit** (see `AUDIT-SELF-CHECK.md`): Solhint reports no errors, Slither's only finding against project code has been implemented, and the full report is available to auditors as a pre-audit package.
 
 > Audit reports will be published on the official website and the GitHub repository for community verification.
 
