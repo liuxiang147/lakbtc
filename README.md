@@ -70,7 +70,7 @@
 | 角色 | 职责 | 建议持有者 |
 | --- | --- | --- |
 | `DEFAULT_ADMIN_ROLE` | 角色管理、资产救援 | Gnosis Safe 多签 |
-| `MINTER_ROLE` | 增发（受硬顶限制） | 金库多签 + 时间锁 |
+| `MINTER_ROLE` | 增发（受硬顶限制） | 金库多签 |
 | `BURNER_ROLE` | 销毁策略、回收销毁 | 经济模型委员会 |
 | `PAUSER_ROLE` | 紧急暂停 | 安全响应多签（热钱包） |
 | `COMPLIANCE_ROLE` | 黑名单冻结 | 合规负责人 |

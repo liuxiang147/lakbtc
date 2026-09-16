@@ -341,7 +341,7 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 | Stage | Governance form | Status |
 | --- | --- | --- |
 | Launch | Core-team multisig (3–5 holders, threshold 2/3) | ✅ Completed on testnet (3 holders / threshold 2) |
-| Growth | Multisig + timelock on critical parameters (minting, fee changes take effect after a delay) | Planned |
+| Growth | Expanded multisig governance + public disclosure of critical parameter changes | Planned |
 | Maturity | Community representatives join the multisig; major changes go through community discussion | Planned |
 
 ---
@@ -390,7 +390,7 @@ The roadmap follows one principle: **run the ecosystem on everything that does n
 | **Phase 3 · Ecosystem rollout and settlement** | Club / live-event integrations; USD-priced, LAK-settled pilot; ticketing and royalty modules in pilot; airdrop and early-user incentives; Solana / BRC-20 issuance | Phase 2 live | ⏳ Pending |
 | **Phase 4 · Security audit** | Third-party contract audit; publication of the audit report; bug bounty programme | Mainnet running stably | ⏳ Pending |
 | **Phase 5 · Compliance and CEX listing** | Laos entity registration and tax compliance; **legal opinion**; CEX listing application and due diligence | **Legal opinion + audit report** | ⏳ Pending |
-| **Phase 6 · Governance maturity** | Timelock on critical parameters; community governance; bridge audit and launch | — | ⏳ Pending |
+| **Phase 6 · Governance maturity** | Community governance; bridge audit and launch | — | ⏳ Pending |
 
 > **On CEX listing prerequisites**: the due-diligence checklists of mainstream centralised exchanges routinely require the issuing entity to provide a **legal opinion** and an **audit report**, together with entity-level KYC/AML checks. This is an industry-wide threshold and **cannot be circumvented by reordering the roadmap**.
 >
