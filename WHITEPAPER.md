@@ -396,7 +396,7 @@ EIP-2612 Permit 让小额打赏无需先执行 approve 交易，一次签名即�
 
 | 网络 | 地址 | 状态 |
 | --- | --- | --- |
-| Sepolia 测试网（chainId 11155111） | `0x4BFDa740050852c233DBfa0982dC7Ba19C4ffB9D` | 已部署，源码已验证 |
+| Sepolia 测试网（chainId 11155111） | `0x3856238452d751979C7892B6e9fd51419C52Dcd6` | 已部署，源码已验证 |
 | Ethereum 主网 | 待定 | 未部署 |
 | BNB Chain | 待定 | 未部署 |
 

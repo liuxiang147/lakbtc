@@ -27,7 +27,7 @@ const NETWORKS = {
 
 // 官方已部署合约：chainId -> 地址（每多一条链的部署，在这里登记一行）
 const DEPLOYED = {
-  11155111: "0x4BFDa740050852c233DBfa0982dC7Ba19C4ffB9D",
+  11155111: "0x3856238452d751979C7892B6e9fd51419C52Dcd6",
 };
 
 const EXPLORER = {

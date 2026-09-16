@@ -14,10 +14,11 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
  * @title LAK —— 全球娱乐 / 电子音乐 / Club 生态去中心化代币
  * @notice 品牌域名 LAKBTC.com；项目主体位于老挝，遵循当地代币发行法规。
  *
- *  设计参照三大公链：
+ *  设计参照三大公链与头部交易平台生态：
  *   - BTC  ：21,000,000 恒定硬顶、稀缺发行模型
  *   - ETH  ：ERC-20 + EIP-2612 Permit 标准，任意 EVM 链可部署
  *   - SOL  ：低摩擦体验（批量转账、离线授权、单笔完成多笔分发）
+ *   - OKX  ：交易所级流动性通道与自托管钱包体验（标准 ERC-20 可直接加入 OKX Web3 钱包）
  *
  *  安全：
  *   - 基于角色的权限治理（AccessControl，可交接给多签）
@@ -61,8 +62,8 @@ contract LAK is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessControl,
     uint256 public entertainmentIndex = INDEX_SCALE;
     /// @notice 电子音乐 / Club 行业景气指数（1e18 = 100）
     uint256 public musicIndex = INDEX_SCALE;
-    /// @notice 指数基准线，超过基准线才触发额外销毁
-    uint256 public indexTarget = INDEX_SCALE;
+    /// @notice 指数基准线，超过基准线才触发额外销毁（常量，合约内无任何 setter）
+    uint256 public constant indexTarget = INDEX_SCALE;
     /// @notice 电子音乐指数在综合指数中的权重（基点，默认 50%）
     uint256 public musicWeightBps = 5_000;
     /// @notice 基础销毁率（基点）

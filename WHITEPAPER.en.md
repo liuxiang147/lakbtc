@@ -400,7 +400,7 @@ The project entity is established in the Lao People's Democratic Republic (Lao P
 
 | Network | Address | Status |
 | --- | --- | --- |
-| Sepolia testnet (chainId 11155111) | `0x4BFDa740050852c233DBfa0982dC7Ba19C4ffB9D` | Deployed, source verified |
+| Sepolia testnet (chainId 11155111) | `0x3856238452d751979C7892B6e9fd51419C52Dcd6` | Deployed, source verified |
 | Ethereum mainnet | TBD | Not deployed |
 | BNB Chain | TBD | Not deployed |
 
