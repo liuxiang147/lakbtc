@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LAK 合约审查报告 · 架构、权限与已知边界 · LAKBTC.com</title>
+<meta name="description" content="LAK 合约的开发者导向审查报告：架构与继承、参与者与可执行动作、资产流向、特权控制、观察到的风险点与不确定性。不是安全审计。" />
+<link rel="icon" href="assets/img/lak-logo.svg" />
+<link rel="stylesheet" href="assets/css/style.css?v=3" />
+<link rel="stylesheet" href="assets/css/doc.css?v=2" />
+</head>
+<body class="doc-page">
+
+<div class="notice"><span><b>合约审查报告</b> · 开发者导向的行为说明 · 不是安全审计 · 主动披露已知边界</span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+      <div>
+        <strong>LAK</strong>
+        <em>LAKBTC.COM · Entertainment / Electronic Music / Club</em>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html#econ">Tokenomics</a>
+      <a href="index.html#eco">Ecosystem</a>
+      <a href="board.html">实时看板</a>
+      <a href="pool.html">流动性池</a>
+      <a class="on" href="contract-review.html">合约审查</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html">返回首页</a>
+  </div>
+</header>
+
+<main class="doc">
+  <article class="doc-body">
+<h1>LAK 合约审查报告</h1>
+<p><strong>开发者导向的合约行为说明 · 不等同于安全审计</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>审查对象</td>
+<td><code>LAK</code> @ <code>0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6</code>（Sepolia，chainId 11155111）</td>
+</tr>
+<tr>
+<td>源码来源</td>
+<td>链上已验证源码，<strong>经字节码比对确认与仓库源码一致</strong>（见第 2 节）</td>
+</tr>
+<tr>
+<td>审查方式</td>
+<td>源码逐行精读 + 链上元数据核验；<strong>不含</strong>动态测试、模糊测试或形式化验证</td>
+</tr>
+<tr>
+<td>报告性质</td>
+<td><strong>不是安全审计、不是安全认证、不是形式化验证</strong>。仅说明&quot;合约做了什么、谁能做什么、资产如何流动&quot;</td>
+</tr>
+<tr>
+<td>证据规则</td>
+<td>所有断言标注代码位置；名称与注释<strong>仅作线索</strong>，行为以实现为准</td>
+</tr>
+<tr>
+<td>报告日期</td>
+<td>2026-09-16</td>
+</tr>
+<tr>
+<td>配套文件</td>
+<td><code>AUDIT-SELF-CHECK.md</code>（工具驱动的自查）、<code>ISSUANCE-STRUCTURE.md</code>（治理事实）、<code>WHITEPAPER.md</code>（对外口径）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="1-结论摘要">1. 结论摘要</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>合约类型</td>
+<td>ERC-20 实用型代币 + 角色权限治理 + 行情联动销毁；<strong>非代理、不可升级</strong></td>
+</tr>
+<tr>
+<td>继承来源</td>
+<td>全部为 OpenZeppelin v5.0.2 标准实现；项目自定义逻辑 5 处（见第 4 节）</td>
+</tr>
+<tr>
+<td>资产流向</td>
+<td>无原生资产托管；唯一外部调用是 <code>rescueToken</code>（受 <code>DEFAULT_ADMIN_ROLE</code> + <code>nonReentrant</code> 约束）</td>
+</tr>
+<tr>
+<td>特权能力</td>
+<td>7 类角色，全部可移交多签（当前已全部移交 3 持有人 / 2 签多签）</td>
+</tr>
+<tr>
+<td>链上约束</td>
+<td>硬顶 / 费率上限 / 销毁率上限为<strong>常量</strong>，超限交易直接回滚</td>
+</tr>
+<tr>
+<td>本次新发现</td>
+<td><strong>1 项值得注意的风险点</strong>（见 6.3：治理参数可导致转账全局回滚），此前自查报告未覆盖</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-链上一致性核验-本次新增证据">2. 链上一致性核验（本次新增证据）</h2>
+<p><strong>方法</strong>：拉取链上运行时字节码，与仓库编译产物 <code>artifacts/LAK.sol/LAK.json</code> 的 <code>deployedBytecode</code> 逐位比对。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字节码长度</td>
+<td>链上 10,520 字节 ＝ 本地 10,520 字节</td>
+</tr>
+<tr>
+<td>逐位比对</td>
+<td>差异仅出现在 <strong>immutable 填充位置</strong></td>
+</tr>
+<tr>
+<td>差异来源</td>
+<td>OZ <code>utils/cryptography/EIP712.sol</code> 的 7 个 immutable（<code>_cachedChainId</code> = 11155111、<code>_cachedThis</code> = 合约地址、<code>_cachedDomainSeparator</code>、<code>_hashedName</code>、<code>_hashedVersion</code>、<code>_name</code>、<code>_version</code>）—— 编译期为占位符、部署期写入，属<strong>预期行为</strong></td>
+</tr>
+<tr>
+<td>归一化后比对</td>
+<td>✅ 完全一致</td>
+</tr>
+</tbody></table></div>
+<p><strong>链上元数据（Etherscan）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ContractName</td>
+<td><code>LAK</code></td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td><code>v0.8.24+commit.e11b9ed9</code></td>
+</tr>
+<tr>
+<td>Optimization</td>
+<td>开启，runs = 200</td>
+</tr>
+<tr>
+<td>EVM Version</td>
+<td><code>paris</code></td>
+</tr>
+<tr>
+<td>Proxy</td>
+<td>否</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>无</td>
+</tr>
+<tr>
+<td>源码大小</td>
+<td>128,721 字节</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>✅ <strong>结论：链上运行的代码与仓库源码编译结果一致。</strong> 这一核验为后续&quot;以仓库源码为审查依据&quot;提供了依据。</p>
+</blockquote>
+<hr>
+<h2 id="3-架构与继承">3. 架构与继承</h2>
+<pre><code>LAK
+├── ERC20                    (OZ) 基础代币
+├── ERC20Burnable            (OZ) 持有人自毁
+├── ERC20Pausable            (OZ) 暂停
+├── ERC20Permit              (OZ) EIP-2612 离线授权
+├── AccessControl            (OZ) 七类角色
+└── ReentrancyGuard          (OZ) 重入防护
+
+重写点：decimals() / _update()
+新增点：角色常量、经济参数、风控状态、事件、错误、业务函数
+</code></pre>
+<p><strong>唯一状态变更入口</strong>：<code>_update(from, to, value)</code> —— 所有转账、铸造、销毁都经此函数
+（<code>contracts/LAK.sol:278</code>），这是理解全部分发逻辑的关键。</p>
+<hr>
+<h2 id="4-自定义逻辑清单-相对-oz-标准实现的部分">4. 自定义逻辑清单（相对 OZ 标准实现的部分）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>位置</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>constructor</code> (<code>:111</code>)</td>
+<td>一次性授予 7 类角色给 <code>admin</code>；设置 <code>feeRecipient</code>；把 <code>admin</code> 与合约自身加入手续费豁免；可选创世铸造</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>_update</code> (<code>:278</code>)</td>
+<td>黑名单校验 → 行情销毁 → 手续费 → 净额到账（<strong>三段式 <code>_update</code> 调用</strong>）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>currentBurnBps</code> (<code>:229</code>)</td>
+<td>销毁率计算：基础值 + 加权指数偏离 × 敏感度，封顶 <code>maxBurnBps</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>batchTransfer</code> (<code>:245</code>)</td>
+<td>循环 <code>_transfer</code>，<code>nonReentrant</code> 保护</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>rescueToken</code> (<code>:261</code>)</td>
+<td>归集误入的其他 ERC-20；<strong>显式禁止操作 LAK 自身</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-参与者与可执行动作">5. 参与者与可执行动作</h2>
+<h3 id="5-1-任何持币人-无需角色">5.1 任何持币人（无需角色）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>入口</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>转账</td>
+<td><code>transfer</code> / <code>transferFrom</code></td>
+<td>经 <code>_update</code>，可能触发销毁与手续费</td>
+</tr>
+<tr>
+<td>自毁代币</td>
+<td><code>burn</code></td>
+<td>OZ <code>ERC20Burnable</code>；<strong>不计入 <code>totalBurned</code></strong>（见 6.2）</td>
+</tr>
+<tr>
+<td>授权</td>
+<td><code>approve</code> / <code>permit</code></td>
+<td><code>permit</code> 为一次签名完成离线授权</td>
+</tr>
+<tr>
+<td>批量分发</td>
+<td><code>batchTransfer</code> (<code>:245</code>)</td>
+<td>数组长度必须一致，否则 <code>ArrayLengthMismatch</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="5-2-minter_role">5.2 <code>MINTER_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mint(to, amount)</code> (<code>:139</code>)</td>
+<td><code>to ≠ 0</code>；<code>to</code> 未被冻结；<code>totalSupply() + amount ≤ MAX_SUPPLY</code>（常量 21,000,000）</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-3-burner_role">5.3 <code>BURNER_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>burnFromAccount(account, amount)</code> (<code>:147</code>)</td>
+<td><code>account ≠ 0</code>；余额不足由 <code>_burn</code> 回滚；累加 <code>totalBurned</code></td>
+</tr>
+<tr>
+<td><code>setBurnPolicy(...)</code> (<code>:209</code>)</td>
+<td><code>maxBurnBps ≤ 500</code>；<code>baseBurnBps ≤ maxBurnBps</code>；<code>musicWeightBps ≤ 10000</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="5-4-pauser_role">5.4 <code>PAUSER_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pause()</code> / <code>unpause()</code> (<code>:156</code>、<code>:160</code>)</td>
+<td><strong>两个函数共用同一角色</strong>，无法拆分&quot;暂停即时、恢复需审批&quot;</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-5-compliance_role">5.5 <code>COMPLIANCE_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setBlocked(account, bool)</code> (<code>:165</code>)</td>
+<td>被冻结地址无法<strong>转出、转入、被增发</strong>（<code>_update</code> 与 <code>mint</code> 双重校验）</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-6-fee_role">5.6 <code>FEE_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setFeeBps</code> (<code>:173</code>)</td>
+<td>≤ 500（5%）</td>
+</tr>
+<tr>
+<td><code>setFeeRecipient</code> (<code>:179</code>)</td>
+<td>≠ 0</td>
+</tr>
+<tr>
+<td><code>setFeeExempt(account, bool)</code> (<code>:185</code>)</td>
+<td><strong>豁免同时免除销毁与手续费</strong>（见 6.4）</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-7-oracle_role">5.7 <code>ORACLE_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setIndustryIndex(ent, music)</code> (<code>:198</code>)</td>
+<td>两者均 ≠ 0；<strong>无上限</strong>（见 6.3）</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-8-default_admin_role">5.8 <code>DEFAULT_ADMIN_ROLE</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>grantRole</code> / <code>revokeRole</code></td>
+<td>可授予或撤销<strong>任意角色</strong>（含自身）—— OZ 标准行为</td>
+</tr>
+<tr>
+<td><code>renounceRole</code></td>
+<td>仅能放弃自己的角色（OZ v5 要求 <code>account == msg.sender</code>）</td>
+</tr>
+<tr>
+<td><code>rescueToken(token, to, amount)</code> (<code>:261</code>)</td>
+<td>归集误入资产；禁止 <code>token == address(this)</code>；<code>to ≠ 0</code>；<code>nonReentrant</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-关键实现细节与观察">6. 关键实现细节与观察</h2>
+<h3 id="6-1-_update-的三段式扣减-确认行为">6.1 <code>_update</code> 的三段式扣减（✅ 确认行为）</h3>
+<pre><code class="language-solidity">// :292-293  计提
+if (burnRate &gt; 0) burnAmount = (value * burnRate) / BPS;
+if (feeBps &gt; 0)   feeAmount  = ((value - burnAmount) * feeBps) / BPS;
+
+// :296-299  销毁（总供应下降）
+super._update(from, address(0), burnAmount);
+
+// :302-306  手续费（进入 feeRecipient）
+super._update(from, recipient, feeAmount);
+
+// :308  净额到账
+super._update(from, to, value - burnAmount - feeAmount);
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>计费顺序</td>
+<td><strong>手续费按&quot;销毁后金额&quot;计提</strong> —— 与白皮书 4.4 节「先销毁、再计费、最后净额到账」完全一致</td>
+</tr>
+<tr>
+<td>扣减守恒</td>
+<td><code>burnAmount + feeAmount + (value − burnAmount − feeAmount) = value</code> ✓</td>
+</tr>
+<tr>
+<td>计费条件</td>
+<td>仅当 <code>from</code> 与 <code>to</code> <strong>双方都不豁免</strong> 且 <code>value &gt; 0</code> 时计费（<code>:290</code>）</td>
+</tr>
+<tr>
+<td>gas 代价</td>
+<td>三段式意味着<strong>最多 3 次 <code>_update</code></strong>；开启销毁与手续费时，单笔转账的 gas 约为普通 ERC-20 的 2–3 倍</td>
+</tr>
+<tr>
+<td>铸造/销毁</td>
+<td><code>from == 0</code> 或 <code>to == 0</code> 时 <code>isTransfer = false</code> → <strong>不产生销毁与手续费</strong> ✓</td>
+</tr>
+</tbody></table></div>
+<h3 id="6-2-totalburned-的统计口径不完整">6.2 🟡 <code>totalBurned</code> 的统计口径不完整</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>销毁路径</th>
+<th>是否计入 <code>totalBurned</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_update</code> 中的行情销毁（<code>:298</code>）</td>
+<td>✅ 计入</td>
+</tr>
+<tr>
+<td><code>burnFromAccount</code>（<code>:150</code>）</td>
+<td>✅ 计入</td>
+</tr>
+<tr>
+<td><strong><code>burn()</code>（OZ <code>ERC20Burnable</code>，持有人自毁）</strong></td>
+<td>❌ <strong>不计入</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>影响</strong>：<code>totalBurned</code> 是&quot;协议强制销毁量&quot;，<strong>不等于</strong>代币的累计销毁总量。
+若对外以 <code>totalBurned</code> 作为&quot;通缩证据&quot;，口径会偏低。</p>
+<p><strong>建议</strong>：对外表述改为「协议销毁量」，或在前端同时展示 <code>MAX_SUPPLY − totalSupply()</code> 作为总销毁量。
+（属<strong>语义/展示问题</strong>，非安全缺陷。）</p>
+<h3 id="6-3-治理参数可导致转账全局回滚-本次新发现">6.3 ⚠️ 治理参数可导致转账全局回滚（<strong>本次新发现</strong>）</h3>
+<p><code>currentBurnBps()</code>（<code>:229</code>）在三处做了算术，其中两处<strong>没有上限约束</strong>：</p>
+<pre><code class="language-solidity">uint256 devEntertainment = entertainmentIndex &gt; indexTarget ? ((entertainmentIndex - indexTarget) * BPS) / indexTarget : 0;
+uint256 weightedDev = (devEntertainment * (BPS - musicWeightBps) + devMusic * musicWeightBps) / BPS;
+uint256 total = baseBurnBps + (weightedDev * burnSensitivity) / BPS;   // ← burnSensitivity 无上限
+</code></pre>
+<p><strong>约束缺失点</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>约束情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>entertainmentIndex</code> / <code>musicIndex</code></td>
+<td>仅校验 ≠ 0，<strong>无上限</strong>（<code>:202</code>）</td>
+</tr>
+<tr>
+<td><code>burnSensitivity</code></td>
+<td><strong>完全无约束</strong>（<code>setBurnPolicy</code> 未校验，<code>:216-218</code> 只校验了另外三个参数）</td>
+</tr>
+<tr>
+<td><code>maxBurnBps</code></td>
+<td>✅ 有上限（≤ 500）</td>
+</tr>
+</tbody></table></div>
+<p><strong>后果（已实证）</strong></p>
+<blockquote>
+<p>以下结论由 <code>test/LAK.burn-params.test.js</code> 在本地 Hardhat 网络复现，非纯推演。</p>
+</blockquote>
+<p>若 <code>autoBurnEnabled = true</code>，且治理方设定了大额 <code>entertainmentIndex</code> 与 <code>burnSensitivity</code>：</p>
+<pre><code>weightedDev * burnSensitivity  →  超过 2^256  →  Solidity 0.8 溢出检查 → revert
+</code></pre>
+<p>由于 <code>currentBurnBps()</code> 被 <code>_update</code>（<code>:291</code>）在<strong>符合计费条件的每一笔转账</strong>中调用：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>实测结论</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>currentBurnBps()</code> 本身</td>
+<td>✅ 确认回滚</td>
+</tr>
+<tr>
+<td>符合计费条件的普通转账（双方均未豁免）</td>
+<td>✅ 确认一并回滚</td>
+</tr>
+<tr>
+<td><code>pause()</code> + <code>unpause()</code> 之后</td>
+<td>✅ 确认<strong>仍然回滚</strong>（问题在算术，不在暂停状态）</td>
+</tr>
+<tr>
+<td>治理方把参数调回合理区间后</td>
+<td>✅ 确认恢复正常</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>等价于一次 <code>unpause</code> 无法恢复的链上冻结，必须靠额外治理操作才能恢复可用性。</strong></p>
+</blockquote>
+<p><strong>风险评级：低</strong>（需要 <code>ORACLE_ROLE</code> + <code>BURNER_ROLE</code> 同时设置极端参数，而两者当前均由多签持有），
+但<strong>后果严重</strong>，且<strong>此前的自查报告（Solhint / Slither / 覆盖率）未覆盖这一类&quot;参数组合导致运行期回滚&quot;的问题</strong> ——
+自动化工具检查的是代码缺陷，而这是<strong>参数组合造成的可用性故障</strong>。</p>
+<p><strong>建议</strong></p>
+<ol>
+<li>主网版本为 <code>entertainmentIndex</code> / <code>musicIndex</code> 增加合理上限（如 ≤ 100 × INDEX_SCALE 量级）；</li>
+<li>为 <code>burnSensitivity</code> 增加上限校验；</li>
+<li>在 <code>setIndustryIndex</code> / <code>setBurnPolicy</code> 中加入一次&quot;试算&quot;（调用内部计算并确认不溢出）；</li>
+<li>运营侧设定硬性规则：<strong>修改参数的同一笔治理操作应先在小额转账上验证</strong>。</li>
+</ol>
+<h3 id="6-4-手续费豁免同时免除销毁">6.4 🟡 手续费豁免同时免除销毁</h3>
+<p><code>:290</code> 的条件是「<strong>双方都不豁免</strong>才计费」，意味着任一豁免地址参与的交易：</p>
+<ul>
+<li>不产生手续费 ✓（设计意图：避免做市磨损，见白皮书 4.4）</li>
+<li><strong>也不产生行情销毁</strong> ← 容易被忽略的一点</li>
+</ul>
+<p><strong>影响</strong>：若把大量地址（如运营账户、合作方）加入豁免名单，<strong>通缩机制的实际作用范围会被显著缩小</strong>。</p>
+<p><strong>建议</strong>：豁免名单应保持最小化并对外公示；白皮书中&quot;零手续费场景&quot;的表述可补充&quot;同时不计入销毁&quot;。</p>
+<h3 id="6-5-rescuetoken-的信任边界">6.5 🟡 <code>rescueToken</code> 的信任边界</h3>
+<pre><code class="language-solidity">IERC20(token).safeTransfer(to, amount);   // :268
+</code></pre>
+<p><code>token</code> 为调用方指定的任意地址，理论上可以是恶意合约。现有防护：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>防护</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>返回值校验</td>
+<td>OZ <code>SafeERC20</code></td>
+</tr>
+<tr>
+<td>重入保护</td>
+<td><code>nonReentrant</code></td>
+</tr>
+<tr>
+<td>禁止操作本币</td>
+<td><code>token == address(this)</code> → <code>RescueNotAllowed</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>判定：风险可接受。</strong> 该函数仅能由 <code>DEFAULT_ADMIN_ROLE</code>（多签）调用，且调用方需主动指定恶意地址。</p>
+<h3 id="6-6-冗余防御分支">6.6 🟡 冗余防御分支</h3>
+<p><code>:301</code> <code>feeRecipient == address(0) ? address(0) : feeRecipient</code> —— 由于构造函数与 <code>setFeeRecipient</code> 均拒绝零地址，该分支<strong>逻辑不可达</strong>（与自查报告 5.3 一致）。保留无害，可精简。</p>
+<h3 id="6-7-与各文档的一致性核对">6.7 ✅ 与各文档的一致性核对</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬顶 21,000,000</td>
+<td>✅ 常量 <code>MAX_SUPPLY</code>（<code>:43</code>），<code>mint</code> 强制校验</td>
+</tr>
+<tr>
+<td>费率上限 5%</td>
+<td>✅ 常量 <code>MAX_FEE_BPS</code>（<code>:45</code>），<code>setFeeBps</code> 强制</td>
+</tr>
+<tr>
+<td>销毁率上限 5%</td>
+<td>✅ 常量 <code>MAX_BURN_BPS</code>（<code>:46</code>），<code>setBurnPolicy</code> 强制</td>
+</tr>
+<tr>
+<td>七类角色</td>
+<td>✅ 与白皮书 8.1 节、README 角色矩阵一致</td>
+</tr>
+<tr>
+<td>结算顺序（先销毁后计费）</td>
+<td>✅ 与白皮书 4.4 节一致</td>
+</tr>
+<tr>
+<td><code>indexTarget</code> 为常量</td>
+<td>✅（<code>:66</code>），与自查报告 5.1「已实施」一致</td>
+</tr>
+<tr>
+<td><strong>合约注释称「项目主体位于老挝」</strong></td>
+<td>🟡 与 <code>ISSUANCE-STRUCTURE.md</code>「主体尚待登记」措辞存在张力。属注释表述，<strong>因合约已部署且不可升级，不建议为此重新部署</strong>；对外材料以 <code>ISSUANCE-STRUCTURE.md</code> 为准</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="7-未覆盖范围与不确定性">7. 未覆盖范围与不确定性</h2>
+<p><strong>本报告未做的事</strong>（不代表已完成）：</p>
+<ul>
+<li>❌ 未做动态测试、模糊测试（fuzzing）、形式化验证</li>
+<li>❌ 未审计 OpenZeppelin 依赖本身（假定其正确性由上游审计背书）</li>
+<li>❌ 未评估经济模型、代币分配与市场行为的合理性</li>
+<li>❌ 未做跨链组件（Solana / BRC-20）审查</li>
+<li>❌ 未评估治理流程、密钥管理与多签操作规范</li>
+<li>❌ 未评估合规与监管定性（见 <code>ISSUANCE-STRUCTURE.md</code>）</li>
+</ul>
+<p><strong>已知不确定性</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6.3 的影响面</td>
+<td><strong>已由 <code>test/LAK.burn-params.test.js</code> 在本地 Hardhat 网络实证复现</strong>；未在真实测试网上演练</td>
+</tr>
+<tr>
+<td>手续费与销毁的长期经济影响</td>
+<td>需建模，不在本报告范围</td>
+</tr>
+<tr>
+<td><code>totalBurned</code> 口径</td>
+<td>6.2 建议为语义调整，是否实施由项目方决定</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="8-行动建议">8. 行动建议</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>事项</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>中</strong></td>
+<td>主网版本为 <code>entertainmentIndex</code> / <code>musicIndex</code> / <code>burnSensitivity</code> 增加上限校验，或加入参数试算</td>
+<td>6.3</td>
+</tr>
+<tr>
+<td><strong>中</strong></td>
+<td>对外表述中区分「协议销毁量（<code>totalBurned</code>）」与「总销毁量（<code>MAX_SUPPLY − totalSupply()</code>）」</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td><strong>低</strong></td>
+<td>白皮书补充说明：手续费豁免<strong>同时</strong>免除行情销毁；豁免名单应最小化并公示</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td><strong>低</strong></td>
+<td>豁免名单、<code>feeRecipient</code>、销毁策略等治理动作纳入公开披露流程</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td><strong>低</strong></td>
+<td>精简 <code>:301</code> 的不可达分支（随主网版本一并处理）</td>
+<td>6.6</td>
+</tr>
+<tr>
+<td>✅ 已完成</td>
+<td>字节码与仓库源码一致性核验</td>
+<td>第 2 节</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>⚠️ 上述建议中，<strong>凡涉及源码改动的，均须重新编译、重新部署、重新验证并重做多签交接</strong>（合约不可升级）。
+建议与第三方审计的发现合并处理，一次性进入主网版本。</p>
+</blockquote>
+<hr>
+<h2 id="9-免责声明">9. 免责声明</h2>
+<p>本报告为<strong>开发者导向的合约行为说明</strong>，由项目方使用链上公开数据与自有源码自行整理，<strong>不构成第三方安全审计、不构成安全认证、不构成形式化验证，也不构成任何投资建议或法律意见</strong>。</p>
+<p>报告中的&quot;确认行为&quot;指有代码位置支撑的实现描述；&quot;观察&quot;与&quot;不确定性&quot;指基于阅读的推断，可能不完整或有误。<strong>在主网部署前，本合约仍须经独立第三方审计机构的完整审计。</strong></p>
+<hr>
+<p><em>报告日期：2026-09-16 · 审查对象：<code>0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6</code>（Sepolia） · 源码：<code>contracts/LAK.sol</code>（310 行）</em></p>
+
+  </article>
+  <p class="doc-foot">本文为开发者导向的合约行为说明，不构成安全审计、安全认证或投资建议。</p>
+</main>
+
+<footer class="doc-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="assets/img/lak-logo.svg" alt="LAK" class="logo" />
+        <strong>LAK</strong>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;margin:0">本文为开发者导向的合约行为说明，不构成安全审计、安全认证或投资建议。</p>
+    </div>
+    <div>
+      <h4>Documents</h4>
+      <ul>
+        <li><a href="whitepaper.html">白皮书</a></li>
+        <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
+        <li><a href="onchain-activity.html">链上活动</a></li>
+        <li><a href="contract-review.html">合约审查</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">LAK © 2026 · MIT License · LAKBTC.com</div>
+</footer>
+
+</body>
+</html>

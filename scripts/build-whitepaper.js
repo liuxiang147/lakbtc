@@ -102,6 +102,7 @@ ${html}
         <li><a href="whitepaper.html">白皮书</a></li>
         <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
         <li><a href="onchain-activity.html">链上活动</a></li>
+        <li><a href="contract-review.html">合约审查</a></li>
         <li><a href="index.html">首页</a></li>
       </ul>
     </div>
@@ -162,3 +163,19 @@ const onchain = {
 };
 
 render("ONCHAIN-ACTIVITY.md", "onchain-activity.html", onchain);
+
+/* 合约审查报告 —— 主动披露合约行为与已知边界，供开发者与尽调方查阅 */
+const review = {
+  lang: "zh-CN",
+  title: "LAK 合约审查报告 · 架构、权限与已知边界 · LAKBTC.com",
+  description:
+    "LAK 合约的开发者导向审查报告：架构与继承、参与者与可执行动作、资产流向、特权控制、观察到的风险点与不确定性。不是安全审计。",
+  badgeTitle: "合约审查报告",
+  badgeText: "开发者导向的行为说明 · 不是安全审计 · 主动披露已知边界",
+  linkLabel: "合约审查",
+  homeLabel: "返回首页",
+  home: "index.html",
+  footer: "本文为开发者导向的合约行为说明，不构成安全审计、安全认证或投资建议。",
+};
+
+render("CONTRACT-REVIEW.md", "contract-review.html", review);
