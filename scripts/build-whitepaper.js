@@ -101,6 +101,7 @@ ${html}
       <ul>
         <li><a href="whitepaper.html">白皮书</a></li>
         <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
+        <li><a href="onchain-activity.html">链上活动</a></li>
         <li><a href="index.html">首页</a></li>
       </ul>
     </div>
@@ -145,3 +146,19 @@ const en = {
 
 render("WHITEPAPER.md", "whitepaper.html", zh);
 render("WHITEPAPER.en.md", "whitepaper-en.html", en);
+
+/* 链上活动总览 —— 对外透明度的核心材料，复用同一套文档排版 */
+const onchain = {
+  lang: "zh-CN",
+  title: "LAK 链上活动总览 · 全部转账与治理记录 · LAKBTC.com",
+  description:
+    "LAK 链上活动事实说明：代币转账全记录、多签治理操作、持仓与流动性储备现状。全部数据来自链上实时读取，可逐笔独立复核。",
+  badgeTitle: "链上活动总览",
+  badgeText: "数据来自链上实时读取 · 可逐笔独立复核",
+  linkLabel: "链上活动",
+  homeLabel: "返回首页",
+  home: "index.html",
+  footer: "事实说明，不构成投资建议、证券要约或收益承诺；测试网数据无市场价值。",
+};
+
+render("ONCHAIN-ACTIVITY.md", "onchain-activity.html", onchain);
