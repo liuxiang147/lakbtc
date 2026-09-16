@@ -290,7 +290,7 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <li><strong>Hard cap</strong>: regardless of index movement, the burn rate can never exceed <code>maxBurnBps</code> (≤5%)</li>
 <li><strong>Trigger conditions</strong>: applies only to actual transfers; minting, burning, fee-exempt addresses and zero-fee scenarios do not incur burns</li>
 </ul>
-<p><strong>Worked example</strong>: with an entertainment index of 1.15 (+15%) and a music index of 1.08 (+8%), a 50% music weighting yields a weighted deviation of roughly 11.5%. With sensitivity set to 100 (1% deviation → 1 basis point), a base burn of 50 bps plus roughly 115 bps of increment produces a final burn rate of about 165 bps (1.65%).</p>
+<p><strong>Worked example</strong>: with an entertainment index of 1.15 (+15%) and a music index of 1.08 (+8%), a 50% music weighting yields a weighted deviation of 1500×50% + 800×50% = 1150 bps (11.5%). With sensitivity set to 100 (each 1% deviation → 1 basis point), the increment is 1150 × 100 / 10000 = <strong>11.5 bps</strong>; added to a 50 bps base burn, the final burn rate is about <strong>61.5 bps (0.615%)</strong>.</p>
 <h3 id="4-4-fee-model">4.4 Fee model</h3>
 <ul>
 <li><strong>Zero fee by default</strong>, suited to everyday payments and performance settlement</li>
