@@ -478,7 +478,9 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <h3 id="7-5-performance-and-venue-settlement">7.5 Performance and venue settlement</h3>
 <p>Revenue splits among organisers, venues, artists and suppliers can be settled in a single batch transfer, with the on-chain record serving as the settlement receipt.</p>
 <h3 id="7-6-settlement-and-pricing">7.6 Settlement and pricing</h3>
-<p>Commercial settlement within the ecosystem follows a <strong>priced in USD, settled in LAK</strong> model, combining a fiat-world price anchor with the efficiency of on-chain settlement:</p>
+<p>Commercial settlement within the ecosystem follows a <strong>priced in USD, settled in LAK</strong> model — prices are anchored to the US dollar while payment is made in LAK, combining familiar fiat pricing with the efficiency of on-chain settlement.</p>
+<p><strong>Core mechanism: settlement discount</strong></p>
+<p>Ecosystem merchants price in <strong>USD</strong>; when a user chooses to pay in LAK, the merchant may apply an <strong>ecosystem discount</strong>. The discount rate is set, published and adjusted by each merchant at its own discretion.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -488,28 +490,32 @@ indexDeviation = max(0, (industryIndex − target) / target)
 </thead>
 <tbody><tr>
 <td><strong>Unit of account</strong></td>
-<td>USD is the accounting and pricing unit within the ecosystem: menus, ticket prices and revenue-share contracts are all denominated in USD</td>
+<td>USD — merchant menus, ticket prices and revenue-share contracts are all denominated in USD</td>
 </tr>
 <tr>
 <td><strong>Settlement asset</strong></td>
-<td>Actual payments are made in LAK, converted at the ecosystem reference rate</td>
+<td>LAK</td>
 </tr>
 <tr>
-<td><strong>Ecosystem reference rate</strong></td>
-<td><strong>1 LAK ≈ 2 USD</strong> (i.e. 0.5 LAK = 1 USD); 1 USDT is treated as equivalent to 1 USD</td>
+<td><strong>Discount rate</strong></td>
+<td>Set and published by each merchant; the current ecosystem suggested standard is 50% of the USD list price</td>
+</tr>
+<tr>
+<td><strong>Secondary-market reference</strong></td>
+<td>Where a market-based conversion is required, it is calculated at the market reference price read from the on-chain oracle at settlement time (the contract already provides <code>ORACLE_ROLE</code> and industry-index reporting)</td>
 </tr>
 <tr>
 <td><strong>Fiat on-ramp</strong></td>
 <td>Denominated in USD; the fiat channel will open only after the relevant local payment / money-services licence is obtained</td>
 </tr>
 </tbody></table></div>
-<p><strong>Worked examples</strong></p>
+<p><strong>Worked examples</strong> (at the suggested ecosystem discount)</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Scenario</th>
 <th>USD list price</th>
-<th>At reference rate</th>
+<th>LAK settlement</th>
 <th>On-chain handling</th>
 </tr>
 </thead>
@@ -533,7 +539,13 @@ indexDeviation = max(0, (industryIndex − target) / target)
 </tr>
 </tbody></table></div>
 <blockquote>
-<p><strong>Important qualification</strong>: the &quot;ecosystem reference rate&quot; above is a <strong>reference figure for pricing between ecosystem merchants and users</strong>, agreed voluntarily by participants and adjustable by ecosystem consensus. It <strong>does not constitute any price support, guarantee or redemption commitment by the project</strong>; the project assumes no obligation of principal protection, buy-back or fixed exchange. The market price of LAK is determined by public supply and demand and may differ from the reference rate. No one should make an investment decision based on this reference rate.</p>
+<p><strong>Settlement principles and qualifications</strong></p>
+<ol>
+<li><strong>The discount is a commercial pricing decision by the merchant, not a statement by the project about the price of LAK.</strong> Rates are set voluntarily by each merchant, may be changed at any time, and are not required to be consistent across merchants.</li>
+<li>The ecosystem <strong>does not provide any exchange service between LAK and any fiat currency</strong>, and the project assumes no redemption, principal-protection, buy-back or fixed-exchange obligation of any kind.</li>
+<li>The market price of LAK is determined by public supply and demand and may differ from any merchant&#39;s settlement discount standard. No one should make an investment decision based on a merchant&#39;s settlement discount.</li>
+<li>Where a market-based conversion is required, it follows the market reference price read from the on-chain oracle, not any fixed value.</li>
+</ol>
 </blockquote>
 <hr>
 <h2 id="8-governance-and-permission-model">8. Governance and Permission Model</h2>

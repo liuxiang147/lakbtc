@@ -283,24 +283,34 @@ Revenue splits among organisers, venues, artists and suppliers can be settled in
 
 ### 7.6 Settlement and pricing
 
-Commercial settlement within the ecosystem follows a **priced in USD, settled in LAK** model, combining a fiat-world price anchor with the efficiency of on-chain settlement:
+Commercial settlement within the ecosystem follows a **priced in USD, settled in LAK** model — prices are anchored to the US dollar while payment is made in LAK, combining familiar fiat pricing with the efficiency of on-chain settlement.
+
+**Core mechanism: settlement discount**
+
+Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the merchant may apply an **ecosystem discount**. The discount rate is set, published and adjusted by each merchant at its own discretion.
 
 | Element | Approach |
 | --- | --- |
-| **Unit of account** | USD is the accounting and pricing unit within the ecosystem: menus, ticket prices and revenue-share contracts are all denominated in USD |
-| **Settlement asset** | Actual payments are made in LAK, converted at the ecosystem reference rate |
-| **Ecosystem reference rate** | **1 LAK ≈ 2 USD** (i.e. 0.5 LAK = 1 USD); 1 USDT is treated as equivalent to 1 USD |
+| **Unit of account** | USD — merchant menus, ticket prices and revenue-share contracts are all denominated in USD |
+| **Settlement asset** | LAK |
+| **Discount rate** | Set and published by each merchant; the current ecosystem suggested standard is 50% of the USD list price |
+| **Secondary-market reference** | Where a market-based conversion is required, it is calculated at the market reference price read from the on-chain oracle at settlement time (the contract already provides `ORACLE_ROLE` and industry-index reporting) |
 | **Fiat on-ramp** | Denominated in USD; the fiat channel will open only after the relevant local payment / money-services licence is obtained |
 
-**Worked examples**
+**Worked examples** (at the suggested ecosystem discount)
 
-| Scenario | USD list price | At reference rate | On-chain handling |
+| Scenario | USD list price | LAK settlement | On-chain handling |
 | --- | --- | --- | --- |
 | Festival ticket | 100 USD | 50 LAK | Settled at purchase; resale royalties flow back automatically |
 | Club table spend | 500 USD | 250 LAK | Instant settlement; venue and artist splits paid automatically |
 | Fan micro-tip | 10 USD | 5 LAK | One Permit signature, zero fee |
 
-> **Important qualification**: the "ecosystem reference rate" above is a **reference figure for pricing between ecosystem merchants and users**, agreed voluntarily by participants and adjustable by ecosystem consensus. It **does not constitute any price support, guarantee or redemption commitment by the project**; the project assumes no obligation of principal protection, buy-back or fixed exchange. The market price of LAK is determined by public supply and demand and may differ from the reference rate. No one should make an investment decision based on this reference rate.
+> **Settlement principles and qualifications**
+>
+> 1. **The discount is a commercial pricing decision by the merchant, not a statement by the project about the price of LAK.** Rates are set voluntarily by each merchant, may be changed at any time, and are not required to be consistent across merchants.
+> 2. The ecosystem **does not provide any exchange service between LAK and any fiat currency**, and the project assumes no redemption, principal-protection, buy-back or fixed-exchange obligation of any kind.
+> 3. The market price of LAK is determined by public supply and demand and may differ from any merchant's settlement discount standard. No one should make an investment decision based on a merchant's settlement discount.
+> 4. Where a market-based conversion is required, it follows the market reference price read from the on-chain oracle, not any fixed value.
 
 ---
 
