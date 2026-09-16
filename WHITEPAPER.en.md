@@ -404,7 +404,7 @@ The roadmap follows one principle: **run the ecosystem on everything that does n
 
 ### 11.1 Compliance framework
 
-The project entity is established in the Lao People's Democratic Republic (Lao PDR) and conducts issuance and operations in accordance with applicable local regulations. Compliance work follows a **"build first, trigger compliance at defined gates"** principle, aligned with the roadmap in Section 10:
+The project entity is **intended to be established** in the Lao People's Democratic Republic (Lao PDR); upon completion of entity registration, issuance and operations will be conducted in accordance with applicable local regulations. Entity registration and tax compliance fall under **Phase 5** of the roadmap. Compliance work follows a **"build first, trigger compliance at defined gates"** principle, aligned with the roadmap in Section 10:
 
 | Activity | Compliance requirement | Phase |
 | --- | --- | --- |
