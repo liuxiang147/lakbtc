@@ -36,7 +36,7 @@
 
 <main class="doc">
   <article class="doc-body">
-<h1>娱乐 / 电子音乐行业景气指数 · 方法论 v0.2</h1>
+<h1>娱乐 / 电子音乐行业景气指数 · 方法论 v0.3</h1>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -46,7 +46,7 @@
 </thead>
 <tbody><tr>
 <td>版本</td>
-<td><strong>v0.2（草案）</strong></td>
+<td><strong>v0.3（草案）</strong></td>
 </tr>
 <tr>
 <td>日期</td>
@@ -71,7 +71,21 @@
 所有原始数据均来自公开来源，算法与权重全部公开，任何人可独立复核。</p>
 </blockquote>
 <hr>
-<h2 id="0-v0-2-相比-v0-1-改了什么-以及为什么">0. v0.2 相比 v0.1 改了什么（以及为什么）</h2>
+<h2 id="0-版本变更-以及为什么">0. 版本变更（以及为什么）</h2>
+<h3 id="v0-3-本次">v0.3（本次）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>改动</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>新增 §2.5「市场板块划分」</strong></td>
+<td>「电子音乐（俱乐部文化）」与「包厢 / 商务演出文化」是<strong>两个不同的产业生态</strong> —— 它们共用&quot;DJ&quot;这一职业称谓，但场景、音乐形态、分发渠道、消费结构完全不同。<strong>把它们混算只会得到一个没有意义的总数。</strong> 本指数的对象明确为<strong>前者</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="v0-2">v0.2</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -81,7 +95,7 @@
 </thead>
 <tbody><tr>
 <td><strong>指数改为两层结构</strong>（总指数 / 流派指数）</td>
-<td><strong>电子音乐不是一种音乐。</strong> 子流派之间的走势经常相反——把 Techno 与 Dubstep 合成一个数，只会互相抵消，什么都看不出来。一个&quot;大一统&quot;的总指数在这种行业里没有诊断价值</td>
+<td><strong>电子音乐不是一种音乐。</strong> 子流派之间的走势经常相反——把 Techno 与 Dubstep 合成一个数，只会互相抵消，什么都看不出来</td>
 </tr>
 <tr>
 <td><strong>引入 Beatport 官方流派体系作为骨架</strong></td>
@@ -137,6 +151,7 @@
 <ol>
 <li><strong>可复核</strong> — 每个数据点的来源、取数方式、计算公式全部公开，第三方能独立重算</li>
 <li><strong>分子流派</strong> — 电子音乐的风格分化是行业最重要的结构特征，指数必须体现它</li>
+<li><strong>分市场板块</strong> — &quot;电子音乐&quot;与&quot;包厢商务演出&quot;是两个行业，不可混算（见 §2.5）</li>
 <li><strong>抗造假</strong> — 权重向&quot;真金白银&quot;倾斜（消费层权重最高），因为播放量、粉丝数、通稿都可注水，但酒水卖不动就是真的没人来</li>
 <li><strong>诚实</strong> — 明确标注数据滞后、地域不均衡、代理指标的局限</li>
 <li><strong>与代币解耦</strong> — 指数是纯数据产品，不驱动任何代币机制（理由见 §6）</li>
@@ -156,6 +171,9 @@
 流派指数_f(t)    =  Σ_i  w(i) × r(i,f,t) × 100 + 100   （该流派内四层指标加权）
 </code></pre>
 <p><strong>为什么必须分</strong>：不同流派的驱动因素完全不同 —— Trance 的景气与 Club 酒水关联弱，Drum &amp; Bass 的社群结构与 Techno 差异明显。<strong>合并会抹掉信号。</strong></p>
+<blockquote>
+<p>⚠️ <strong>本指数只覆盖 §2.5 定义的「电子音乐（俱乐部文化）」板块。</strong></p>
+</blockquote>
 <h3 id="2-2-流派骨架-采用-beatport-官方分类">2.2 流派骨架（采用 Beatport 官方分类）</h3>
 <p><strong>不自己发明流派分类。</strong> 采用 Beatport 官方帮助中心公布的体系：</p>
 <div class="table-wrap"><table>
@@ -279,7 +297,86 @@ D 分配层 Distribution  注意力集中度    权重 20%   ← 差异化核心
 </tr>
 </tbody></table></div>
 <blockquote>
-<p>v0.2 的<strong>层内权重仍是先验设定</strong>，需在积累 4 期以上数据后回测调整。<strong>调整必须公开说明并保留历史版本</strong>，不得事后修改已发布的数值。</p>
+<p>v0.3 的<strong>层内权重仍是先验设定</strong>，需在积累 4 期以上数据后回测调整。<strong>调整必须公开说明并保留历史版本</strong>，不得事后修改已发布的数值。</p>
+</blockquote>
+<h3 id="2-5-市场板块划分-v0-3-新增">2.5 市场板块划分（v0.3 新增）</h3>
+<p>🔴 <strong>「电子音乐」不是一个统一市场。</strong> 至少存在两个不同的产业生态，
+它们共用&quot;DJ&quot;这一职业称谓，但<strong>场景、音乐形态、分发渠道、消费结构完全不同</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>电子音乐（俱乐部文化）</strong></th>
+<th><strong>包厢 / 商务演出文化</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>场景</td>
+<td>Club、音乐节、Rave</td>
+<td>KTV 包厢、夜总会、商演、年会、开业、婚庆</td>
+</tr>
+<tr>
+<td>音乐形态</td>
+<td>Techno / House / Drum &amp; Bass / Trance…</td>
+<td>串烧、慢摇、车载、喊麦、Bounce、越南鼓</td>
+</tr>
+<tr>
+<td>主要分发</td>
+<td>Beatport / Spotify / SoundCloud / Resident Advisor</td>
+<td>djuu.com / 172mix.com / 82dj.com / dj.net</td>
+</tr>
+<tr>
+<td>消费结构</td>
+<td>门票 + 酒水</td>
+<td>包厢最低消费、酒水为主</td>
+</tr>
+<tr>
+<td>地域重心</td>
+<td>全球（欧美为文化中心）</td>
+<td><strong>中国 + 东南亚</strong>（区域性生态）</td>
+</tr>
+<tr>
+<td>组织方式</td>
+<td>厂牌、Promoter、Club</td>
+<td>商演经纪、夜总会</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>本指数的对象是左列 —— 电子音乐（俱乐部文化）。</strong></p>
+</blockquote>
+<p><strong>右列的源（djuu、172mix 等）不计入本指数。</strong> 理由有三：</p>
+<ol>
+<li><strong>它反映的是另一个行业</strong>，而非电子音乐的边缘市场。即使从业者同样被称作&quot;DJ&quot;</li>
+<li><strong>其数据为站内自报</strong>（播放量、下载量、热度值），<strong>无 API</strong></li>
+<li><strong>无法独立复核</strong> —— 与本指数 §7.2 的复核要求直接冲突</li>
+</ol>
+<h4 id="可选-作为-对照观察-板块单列">可选：作为「对照观察」板块单列</h4>
+<p>若用<strong>同一套方法</strong>同时测量两个板块，&quot;电子音乐 ↔ 包厢商务&quot;的<strong>分化本身即强信号</strong>
+（例如一边上升、一边收缩，说明市场结构正在迁移）。</p>
+<p>但该板块必须满足：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要求</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>单列发布</strong></td>
+<td>明确标注「不代表电子音乐」，<strong>绝不与电子音乐指数混算</strong></td>
+</tr>
+<tr>
+<td><strong>只取相对指标</strong></td>
+<td>占比、集中度等，<strong>不取绝对值</strong>（因平台热度不可复核）</td>
+</tr>
+<tr>
+<td><strong>明示性质</strong></td>
+<td>站内自报、无开放 API、第三方无法独立复核</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>为什么单列而不是合并</strong>：两个板块的口径、场景、地域都不同，合并后的&quot;总分&quot;既不能指导经营，
+也不能用于比较。<strong>分开测量、并列呈现，才有诊断价值。</strong></p>
 </blockquote>
 <hr>
 <h2 id="3-指标明细">3. 指标明细</h2>
@@ -480,6 +577,12 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 <li><strong>禁止插值、平滑或用预测值填补</strong> —— 宁可留空并说明，也不制造虚假精度</li>
 <li>某流派数据<strong>整体不可得</strong> → 该流派当期<strong>不发布数值</strong>，并在总指数中<strong>剔除其权重</strong>（重新归一化），不得默认为 0 或 100</li>
 </ul>
+<h3 id="4-5-板块边界">4.5 板块边界</h3>
+<ul>
+<li>本指数的输入<strong>仅限 §2.5 左列（电子音乐 / 俱乐部文化）板块</strong>的数据</li>
+<li>「包厢 / 商务演出」板块的数据<strong>不得进入任何合成公式</strong></li>
+<li>若发布对照观察板块，必须<strong>独立计算、独立呈现</strong>，并标注&quot;不代表电子音乐&quot;</li>
+</ul>
 <hr>
 <h2 id="5-地域覆盖与合规边界">5. 地域覆盖与合规边界</h2>
 <h3 id="5-1-覆盖策略">5.1 覆盖策略</h3>
@@ -493,7 +596,7 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 </thead>
 <tbody><tr>
 <td><strong>英国</strong></td>
-<td>✅ <strong>v0.2 的完整骨架</strong></td>
+<td>✅ <strong>v0.3 的完整骨架</strong></td>
 <td>NTIA / NIQ 体系成熟，C2 / B4 数据质量最高</td>
 </tr>
 <tr>
@@ -504,53 +607,70 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 <tr>
 <td><strong>东南亚</strong></td>
 <td>⏳ 待建</td>
-<td>项目目标市场，需自建场地与活动数据采集</td>
+<td>项目目标市场，需自建场地与活动数据采集。⚠️ 该地区<strong>包厢商务文化占比高</strong>，须严格按 §2.5 划界</td>
 </tr>
 <tr>
 <td><strong>中国大陆</strong></td>
-<td>✅ <strong>数据可用</strong>（见 5.2）</td>
-<td>数据来自公开的行业协会与官方统计</td>
+<td>⚠️ <strong>部分可用</strong>（见 5.2）</td>
+<td>官方只覆盖大型演出；线上平台多数属于<strong>另一个板块</strong></td>
 </tr>
 </tbody></table></div>
-<h3 id="5-2-中国大陆-数据可用-业务不涉及">5.2 中国大陆：数据可用，业务不涉及</h3>
-<p><strong>数据层面</strong>：中国有官方口径的演出市场数据，本指数<strong>可以且应当纳入</strong>：</p>
+<h3 id="5-2-中国大陆-官方数据可用-但缺口显著">5.2 中国大陆：官方数据可用，但缺口显著</h3>
+<p><strong>数据层面</strong>：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>来源</th>
 <th>内容</th>
 <th>频率</th>
+<th>板块</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>中国演出行业协会</strong></td>
 <td>《全国演出市场发展简报》：票房、场次、观众人次</td>
-<td><strong>半年度</strong>（例：2026 上半年全国营业性演出票房收入超 304 亿元；5,000 人以上大型演出 0.13 万场，同比 +13.06%）</td>
+<td>半年度</td>
+<td>电子音乐（大型演出部分）</td>
 </tr>
 <tr>
 <td><strong>文化和旅游部</strong></td>
 <td>演出市场简报</td>
 <td>季度 / 年度</td>
+<td>同上</td>
 </tr>
 <tr>
 <td><strong>国家统计局</strong></td>
 <td>文化及相关产业统计</td>
 <td>年度</td>
+<td>宽口径</td>
 </tr>
 <tr>
 <td><strong>腾讯音乐 (TME) / 网易云音乐</strong></td>
-<td>在线音乐业务数据（上市公司财报）</td>
+<td>在线音乐业务（<strong>经审计的财报</strong>）</td>
 <td>季度</td>
+<td>电子音乐（平台口径）</td>
 </tr>
 <tr>
 <td>POI 数据源</td>
 <td>夜店 / 酒吧 / Livehouse <strong>数量变化</strong>（自建统计）</td>
 <td>季度</td>
+<td>电子音乐</td>
+</tr>
+<tr>
+<td><strong>djuu / 172mix / 82dj / dj.net</strong></td>
+<td>曲库标签、站内榜单、DJ 产出与关注度</td>
+<td>不定</td>
+<td>🔴 <strong>包厢 / 商务演出板块 —— 不计入本指数</strong>（见 §2.5）</td>
 </tr>
 </tbody></table></div>
-<p>⚠️ <strong>数据缺口必须如实标注</strong>：中国演出行业协会的简报口径为「<strong>不含娱乐场所演出</strong>」——
-<strong>Livehouse、Club、夜店的演出不在其统计范围内</strong>，而这恰是电子音乐的主场。
-<strong>中国区目前只覆盖大型演出，不覆盖 Club 场景。</strong></p>
+<p>⚠️ <strong>两处缺口必须如实标注</strong>：</p>
+<ol>
+<li><strong>中国演出行业协会的简报口径为「不含娱乐场所演出」</strong> ——
+<strong>Livehouse、Club、夜店的演出不在统计范围内</strong>，而这恰是电子音乐的主场</li>
+<li><strong>中国没有 Resident Advisor 式的集中平台</strong> ——
+线下活动、Promoter 排期、场地经营数据分散在公众号、社群与线下，
+目前<strong>没有可靠、可复核的集中来源</strong>。这是中国区最大的数据空白</li>
+</ol>
 <p><strong>业务层面</strong>：本指数是<strong>统计产品</strong>，不涉及任何金融业务、不发行任何资产、不提供任何兑换或投资服务。
 因此其<strong>数据覆盖范围</strong>可以包含任何有公开统计的市场。
 但项目相关的任何<strong>代币 / 金融业务</strong>均<strong>不面向中国大陆用户</strong>、不在境内推广、不接受境内参与。</p>
@@ -589,6 +709,9 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 <li><strong>本期局限声明</strong>（缺失指标、代理指标、C 层共用说明）</li>
 <li><strong>与上期的差异说明</strong>（若调整过权重或口径）</li>
 </ol>
+<blockquote>
+<p>「包厢 / 商务演出」对照板块若发布，应<strong>独立成篇</strong>，不并入上述 1–4 项。</p>
+</blockquote>
 <h3 id="7-2-复核方式">7.2 复核方式</h3>
 <ul>
 <li>所有数据源<strong>公开可访问</strong>（或可申请访问）</li>
@@ -628,7 +751,11 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 </thead>
 <tbody><tr>
 <td><strong>C 层无法按流派拆分</strong> ⚠️</td>
-<td><strong>目前最重要的结构性局限</strong>。酒水与场内消费不区分音乐风格，各流派共用同一数值，仅反映夜经济整体</td>
+<td>酒水与场内消费不区分音乐风格，各流派共用同一数值，仅反映夜经济整体</td>
+</tr>
+<tr>
+<td><strong>中国区数据缺口</strong> ⚠️</td>
+<td>官方统计「不含娱乐场所演出」，且没有 RA 式的集中平台 → 中国电子音乐（俱乐部）场景<strong>目前缺少可靠、可复核的数据来源</strong>；线上平台数据多属<strong>另一个板块</strong>（§2.5）</td>
 </tr>
 <tr>
 <td><strong>数据滞后</strong></td>
@@ -658,6 +785,10 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 <td><strong>流派家族是自建聚合</strong></td>
 <td>七大家族为本指数引入，非 Beatport 官方层级；不同的聚合方式会得到不同的流派指数</td>
 </tr>
+<tr>
+<td><strong>板块边界依赖判断</strong></td>
+<td>「电子音乐」与「包厢商务演出」的划分在本方法论中是清晰的，但<strong>边缘案例</strong>（如两者混合的场合）需要逐例判断并在附录中记录</td>
+</tr>
 </tbody></table></div>
 <blockquote>
 <p><strong>宁可暴露局限，也不制造精度幻觉。</strong> 一个标注了不确定性的指数，比一个看起来很精确但无法复核的指数更有用。</p>
@@ -678,9 +809,14 @@ LKI(t) = Σ_f  W(f,t) × 流派指数_f(t)
 <td>首版：四层框架（内容 / 活动 / 消费 / 分配）、权重先验设定、英国为完整骨架、中国区数据合入但标注 Club 场景缺口</td>
 </tr>
 <tr>
-<td><strong>v0.2</strong></td>
+<td>v0.2</td>
 <td>2026-09-17</td>
-<td>① <strong>改为两层结构</strong>（总指数 / 流派指数）——电子音乐风格分化显著，统一指数会互相抵消、失去诊断价值；② <strong>采用 Beatport 官方流派体系</strong>（37 + 8 = 45 个主流派，约 90 子流派）作骨架，按 <strong>7 个流派家族</strong>聚合；③ <strong>权重由数据推导</strong>（家族发行量占比），权重迁移本身即&quot;风格迁移&quot;信号；④ <strong>D 层主线改为集中度</strong>（销量 / 注意力 / 榜单固化度，全部可由公开数据算出），收入集中度降为可选补充；⑤ 新增 D3「榜单固化度」；⑥ §4.3 补充共用指标（C 层）的处理与披露要求</td>
+<td>① <strong>改为两层结构</strong>（总指数 / 流派指数）；② <strong>采用 Beatport 官方流派体系</strong>（37 + 8 = 45 个主流派，约 90 子流派）作骨架，按 <strong>7 个流派家族</strong>聚合；③ <strong>权重由数据推导</strong>；④ <strong>D 层主线改为集中度</strong>，收入集中度降为可选补充；⑤ 新增 D3「榜单固化度」；⑥ §4.3 补充共用指标（C 层）的处理与披露要求</td>
+</tr>
+<tr>
+<td><strong>v0.3</strong></td>
+<td>2026-09-17</td>
+<td>① <strong>新增 §2.5「市场板块划分」</strong>：明确区分「电子音乐（俱乐部文化）」与「包厢 / 商务演出文化」两个产业生态，<strong>本指数只覆盖前者</strong>；② djuu / 172mix / 82dj / dj.net 等平台归入<strong>对照观察板块</strong>，明确标注不代表电子音乐、不计入本指数；③ 新增 §4.5 板块边界（禁止跨板块进入合成公式）；④ §5.1 东南亚补充板块划界提示；⑤ §5.2 中国区改为「部分可用」并如实写清两处缺口；⑥ §8 新增「中国区数据缺口」「板块边界依赖判断」两条局限；⑦ §7.1 明确对照板块独立成篇</td>
 </tr>
 </tbody></table></div>
 <hr>
