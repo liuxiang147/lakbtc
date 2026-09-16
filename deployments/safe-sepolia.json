@@ -3,10 +3,13 @@
   "chainId": 11155111,
   "safeAddress": "0x61019DaD671064a840666241685E98cd973870D3",
   "owners": [
+    "0x1D8DaDa17441142855dd80F5808c10C69750bBd8",
+    "0xfE3B726994fe7C5f26c26c9C05F01c0065fa159f",
     "0xe642BD6C3b67d417A20fcAFACDE9E5b59039225f"
   ],
-  "threshold": 1,
+  "threshold": 2,
   "safeVersion": "1.4.1",
   "salt": "1789514075921",
-  "createdAt": "2026-09-15T23:14:51.817Z"
+  "createdAt": "2026-09-15T23:14:51.817Z",
+  "updatedAt": "2026-09-16T03:39:22.745Z"
 }
