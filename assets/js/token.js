@@ -8,7 +8,7 @@
  */
 
 const $ = (id) => document.getElementById(id);
-const STORE_KEY = "lak:token";
+const STORE_KEY = "lak:token:v2"; // 版本后缀：官方合约地址变更后，旧的本地缓存自动作废
 const LOGO_URL = new URL("/assets/img/lak-logo.svg", location.origin).href;
 
 const NETWORKS = {
@@ -27,7 +27,7 @@ const NETWORKS = {
 
 // 官方已部署合约：chainId -> 地址（每多一条链的部署，在这里登记一行）
 const DEPLOYED = {
-  11155111: "0x3856238452d751979C7892B6e9fd51419C52Dcd6",
+  11155111: "0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6",
 };
 
 const EXPLORER = {

@@ -321,7 +321,7 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 | Role | Responsibility | Recommended holder |
 | --- | --- | --- |
 | `DEFAULT_ADMIN_ROLE` | Role management, asset rescue | Gnosis Safe multisig (≥2/3) |
-| `MINTER_ROLE` | Minting (capped by hard limit) | Treasury multisig + timelock |
+| `MINTER_ROLE` | Minting (capped by hard limit) | Treasury multisig |
 | `BURNER_ROLE` | Burn policy and recovery burns | Economics committee |
 | `PAUSER_ROLE` | Emergency pause | Security-response multisig (may include a hot wallet) |
 | `COMPLIANCE_ROLE` | Blocklist freezing | Compliance officer |
@@ -334,47 +334,15 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 - **Least privilege** — Each role goes only to the holders that genuinely need it; avoid a single point of control over all capabilities
 - **Auditable** — Every grant and revoke emits an on-chain event
 - **Revocable** — `DEFAULT_ADMIN_ROLE` can revoke any role at any time
-- **Delayed effect** — Changes to critical parameters are subject to the on-chain governance timelock and take effect only after a **48-hour** queue (see 8.4)
-
-> The project has completed a full governance drill on testnet: create a multisig → grant all seven roles → have the multisig batch-revoke the deployer's permissions → confirm the deployer's calls are rejected by the contract → expand the multisig to **3 holders / threshold 2** → deploy the governance timelock (48 hours) → hand **six roles** to the timelock while keeping `PAUSER_ROLE` on the multisig → verify the multisig execution path (including signature collection and threshold validation).
+> The project has completed a full governance drill on testnet: create a multisig → grant all seven roles → have the multisig batch-revoke the deployer's permissions → confirm the deployer's calls are rejected by the contract → expand the multisig to **3 holders / threshold 2** → verify the multisig execution path (including signature collection and threshold validation).
 
 ### 8.3 Governance evolution
 
 | Stage | Governance form | Status |
 | --- | --- | --- |
 | Launch | Core-team multisig (3–5 holders, threshold 2/3) | ✅ Completed on testnet (3 holders / threshold 2) |
-| Growth | Multisig + timelock on critical parameters (minting, fee changes take effect after a delay) | ✅ In place (see 8.4) |
-| Maturity | A separate security-response multisig holds `PAUSER_ROLE`; community representatives join the multisig; major changes go through community discussion | Planned |
-
-### 8.4 Governance timelock and permission exception
-
-To reduce the risk of governance powers being misused, the project has introduced an on-chain **governance timelock** (built on OpenZeppelin `TimelockController` with **no custom logic added**). Changes to critical parameters must be proposed by the multisig and remain publicly queued on-chain for **48 hours** before they can be executed:
-
-| Permission subject to the timelock | Queue time before effect |
-| --- | --- |
-| `MINTER_ROLE` — minting | 48 hours |
-| `BURNER_ROLE` — burn policy and recovery burns | 48 hours |
-| `FEE_ROLE` — fees and exemption list | 48 hours |
-| `COMPLIANCE_ROLE` — address freezing | 48 hours |
-| `ORACLE_ROLE` — industry index reporting | 48 hours |
-| `DEFAULT_ADMIN_ROLE` — role grants and revocations | 48 hours |
-
-Once a proposal enters the queue, its **full payload becomes publicly visible**, and anyone can inspect the execution time and calldata on a block explorer. The community therefore has ample time to evaluate, discuss and react.
-
-The timelock is **self-administered**: its administrative role belongs to the timelock contract itself, and the deployer retains no privilege. Even changing the delay length must go through the full 48-hour process.
-
-#### Deliberate exception: `PAUSER_ROLE` is not subject to the timelock
-
-**The emergency pause permission is held by the multisig with immediate effect and does not pass through the timelock.** This is a deliberate, considered design choice, for the following reasons:
-
-1. **Low risk profile** — A pause **cannot transfer, mint or burn any asset**; it can only halt all transfers (a recoverable service interruption). Its potential harm is materially lower than permissions that can directly dispose of assets, such as minting, fees and burn rate;
-2. **Fully transparent** — On-chain `Paused` / `Unpaused` events are publicly queryable, so any pause is immediately visible;
-3. **Reversible** — Calling `unpause` restores the previous state;
-4. **Operationally necessary** — Security incidents are often completed within minutes; if pausing also required a 48-hour wait, emergency response would be effectively useless.
-
-> **Technical note on why this cannot be split**: in the LAK contract `pause()` and `unpause()` share the same `PAUSER_ROLE`, so a partial split ("instant pause, timelocked resume") is not possible — the choice is all or nothing. The project chooses to keep immediate response capability and to **disclose this exception proactively** rather than conceal it. Readers should be aware that this is a genuine, but explicitly documented, concentration of permission.
->
-> **Long-term plan**: establish a **separate security-response multisig** holding `PAUSER_ROLE` alone, independent of the governance multisig. Then even if the governance multisig misbehaves it cannot pause the network instantly, while the security multisig — even if fully compromised — **can only pause, never move any asset**.
+| Growth | Multisig + timelock on critical parameters (minting, fee changes take effect after a delay) | Planned |
+| Maturity | Community representatives join the multisig; major changes go through community discussion | Planned |
 
 ---
 
@@ -395,8 +363,6 @@ The timelock is **self-administered**: its administrative role belongs to the ti
 | Static analysis — Solhint **0 errors**; Slither findings confined to standard-library code | ✅ |
 | Testnet deployment with verified source code | ✅ |
 | Multisig permission-handover drill (3 holders / threshold 2, with signature collection and threshold validation) | ✅ |
-| Governance timelock — six roles take effect only after a 48-hour delay | ✅ |
-| Governance flow drill: propose → queue → expire → execute → cancel, including rejection boundaries (unauthorised / premature / duplicate execution) | ✅ |
 
 ### 9.2 Outstanding
 
@@ -482,9 +448,9 @@ Holding and using the token involves a range of risks, disclosed below by catego
 | Risk | Description | Status |
 | --- | --- | --- |
 | **Technical risk** | Despite a long-audited standard library (OpenZeppelin v5.0.2) and layered on-chain safeguards, undiscovered defects remain possible | Project self-audit completed (Solhint / Slither / coverage); third-party audit pending |
-| **Administrative-power risk** | Seven roles are retained, enabling: **minting** (capped by the 21,000,000 hard limit), **emergency pause of all transfers**, **freezing of specific addresses**, **fee and burn-rate adjustment** (each capped at 5%) and **industry-index reporting** | All roles held by a Gnosis Safe multisig (3 holders / threshold 2); **six of them have been handed to the on-chain governance timelock, so changes must queue for 48 hours**; `PAUSER_ROLE` remains on the multisig with immediate effect for incident response (see 8.4); full handover drill completed on testnet |
-| **Blocklist / freeze risk** | Addresses flagged by `COMPLIANCE_ROLE` **cannot transfer out, receive, or be minted to**. Freezing may occur due to compliance determinations or judicial assistance requests | Intentional feature (supporting KYC/AML); governance can lift the flag; **freezing is subject to the 48-hour timelock** |
-| **Pause risk** | While an emergency pause is active via `PAUSER_ROLE`, **all transfers and minting are blocked** until resumed | Used for security incidents and regulatory requirements; **this permission is deliberately not subject to the timelock and is held by the multisig with immediate effect** (see 8.4) |
+| **Administrative-power risk** | Seven roles are retained, enabling: **minting** (capped by the 21,000,000 hard limit), **emergency pause of all transfers**, **freezing of specific addresses**, **fee and burn-rate adjustment** (each capped at 5%) and **industry-index reporting** | All roles held by a Gnosis Safe multisig (3 holders / threshold 2); full handover drill completed on testnet |
+| **Blocklist / freeze risk** | Addresses flagged by `COMPLIANCE_ROLE` **cannot transfer out, receive, or be minted to**. Freezing may occur due to compliance determinations or judicial assistance requests | Intentional feature (supporting KYC/AML); governance can lift the flag |
+| **Pause risk** | While an emergency pause is active via `PAUSER_ROLE`, **all transfers and minting are blocked** until resumed | Used for security incidents and regulatory requirements |
 | **Governance-key risk** | Loss or theft of multisig holders' keys may impair or even paralyse governance | Hardware wallets, geographically distributed storage and threshold signing recommended; the threshold should be raised before mainnet |
 | **Immutability** | The contract cannot be upgraded or modified; parameter errors or logic defects cannot be fixed by an upgrade | All critical parameters must be finalised before mainnet deployment; known improvements are completed pre-deployment |
 | **Cross-chain risk** | Bridge security depends on external implementations and carries materially higher risk than single-chain contracts | Bridges require an independent audit before activation |

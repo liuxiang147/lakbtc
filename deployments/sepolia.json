@@ -1,7 +1,7 @@
 {
   "network": "sepolia",
   "chainId": 11155111,
-  "address": "0x3856238452d751979C7892B6e9fd51419C52Dcd6",
+  "address": "0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6",
   "deployer": "0xe642BD6C3b67d417A20fcAFACDE9E5b59039225f",
   "admin": "0xe642BD6C3b67d417A20fcAFACDE9E5b59039225f",
   "name": "LAK",
@@ -11,6 +11,8 @@
   "maxSupply": "21000000.0",
   "feeBps": 0,
   "burnBps": 0,
-  "txHash": "0xdc198d0a0363c38db5215442a9b1248b24185b48b733838e4a2453e50516654a",
-  "deployedAt": "2026-09-16T00:07:14.963Z"
+  "txHash": "0x1519cd8c883fa425d4fd7083354ba5758ee69cd962953a6b1ed2746472e4a4c0",
+  "deployedAt": "2026-09-16T00:00:00.000Z",
+  "note": "重新部署版本：部署时未带时间锁；角色交接需由 scripts/handover-roles.js 补做",
+  "superseded": "0x3856238452d751979C7892B6e9fd51419C52Dcd6"
 }

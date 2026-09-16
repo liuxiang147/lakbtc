@@ -6,9 +6,11 @@
 <title>LAK · 全球娱乐与电子音乐加密生态代币 · LAKBTC.com</title>
 <meta name="description" content="LAK 是面向全球娱乐行业、电子音乐与夜店场景的去中心化生态代币：2,100 万恒定硬顶、ERC-20 + Permit、批量分发、行情联动销毁，支持全部 EVM 链并可映射 Solana 与 Bitcoin。" />
 <link rel="icon" href="assets/img/lak-logo.svg" />
-<link rel="stylesheet" href="assets/css/style.css?v=2" />
+<link rel="stylesheet" href="assets/css/style.css?v=3" />
 </head>
 <body>
+
+<canvas id="cyber-bg" aria-hidden="true"></canvas>
 
 <div class="notice"><span><b>LAK v1 已上线</b> · Sepolia 测试网已部署且源码开源验证 · 42 项自动化测试全部通过 · 全 EVM 链可部署</span></div>
 
@@ -157,7 +159,7 @@
     <div class="table roles-table">
       <div class="tr head"><span>角色</span><span>职责</span><span>建议持有者</span></div>
       <div class="tr"><span>DEFAULT_ADMIN_ROLE</span><b>角色管理 / 资产救援</b><span>Gnosis Safe 多签</span></div>
-      <div class="tr"><span>MINTER_ROLE</span><b>增发（受硬顶限制）</b><span>金库多签 + 时间锁</span></div>
+      <div class="tr"><span>MINTER_ROLE</span><b>增发（受硬顶限制）</b><span>金库多签</span></div>
       <div class="tr"><span>BURNER_ROLE</span><b>销毁策略与回收销毁</b><span>经济模型委员会</span></div>
       <div class="tr"><span>PAUSER_ROLE</span><b>紧急暂停</b><span>安全响应多签（热钱包）</span></div>
       <div class="tr"><span>COMPLIANCE_ROLE</span><b>黑名单冻结</b><span>合规负责人</span></div>
@@ -225,6 +227,7 @@
   <div class="footer-copy">LAK © 2026 · MIT License · 品牌域名 LAKBTC.com · 本页面为技术与品牌展示，不构成投资建议。</div>
 </footer>
 
-<script src="assets/js/token.js?v=4" type="module"></script>
+<script src="assets/js/cyber-bg.js?v=1"></script>
+<script src="assets/js/token.js?v=5" type="module"></script>
 </body>
 </html>
