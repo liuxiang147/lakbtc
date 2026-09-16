@@ -256,12 +256,18 @@ address recipient = feeRecipient == address(0) ? address(0) : feeRecipient;
 **设计与治理文档**
 8. 白皮书：`WHITEPAPER.md`（含代币经济、权限模型、风险提示）
 9. 工程说明：`README.md`（合约能力矩阵、参数表、角色矩阵）
-10. 设计取舍说明：本报告第 5.5 节（中心化能力的说明义务）
-11. 多签交接证据：`deployments/safe-sepolia.json` 与链上交易记录
+10. 合约行为说明：`CONTRACT-REVIEW.md`（开发者导向——架构、参与者与可执行动作、资产流向、特权控制、已知边界）
+11. 设计取舍说明：本报告第 5.5 节（中心化能力的说明义务）与 5.6 节（治理参数边界）
+12. 多签交接证据：`deployments/safe-sepolia.json` 与链上交易记录
 
 **链上信息**
-12. 已部署地址与源码验证链接（Sepolia）
-13. 权限移交交易哈希（可复现治理演练过程）
+13. 已部署地址与源码验证链接（Sepolia）
+14. 权限移交交易哈希（可复现治理演练过程）
+15. 链上活动总览：`ONCHAIN-ACTIVITY.md`（全部转账与治理操作记录，供核对链上行为与文档一致性）
+
+> **说明**：第 10、15 项为本轮新增。`CONTRACT-REVIEW.md` 的价值在于——它已把**设计取舍与已知边界**
+> 明确列出（包括 `setIndustryIndex` / `setBurnPolicy` 缺少上限、豁免地址同时免除销毁、
+> `totalBurned` 口径等），可让审计方直接进入实质核查，而不必先花时间重建对代码意图的理解。
 
 ---
 
