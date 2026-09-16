@@ -35,13 +35,14 @@
 
 ## 1. Executive Summary
 
-**LAK** is a decentralized utility token built for the global entertainment industry, the electronic music sector, and club venues. Its design draws on the defining characteristics of three major public blockchains:
+**LAK** is a decentralized utility token built for the global entertainment industry, the electronic music sector, and club venues. Its design draws on the proven practices of three major public blockchains and a leading exchange ecosystem:
 
 | Reference | Core idea borrowed | LAK implementation |
 | --- | --- | --- |
 | **Bitcoin** | Scarce issuance, fixed ceiling | Hard cap of 21,000,000 LAK enforced as a contract constant; any mint that would exceed the cap reverts on-chain |
 | **Ethereum** | Standardisation and composability | ERC-20 + EIP-2612 Permit; deployable on any EVM-compatible chain and natively interoperable with mainstream wallets, exchanges and DeFi protocols |
 | **Solana** | Low-friction, high-throughput experience | Batch distribution (hundreds of recipients settled in a single transaction) and offline authorisation, sharply reducing friction for frequent small payments |
+| **OKX** | Exchange-grade liquidity rails and a self-custody wallet experience | Standard ERC-20 can be added to the OKX Web3 Wallet directly; the EVM-compatible architecture leaves room for deployment on OKX ecosystem chains (e.g. X Layer) |
 
 LAK does not aim to be another general-purpose blockchain. It aims to provide the entertainment industry with a **settlement, incentive and audit layer** — so that ticketing, music royalties, club memberships, fan tipping and venue settlement all run on one shared on-chain standard.
 

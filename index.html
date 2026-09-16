@@ -185,7 +185,7 @@
 
   <section id="faq" class="panel">
     <h2>常见问题</h2>
-    <details><summary>LAK 与 BTC、ETH、SOL 的关系？</summary><p>LAK 是独立发行的生态代币：沿用 BTC 的 2,100 万硬顶稀缺模型，采用 ETH 的 ERC-20 / Permit 合约标准，并借鉴 SOL 的高并发低摩擦体验（批量转账、离线授权）。</p></details>
+    <details><summary>LAK 与 BTC、ETH、SOL 的关系？</summary><p>LAK 是独立发行的生态代币：沿用 BTC 的 2,100 万硬顶稀缺模型，采用 ETH 的 ERC-20 / Permit 合约标准，借鉴 SOL 的高并发低摩擦体验（批量转账、离线授权），并对齐 OKX 生态的流动性通道与自托管钱包体验。详见 <a href="whitepaper.html">白皮书</a>。</p></details>
     <details><summary>销毁策略如何随行情调整？</summary><p>ORACLE_ROLE 上报娱乐行业指数与电子音乐指数，合约按加权偏离度动态计算销毁率：<code>基础值 + 偏离基点 × 敏感度</code>，并受 maxBurnBps（≤5%）封顶；行业越热，销毁越多。</p></details>
     <details><summary>手续费默认多少？</summary><p>默认 0。可由 FEE_ROLE 开启，上限 5%，并可对流动性池、金库、club 结算账户设置豁免。</p></details>
     <details><summary>如何部署到我自己的链上？</summary><p><code>npm install</code> → 配置 <code>.env</code> → <code>npx hardhat run scripts/deploy.js --network sepolia</code>，部署结果写入 <code>deployments/&lt;网络&gt;.json</code>，再用 <code>npx hardhat verify</code> 验证源码。</p></details>
