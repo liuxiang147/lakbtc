@@ -135,6 +135,32 @@ npm run node               # 另开终端，http://127.0.0.1:8545
 npm run deploy:local
 ```
 
+### 文档与站点构建
+
+```bash
+npm run build              # 生成文档页（白皮书 / 链上活动）+ 打包站点到 dist/
+npm run build:docs         # 只生成文档页（whitepaper.html / whitepaper-en.html / onchain-activity.html）
+npm run build:site         # 只打包站点（不重新生成文档页）
+```
+
+> ⚠️ **文档页的 HTML 是生成的**：修改 `WHITEPAPER.md` / `WHITEPAPER.en.md` / `ONCHAIN-ACTIVITY.md`
+> 之后**必须重新运行 `npm run build`**（或 `npm run build:docs`）才会生效 ——
+> 只跑站点打包不会更新页面内容。`npm run build` 已包含这一步。
+>
+> 同理，白皮书 PDF 也是构建产物：内容修订后需**按最新页面重新导出**。
+
+### 部署到服务器
+
+```bash
+npm run build
+tar -a -c -f site.zip -C dist .
+scp site.zip scripts/deploy-server.sh <user>@<host>:/tmp/
+ssh <user>@<host> "sudo bash /tmp/deploy-server.sh"
+```
+
+> 服务器 vhost（含 443 / TLS 配置）由 `scripts/deploy-tls.sh` 管理；
+> `deploy-server.sh` **只部署静态文件并 reload nginx**，不重写 vhost。
+
 ## 六、部署上链（EVM）
 
 内置网络：`ethereum`、`sepolia`、`holesky`、`bsc`、`bscTestnet`、`polygon`、`base`、`arbitrum`、`localhost`。
