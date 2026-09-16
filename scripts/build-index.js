@@ -301,7 +301,12 @@ async function main() {
 
   const outRel = `data/index-values-${localDate()}.json`;
   const outPath = path.join(ROOT, outRel);
-  fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
+  const body = JSON.stringify(out, null, 2);
+  fs.writeFileSync(outPath, body);
+
+  // 同时写一份**固定文件名**的副本供前端读取。
+  // 页面不能写死带日期的文件名，否则每期都要改代码；而每期归档文件仍然按日期保留。
+  fs.writeFileSync(path.join(DATA_DIR, "index-latest.json"), body);
 
   printReport(out);
 

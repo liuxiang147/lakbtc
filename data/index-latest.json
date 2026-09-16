@@ -1,0 +1,2411 @@
+{
+  "methodology": "INDUSTRY-INDEX.md v0.3 §3（D1 / A1）· §4.2（家族加权）",
+  "generatedAt": "2026-09-16T22:49:16.809Z",
+  "sourceFile": "data/beatport-charts-2026-09-17.json",
+  "sourceFetchedAt": "2026-09-16T22:37:17.219Z",
+  "asOf": "2026-09-16T22:37:17.219Z",
+  "notes": [
+    "D1 口径：基于**榜单在榜曲目数**，是「曝光集中度」，不是「销量集中度」（销量非公开数据）。发布时须写明。",
+    "A1 口径：Beatport 不公开各流派期内新增曲目总数；本指标测量的是「**榜单新鲜度**」（榜单曲目的发布日期分布）。**属代理指标**，发布时不得写成「新发行量」。",
+    "本期未计算 A2（榜单换手率）与 D3（榜单固化度）—— 两者都需要两期快照对比。",
+    "家族级数值为成员流派按曲目数加权平均；中位年龄取加权中位数。缺失值不计入权重，不做插值。"
+  ],
+  "families": [
+    {
+      "family": "techno",
+      "label": "Techno",
+      "genres": 4,
+      "tracks": 400,
+      "D1": {
+        "labelTop10Share": 0.385,
+        "labelGini": 0.4073,
+        "artistTop10Share": 0.2944,
+        "artistGini": 0.286
+      },
+      "A1": {
+        "medianAgeDays": 20,
+        "freshShare30d": 0.4425,
+        "freshShare90d": 0.6425
+      }
+    },
+    {
+      "family": "house",
+      "label": "House",
+      "genres": 10,
+      "tracks": 1000,
+      "D1": {
+        "labelTop10Share": 0.336,
+        "labelGini": 0.3337,
+        "artistTop10Share": 0.2573,
+        "artistGini": 0.2151
+      },
+      "A1": {
+        "medianAgeDays": 41,
+        "freshShare30d": 0.393,
+        "freshShare90d": 0.612
+      }
+    },
+    {
+      "family": "trance",
+      "label": "Trance / Psy",
+      "genres": 3,
+      "tracks": 300,
+      "D1": {
+        "labelTop10Share": 0.3433,
+        "labelGini": 0.3546,
+        "artistTop10Share": 0.2371,
+        "artistGini": 0.1816
+      },
+      "A1": {
+        "medianAgeDays": 45,
+        "freshShare30d": 0.44,
+        "freshShare90d": 0.63
+      }
+    },
+    {
+      "family": "bass",
+      "label": "Bass",
+      "genres": 8,
+      "tracks": 800,
+      "D1": {
+        "labelTop10Share": 0.3375,
+        "labelGini": 0.3512,
+        "artistTop10Share": 0.2785,
+        "artistGini": 0.238
+      },
+      "A1": {
+        "medianAgeDays": 45,
+        "freshShare30d": 0.39,
+        "freshShare90d": 0.595
+      }
+    },
+    {
+      "family": "hard",
+      "label": "Hard",
+      "genres": 1,
+      "tracks": 100,
+      "D1": {
+        "labelTop10Share": 0.35,
+        "labelGini": 0.3586,
+        "artistTop10Share": 0.2428,
+        "artistGini": 0.2187
+      },
+      "A1": {
+        "medianAgeDays": 69,
+        "freshShare30d": 0.36,
+        "freshShare90d": 0.57
+      }
+    },
+    {
+      "family": "discoIndie",
+      "label": "Disco / Indie",
+      "genres": 2,
+      "tracks": 200,
+      "D1": {
+        "labelTop10Share": 0.28,
+        "labelGini": 0.2363,
+        "artistTop10Share": 0.2034,
+        "artistGini": 0.1186
+      },
+      "A1": {
+        "medianAgeDays": 27,
+        "freshShare30d": 0.37,
+        "freshShare90d": 0.51
+      }
+    },
+    {
+      "family": "other",
+      "label": "Electronic / 其他",
+      "genres": 7,
+      "tracks": 700,
+      "D1": {
+        "labelTop10Share": 0.3143,
+        "labelGini": 0.2997,
+        "artistTop10Share": 0.2484,
+        "artistGini": 0.2008
+      },
+      "A1": {
+        "medianAgeDays": 83,
+        "freshShare30d": 0.3386,
+        "freshShare90d": 0.4886
+      }
+    }
+  ],
+  "genres": [
+    {
+      "name": "Techno (Peak Time / Driving)",
+      "id": 6,
+      "tracks": 100,
+      "labels": 57,
+      "artists": 115,
+      "D1": {
+        "labelTop10Share": 0.37,
+        "labelTop1pctShare": 0.16,
+        "labelGini": 0.3649,
+        "artistTop10Share": 0.2466,
+        "artistGini": 0.1846,
+        "topLabels": [
+          [
+            "Drumcode",
+            16
+          ],
+          [
+            "VOLTA",
+            5
+          ],
+          [
+            "1605",
+            4
+          ],
+          [
+            "TAKEOFF",
+            4
+          ],
+          [
+            "Animarum Recordings",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Space 92",
+            4
+          ],
+          [
+            "Victor Ruiz",
+            4
+          ],
+          [
+            "Oliver Huntemann",
+            3
+          ],
+          [
+            "Mark Reeve",
+            3
+          ],
+          [
+            "Kaufmann (DE)",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 20,
+        "freshShare30d": 0.56,
+        "freshShare90d": 0.76,
+        "freshShare180d": 0.84
+      }
+    },
+    {
+      "name": "Techno (Raw / Deep / Hypnotic)",
+      "id": 92,
+      "tracks": 100,
+      "labels": 41,
+      "artists": 61,
+      "D1": {
+        "labelTop10Share": 0.43,
+        "labelTop1pctShare": 0.26,
+        "labelGini": 0.4683,
+        "artistTop10Share": 0.3451,
+        "artistGini": 0.3641,
+        "topLabels": [
+          [
+            "Mutual Rytm",
+            26
+          ],
+          [
+            "CLR",
+            5
+          ],
+          [
+            "Moving Pressure",
+            4
+          ],
+          [
+            "Hayes",
+            4
+          ],
+          [
+            "BCCO",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Phil Berg",
+            9
+          ],
+          [
+            "Disguised",
+            8
+          ],
+          [
+            "DJ Dextro",
+            5
+          ],
+          [
+            "Sciahri",
+            5
+          ],
+          [
+            "Rene Wise",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 20,
+        "freshShare30d": 0.54,
+        "freshShare90d": 0.73,
+        "freshShare180d": 0.86
+      }
+    },
+    {
+      "name": "Hard Techno",
+      "id": 2,
+      "tracks": 100,
+      "labels": 37,
+      "artists": 85,
+      "D1": {
+        "labelTop10Share": 0.43,
+        "labelTop1pctShare": 0.15,
+        "labelGini": 0.4914,
+        "artistTop10Share": 0.3608,
+        "artistGini": 0.3806,
+        "topLabels": [
+          [
+            "Techno Germany Records",
+            15
+          ],
+          [
+            "44 LABEL GROUP",
+            13
+          ],
+          [
+            "OUTWORLD",
+            9
+          ],
+          [
+            "No War Records",
+            6
+          ],
+          [
+            "KRACH",
+            5
+          ]
+        ],
+        "topArtists": [
+          [
+            "SOLYD",
+            9
+          ],
+          [
+            "Noise Not War",
+            9
+          ],
+          [
+            "LIO (DE)",
+            7
+          ],
+          [
+            "Vlace",
+            6
+          ],
+          [
+            "KUKO",
+            6
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 48,
+        "freshShare30d": 0.35,
+        "freshShare90d": 0.57,
+        "freshShare180d": 0.71
+      }
+    },
+    {
+      "name": "Minimal / Deep Tech",
+      "id": 14,
+      "tracks": 100,
+      "labels": 62,
+      "artists": 87,
+      "D1": {
+        "labelTop10Share": 0.31,
+        "labelTop1pctShare": 0.08,
+        "labelGini": 0.3045,
+        "artistTop10Share": 0.225,
+        "artistGini": 0.2148,
+        "topLabels": [
+          [
+            "Solid Grooves Records",
+            8
+          ],
+          [
+            "You&Me Records",
+            6
+          ],
+          [
+            "UNLISH",
+            4
+          ],
+          [
+            "Sersa Records",
+            4
+          ],
+          [
+            "ROSSI.HOME//GRXWN.",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Jamback",
+            4
+          ],
+          [
+            "Oxy",
+            4
+          ],
+          [
+            "Josh Baker",
+            3
+          ],
+          [
+            "Local Dub",
+            3
+          ],
+          [
+            "White Off",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 90,
+        "freshShare30d": 0.32,
+        "freshShare90d": 0.51,
+        "freshShare180d": 0.63
+      }
+    },
+    {
+      "name": "House",
+      "id": 5,
+      "tracks": 100,
+      "labels": 64,
+      "artists": 129,
+      "D1": {
+        "labelTop10Share": 0.35,
+        "labelTop1pctShare": 0.12,
+        "labelGini": 0.3131,
+        "artistTop10Share": 0.2102,
+        "artistGini": 0.1556,
+        "topLabels": [
+          [
+            "LTF Records",
+            12
+          ],
+          [
+            "CircoLoco Records",
+            5
+          ],
+          [
+            "Defected",
+            5
+          ],
+          [
+            "Toolroom",
+            5
+          ],
+          [
+            "Nervous Records",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Prospa",
+            6
+          ],
+          [
+            "Franky Rizardo",
+            3
+          ],
+          [
+            "Mellizos",
+            3
+          ],
+          [
+            "Mochakk",
+            3
+          ],
+          [
+            "Cloonee",
+            2
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 55,
+        "freshShare30d": 0.37,
+        "freshShare90d": 0.65,
+        "freshShare180d": 0.78
+      }
+    },
+    {
+      "name": "Tech House",
+      "id": 11,
+      "tracks": 100,
+      "labels": 64,
+      "artists": 150,
+      "D1": {
+        "labelTop10Share": 0.27,
+        "labelTop1pctShare": 0.08,
+        "labelGini": 0.2772,
+        "artistTop10Share": 0.2123,
+        "artistGini": 0.1441,
+        "topLabels": [
+          [
+            "Nu Moda",
+            8
+          ],
+          [
+            "Diynamic",
+            4
+          ],
+          [
+            "Hellbent Records",
+            3
+          ],
+          [
+            "Maccabi House",
+            3
+          ],
+          [
+            "CircoLoco Records",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Max Styler",
+            4
+          ],
+          [
+            "Mau P",
+            4
+          ],
+          [
+            "Michael Bibi",
+            3
+          ],
+          [
+            "CamelPhat",
+            3
+          ],
+          [
+            "HUGEL",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 41,
+        "freshShare30d": 0.4,
+        "freshShare90d": 0.68,
+        "freshShare180d": 0.78
+      }
+    },
+    {
+      "name": "Deep House",
+      "id": 12,
+      "tracks": 100,
+      "labels": 59,
+      "artists": 117,
+      "D1": {
+        "labelTop10Share": 0.39,
+        "labelTop1pctShare": 0.12,
+        "labelGini": 0.362,
+        "artistTop10Share": 0.255,
+        "artistGini": 0.1925,
+        "topLabels": [
+          [
+            "Cecille",
+            12
+          ],
+          [
+            "Up The Stuss",
+            8
+          ],
+          [
+            "PIV",
+            7
+          ],
+          [
+            "8Bit",
+            6
+          ],
+          [
+            "tszr",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "CHRIS STASSY",
+            7
+          ],
+          [
+            "Prunk",
+            5
+          ],
+          [
+            "Nick Curly",
+            4
+          ],
+          [
+            "Kolter",
+            3
+          ],
+          [
+            "Omar+",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 174,
+        "freshShare30d": 0.21,
+        "freshShare90d": 0.4,
+        "freshShare180d": 0.53
+      }
+    },
+    {
+      "name": "Progressive House",
+      "id": 15,
+      "tracks": 100,
+      "labels": 56,
+      "artists": 104,
+      "D1": {
+        "labelTop10Share": 0.29,
+        "labelTop1pctShare": 0.09,
+        "labelGini": 0.3296,
+        "artistTop10Share": 0.2553,
+        "artistGini": 0.2228,
+        "topLabels": [
+          [
+            "Anjunadeep",
+            9
+          ],
+          [
+            "Early Morning",
+            5
+          ],
+          [
+            "Closure",
+            4
+          ],
+          [
+            "Bedrock Records",
+            4
+          ],
+          [
+            "Global Underground",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Ezequiel Arias",
+            8
+          ],
+          [
+            "Guy J",
+            5
+          ],
+          [
+            "Gai Barone",
+            4
+          ],
+          [
+            "Khen",
+            3
+          ],
+          [
+            "Dave Seaman",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 20,
+        "freshShare30d": 0.66,
+        "freshShare90d": 0.88,
+        "freshShare180d": 0.91
+      }
+    },
+    {
+      "name": "Melodic House & Techno",
+      "id": 90,
+      "tracks": 100,
+      "labels": 70,
+      "artists": 146,
+      "D1": {
+        "labelTop10Share": 0.26,
+        "labelTop1pctShare": 0.05,
+        "labelGini": 0.2449,
+        "artistTop10Share": 0.2447,
+        "artistGini": 0.1951,
+        "topLabels": [
+          [
+            "ÆDEN RECORDS",
+            5
+          ],
+          [
+            "Diynamic",
+            5
+          ],
+          [
+            "Keinemusik",
+            4
+          ],
+          [
+            "Innervisions",
+            3
+          ],
+          [
+            "Mellow Circus Records",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Anyma (ofc)",
+            6
+          ],
+          [
+            "Argy",
+            5
+          ],
+          [
+            "HotLap",
+            4
+          ],
+          [
+            "Keinemusik",
+            4
+          ],
+          [
+            "Brunello",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 41,
+        "freshShare30d": 0.42,
+        "freshShare90d": 0.69,
+        "freshShare180d": 0.78
+      }
+    },
+    {
+      "name": "Afro House",
+      "id": 89,
+      "tracks": 100,
+      "labels": 65,
+      "artists": 179,
+      "D1": {
+        "labelTop10Share": 0.28,
+        "labelTop1pctShare": 0.07,
+        "labelGini": 0.2797,
+        "artistTop10Share": 0.2297,
+        "artistGini": 0.1723,
+        "topLabels": [
+          [
+            "Make The Girls Dance Records",
+            7
+          ],
+          [
+            "AFRODISE",
+            5
+          ],
+          [
+            "Dawn Patrol Records",
+            4
+          ],
+          [
+            "MoBlack Records",
+            3
+          ],
+          [
+            "Magnifik Music",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "HUGEL",
+            7
+          ],
+          [
+            "Aaron Sevilla",
+            7
+          ],
+          [
+            "Jesus Fernandez",
+            3
+          ],
+          [
+            "Rampa",
+            3
+          ],
+          [
+            "Keinemusik",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 90,
+        "freshShare30d": 0.32,
+        "freshShare90d": 0.52,
+        "freshShare180d": 0.6
+      }
+    },
+    {
+      "name": "Organic House",
+      "id": 93,
+      "tracks": 100,
+      "labels": 56,
+      "artists": 100,
+      "D1": {
+        "labelTop10Share": 0.28,
+        "labelTop1pctShare": 0.06,
+        "labelGini": 0.3214,
+        "artistTop10Share": 0.2319,
+        "artistGini": 0.2199,
+        "topLabels": [
+          [
+            "Univack",
+            6
+          ],
+          [
+            "Lost Miracle",
+            5
+          ],
+          [
+            "All Day I Dream ",
+            5
+          ],
+          [
+            "Sounds Of Sirin",
+            4
+          ],
+          [
+            "Enormous Tunes",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Sébastien Léger",
+            4
+          ],
+          [
+            "KOYENGA",
+            4
+          ],
+          [
+            "Trilucid",
+            4
+          ],
+          [
+            "Lost Miracle",
+            3
+          ],
+          [
+            "Lee Burridge",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 41,
+        "freshShare30d": 0.45,
+        "freshShare90d": 0.65,
+        "freshShare180d": 0.76
+      }
+    },
+    {
+      "name": "Amapiano",
+      "id": 98,
+      "tracks": 100,
+      "labels": 65,
+      "artists": 232,
+      "D1": {
+        "labelTop10Share": 0.31,
+        "labelTop1pctShare": 0.09,
+        "labelGini": 0.2895,
+        "artistTop10Share": 0.2857,
+        "artistGini": 0.253,
+        "topLabels": [
+          [
+            "New Money Gang Records",
+            9
+          ],
+          [
+            "Universal Music (Pty) Ltd.",
+            5
+          ],
+          [
+            "AWOKEN RECORDS",
+            4
+          ],
+          [
+            "Piano Hub",
+            4
+          ],
+          [
+            "Boundary Entertainment",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "DJ Maphorisa",
+            13
+          ],
+          [
+            "Xduppy",
+            7
+          ],
+          [
+            "Kabza De Small",
+            5
+          ],
+          [
+            "Royal MusiQ",
+            5
+          ],
+          [
+            "Decimal",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 91,
+        "freshShare30d": 0.3,
+        "freshShare90d": 0.5,
+        "freshShare180d": 0.64
+      }
+    },
+    {
+      "name": "Funky House",
+      "id": 81,
+      "tracks": 100,
+      "labels": 43,
+      "artists": 85,
+      "D1": {
+        "labelTop10Share": 0.53,
+        "labelTop1pctShare": 0.16,
+        "labelGini": 0.4926,
+        "artistTop10Share": 0.4133,
+        "artistGini": 0.3837,
+        "topLabels": [
+          [
+            "PornoStar Records",
+            16
+          ],
+          [
+            "Acetone",
+            12
+          ],
+          [
+            "SUPERCIRCUS",
+            10
+          ],
+          [
+            "TIKTONE",
+            10
+          ],
+          [
+            "G*High",
+            5
+          ]
+        ],
+        "topArtists": [
+          [
+            "Block & Crown",
+            16
+          ],
+          [
+            "Nari",
+            9
+          ],
+          [
+            "Crazibiza",
+            7
+          ],
+          [
+            "Steve Tosi",
+            7
+          ],
+          [
+            "Paolo nhe",
+            7
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 69,
+        "freshShare30d": 0.34,
+        "freshShare90d": 0.59,
+        "freshShare180d": 0.69
+      }
+    },
+    {
+      "name": "Jackin House",
+      "id": 97,
+      "tracks": 100,
+      "labels": 50,
+      "artists": 94,
+      "D1": {
+        "labelTop10Share": 0.4,
+        "labelTop1pctShare": 0.14,
+        "labelGini": 0.4268,
+        "artistTop10Share": 0.2344,
+        "artistGini": 0.2121,
+        "topLabels": [
+          [
+            "Cecille",
+            14
+          ],
+          [
+            "Purveyor Underground",
+            9
+          ],
+          [
+            "Robsoul Recordings",
+            6
+          ],
+          [
+            "Too Many Rules",
+            6
+          ],
+          [
+            "Deeperfect",
+            5
+          ]
+        ],
+        "topArtists": [
+          [
+            "Saison",
+            4
+          ],
+          [
+            "Jan Kost",
+            4
+          ],
+          [
+            "Gettoblaster",
+            3
+          ],
+          [
+            "Matteo Dentone",
+            3
+          ],
+          [
+            "Alex Caro",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 41,
+        "freshShare30d": 0.46,
+        "freshShare90d": 0.56,
+        "freshShare180d": 0.61
+      }
+    },
+    {
+      "name": "Trance (Main Floor)",
+      "id": 7,
+      "tracks": 100,
+      "labels": 54,
+      "artists": 150,
+      "D1": {
+        "labelTop10Share": 0.35,
+        "labelTop1pctShare": 0.13,
+        "labelGini": 0.3663,
+        "artistTop10Share": 0.2057,
+        "artistGini": 0.1284,
+        "topLabels": [
+          [
+            "Armada Music",
+            13
+          ],
+          [
+            "FSOE",
+            6
+          ],
+          [
+            "Anjunabeats",
+            5
+          ],
+          [
+            "Exhale",
+            4
+          ],
+          [
+            "Dreamstate",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Armin van Buuren",
+            5
+          ],
+          [
+            "KI/KI",
+            3
+          ],
+          [
+            "Above & Beyond",
+            3
+          ],
+          [
+            "Zoe Johnston",
+            3
+          ],
+          [
+            "Giuseppe Ottaviani",
+            2
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 21,
+        "freshShare30d": 0.59,
+        "freshShare90d": 0.79,
+        "freshShare180d": 0.83
+      }
+    },
+    {
+      "name": "Trance (Raw / Deep / Hypnotic)",
+      "id": 99,
+      "tracks": 100,
+      "labels": 68,
+      "artists": 105,
+      "D1": {
+        "labelTop10Share": 0.24,
+        "labelTop1pctShare": 0.04,
+        "labelGini": 0.2403,
+        "artistTop10Share": 0.2556,
+        "artistGini": 0.1869,
+        "topLabels": [
+          [
+            "BAGRUHM",
+            4
+          ],
+          [
+            "Punctuality",
+            4
+          ],
+          [
+            "JOOF Recordings",
+            4
+          ],
+          [
+            "SLASH",
+            3
+          ],
+          [
+            "Agrio Tracks",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Basil O'Glue",
+            5
+          ],
+          [
+            "Sam Alfred",
+            4
+          ],
+          [
+            "SAMOH",
+            4
+          ],
+          [
+            "Pegassi",
+            3
+          ],
+          [
+            "Entasia",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 97,
+        "freshShare30d": 0.3,
+        "freshShare90d": 0.49,
+        "freshShare180d": 0.6
+      }
+    },
+    {
+      "name": "Psy-Trance",
+      "id": 13,
+      "tracks": 100,
+      "labels": 41,
+      "artists": 123,
+      "D1": {
+        "labelTop10Share": 0.44,
+        "labelTop1pctShare": 0.11,
+        "labelGini": 0.4571,
+        "artistTop10Share": 0.25,
+        "artistGini": 0.2294,
+        "topLabels": [
+          [
+            "Dacru Records",
+            11
+          ],
+          [
+            "Shamanic Tales",
+            10
+          ],
+          [
+            "Iboga Records",
+            9
+          ],
+          [
+            "Mutant Disco Records",
+            8
+          ],
+          [
+            "Spin Twist Records",
+            6
+          ]
+        ],
+        "topArtists": [
+          [
+            "Avalon",
+            4
+          ],
+          [
+            "Blazy",
+            4
+          ],
+          [
+            "Ritmo",
+            4
+          ],
+          [
+            "Neelix",
+            4
+          ],
+          [
+            "MoRsei",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 45,
+        "freshShare30d": 0.43,
+        "freshShare90d": 0.61,
+        "freshShare180d": 0.67
+      }
+    },
+    {
+      "name": "Drum & Bass",
+      "id": 1,
+      "tracks": 100,
+      "labels": 60,
+      "artists": 119,
+      "D1": {
+        "labelTop10Share": 0.24,
+        "labelTop1pctShare": 0.05,
+        "labelGini": 0.2873,
+        "artistTop10Share": 0.25,
+        "artistGini": 0.2276,
+        "topLabels": [
+          [
+            "V Recordings",
+            5
+          ],
+          [
+            "Playaz",
+            4
+          ],
+          [
+            "UKF",
+            4
+          ],
+          [
+            "Elevate Records",
+            4
+          ],
+          [
+            "Neuroheadz",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "D*Minds",
+            5
+          ],
+          [
+            "Minor Forms",
+            5
+          ],
+          [
+            "T>I",
+            4
+          ],
+          [
+            "Run In The Jungle",
+            4
+          ],
+          [
+            "Crystal Clear",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 14,
+        "freshShare30d": 0.71,
+        "freshShare90d": 0.9,
+        "freshShare180d": 0.96
+      }
+    },
+    {
+      "name": "Dubstep",
+      "id": 18,
+      "tracks": 100,
+      "labels": 46,
+      "artists": 124,
+      "D1": {
+        "labelTop10Share": 0.36,
+        "labelTop1pctShare": 0.15,
+        "labelGini": 0.3865,
+        "artistTop10Share": 0.3194,
+        "artistGini": 0.2958,
+        "topLabels": [
+          [
+            "Create Music Group",
+            15
+          ],
+          [
+            "Port Zero",
+            8
+          ],
+          [
+            "Cyclops Recordings",
+            6
+          ],
+          [
+            "Bassrush Records",
+            4
+          ],
+          [
+            "Experts Only",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "SampliFire",
+            9
+          ],
+          [
+            "Crankdat",
+            7
+          ],
+          [
+            "Infekt",
+            7
+          ],
+          [
+            "Skrillex",
+            6
+          ],
+          [
+            "Subtronics",
+            6
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 36,
+        "freshShare30d": 0.42,
+        "freshShare90d": 0.66,
+        "freshShare180d": 0.76
+      }
+    },
+    {
+      "name": "Bass House",
+      "id": 91,
+      "tracks": 100,
+      "labels": 67,
+      "artists": 138,
+      "D1": {
+        "labelTop10Share": 0.28,
+        "labelTop1pctShare": 0.07,
+        "labelGini": 0.2675,
+        "artistTop10Share": 0.2249,
+        "artistGini": 0.1627,
+        "topLabels": [
+          [
+            "Catch & Release",
+            7
+          ],
+          [
+            "Myth of NYX",
+            5
+          ],
+          [
+            "Insomniac Records",
+            4
+          ],
+          [
+            "ESSEntial.",
+            4
+          ],
+          [
+            "Boom Records LLC",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "MARTEN HØRGER",
+            5
+          ],
+          [
+            "Odd Mob",
+            4
+          ],
+          [
+            "bradeazy",
+            4
+          ],
+          [
+            "Volkoder",
+            4
+          ],
+          [
+            "OMNOM",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 45,
+        "freshShare30d": 0.44,
+        "freshShare90d": 0.69,
+        "freshShare180d": 0.85
+      }
+    },
+    {
+      "name": "Bass / Club",
+      "id": 85,
+      "tracks": 100,
+      "labels": 76,
+      "artists": 117,
+      "D1": {
+        "labelTop10Share": 0.23,
+        "labelTop1pctShare": 0.04,
+        "labelGini": 0.1971,
+        "artistTop10Share": 0.2394,
+        "artistGini": 0.16,
+        "topLabels": [
+          [
+            "Kaval",
+            4
+          ],
+          [
+            "Pineapple Records (UK)",
+            3
+          ],
+          [
+            "Hardline Sounds",
+            3
+          ],
+          [
+            "Rinse",
+            3
+          ],
+          [
+            "TraTraTrax",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Kaval",
+            6
+          ],
+          [
+            "Doctor Jeep",
+            4
+          ],
+          [
+            "Sam Binga",
+            3
+          ],
+          [
+            "Ahadadream",
+            3
+          ],
+          [
+            "UNIIQU3",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 153,
+        "freshShare30d": 0.23,
+        "freshShare90d": 0.41,
+        "freshShare180d": 0.53
+      }
+    },
+    {
+      "name": "140 / Deep Dubstep / Grime",
+      "id": 95,
+      "tracks": 100,
+      "labels": 49,
+      "artists": 112,
+      "D1": {
+        "labelTop10Share": 0.36,
+        "labelTop1pctShare": 0.11,
+        "labelGini": 0.4082,
+        "artistTop10Share": 0.2959,
+        "artistGini": 0.2788,
+        "topLabels": [
+          [
+            "Deadbeats",
+            11
+          ],
+          [
+            "UKF",
+            9
+          ],
+          [
+            "Create Music Group",
+            6
+          ],
+          [
+            "Ghost Town",
+            6
+          ],
+          [
+            "Gemini Gemini",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Caspa",
+            7
+          ],
+          [
+            "Borne",
+            6
+          ],
+          [
+            "Zero (UK)",
+            5
+          ],
+          [
+            "Casey Club",
+            5
+          ],
+          [
+            "En:vy",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 83,
+        "freshShare30d": 0.34,
+        "freshShare90d": 0.54,
+        "freshShare180d": 0.66
+      }
+    },
+    {
+      "name": "Breaks / Breakbeat / UK Bass",
+      "id": 9,
+      "tracks": 100,
+      "labels": 49,
+      "artists": 106,
+      "D1": {
+        "labelTop10Share": 0.43,
+        "labelTop1pctShare": 0.21,
+        "labelGini": 0.44,
+        "artistTop10Share": 0.2986,
+        "artistGini": 0.2374,
+        "topLabels": [
+          [
+            "83",
+            21
+          ],
+          [
+            "XL Recordings",
+            8
+          ],
+          [
+            "Elektroshok Records",
+            5
+          ],
+          [
+            "Banana Club",
+            5
+          ],
+          [
+            "Ravesta Records",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Yo Speed",
+            10
+          ],
+          [
+            "Bowser",
+            5
+          ],
+          [
+            "Ondamike",
+            4
+          ],
+          [
+            "MBreaks",
+            4
+          ],
+          [
+            "The Prodigy",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 35,
+        "freshShare30d": 0.49,
+        "freshShare90d": 0.69,
+        "freshShare180d": 0.82
+      }
+    },
+    {
+      "name": "UK Garage / Bassline",
+      "id": 86,
+      "tracks": 100,
+      "labels": 55,
+      "artists": 108,
+      "D1": {
+        "labelTop10Share": 0.36,
+        "labelTop1pctShare": 0.12,
+        "labelGini": 0.3651,
+        "artistTop10Share": 0.2956,
+        "artistGini": 0.2731,
+        "topLabels": [
+          [
+            "ATW Records",
+            12
+          ],
+          [
+            "Room Two Recordings",
+            10
+          ],
+          [
+            "Disorder",
+            4
+          ],
+          [
+            "Warehouse Project Records",
+            4
+          ],
+          [
+            "Dance Traxx LDN",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Silva Bumpa",
+            11
+          ],
+          [
+            "MPH",
+            6
+          ],
+          [
+            "Interplanetary Criminal",
+            5
+          ],
+          [
+            "Sammy Virji",
+            4
+          ],
+          [
+            "Riordan",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 118,
+        "freshShare30d": 0.25,
+        "freshShare90d": 0.45,
+        "freshShare180d": 0.65
+      }
+    },
+    {
+      "name": "Trap / Future Bass",
+      "id": 38,
+      "tracks": 100,
+      "labels": 42,
+      "artists": 118,
+      "D1": {
+        "labelTop10Share": 0.44,
+        "labelTop1pctShare": 0.2,
+        "labelGini": 0.4576,
+        "artistTop10Share": 0.3041,
+        "artistGini": 0.2687,
+        "topLabels": [
+          [
+            "Create Music Group",
+            20
+          ],
+          [
+            "Disciple",
+            8
+          ],
+          [
+            "OWSLA/Atlantic",
+            6
+          ],
+          [
+            "Monstercat",
+            5
+          ],
+          [
+            "Broke",
+            5
+          ]
+        ],
+        "topArtists": [
+          [
+            "Skrillex",
+            7
+          ],
+          [
+            "SPORTMODE",
+            7
+          ],
+          [
+            "Viperactive",
+            6
+          ],
+          [
+            "Isoxo",
+            5
+          ],
+          [
+            "LYNY",
+            5
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 139,
+        "freshShare30d": 0.24,
+        "freshShare90d": 0.42,
+        "freshShare180d": 0.53
+      }
+    },
+    {
+      "name": "Hard Dance / Hardcore / Neo Rave",
+      "id": 8,
+      "tracks": 100,
+      "labels": 56,
+      "artists": 127,
+      "D1": {
+        "labelTop10Share": 0.35,
+        "labelTop1pctShare": 0.08,
+        "labelGini": 0.3586,
+        "artistTop10Share": 0.2428,
+        "artistGini": 0.2187,
+        "topLabels": [
+          [
+            "doof",
+            8
+          ],
+          [
+            "EXTATIC Records",
+            7
+          ],
+          [
+            "Tomorrowland Music",
+            6
+          ],
+          [
+            "44 LABEL GROUP",
+            6
+          ],
+          [
+            "BSMNTTRAXX",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Bassjackers",
+            5
+          ],
+          [
+            "Junkie Kid",
+            4
+          ],
+          [
+            "AZZEL 447",
+            4
+          ],
+          [
+            "Restricted",
+            4
+          ],
+          [
+            "Maddix",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 69,
+        "freshShare30d": 0.36,
+        "freshShare90d": 0.57,
+        "freshShare180d": 0.74
+      }
+    },
+    {
+      "name": "Indie Dance",
+      "id": 37,
+      "tracks": 100,
+      "labels": 79,
+      "artists": 129,
+      "D1": {
+        "labelTop10Share": 0.24,
+        "labelTop1pctShare": 0.04,
+        "labelGini": 0.1823,
+        "artistTop10Share": 0.1714,
+        "artistGini": 0.0739,
+        "topLabels": [
+          [
+            "Diynamic",
+            4
+          ],
+          [
+            "Exit Strategy",
+            3
+          ],
+          [
+            "Maccabi House",
+            3
+          ],
+          [
+            "All Day I Dream ",
+            3
+          ],
+          [
+            "When Stars Align",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Avangart Tabldot",
+            3
+          ],
+          [
+            "STAY GOLDEN",
+            3
+          ],
+          [
+            "Broken Hill",
+            2
+          ],
+          [
+            "Alphadog",
+            2
+          ],
+          [
+            "sone.",
+            2
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 27,
+        "freshShare30d": 0.53,
+        "freshShare90d": 0.71,
+        "freshShare180d": 0.76
+      }
+    },
+    {
+      "name": "Nu Disco / Disco",
+      "id": 50,
+      "tracks": 100,
+      "labels": 66,
+      "artists": 111,
+      "D1": {
+        "labelTop10Share": 0.32,
+        "labelTop1pctShare": 0.07,
+        "labelGini": 0.2903,
+        "artistTop10Share": 0.2353,
+        "artistGini": 0.1632,
+        "topLabels": [
+          [
+            "Glasgow Underground",
+            7
+          ],
+          [
+            "Glitterbox Recordings",
+            7
+          ],
+          [
+            "Defected",
+            6
+          ],
+          [
+            "Booth Busters",
+            4
+          ],
+          [
+            "Tasty Recordings",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "DE SOFFER",
+            6
+          ],
+          [
+            "Block & Crown",
+            4
+          ],
+          [
+            "Purple Disco Machine",
+            3
+          ],
+          [
+            "Jamiroquai",
+            3
+          ],
+          [
+            "The Shapeshifters",
+            2
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 524,
+        "freshShare30d": 0.21,
+        "freshShare90d": 0.31,
+        "freshShare180d": 0.37
+      }
+    },
+    {
+      "name": "Electronica",
+      "id": 3,
+      "tracks": 100,
+      "labels": 72,
+      "artists": 110,
+      "D1": {
+        "labelTop10Share": 0.29,
+        "labelTop1pctShare": 0.08,
+        "labelGini": 0.2431,
+        "artistTop10Share": 0.2093,
+        "artistGini": 0.1327,
+        "topLabels": [
+          [
+            "Ninja Tune",
+            8
+          ],
+          [
+            "XL Recordings",
+            5
+          ],
+          [
+            "Anjunadeep",
+            4
+          ],
+          [
+            "Stripped Recordings",
+            3
+          ],
+          [
+            "Anjunadeep Explorations",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Bonobo",
+            5
+          ],
+          [
+            "Overmono",
+            3
+          ],
+          [
+            "josh & sam who are twins",
+            3
+          ],
+          [
+            "ADR (UK)",
+            2
+          ],
+          [
+            "Bicep",
+            2
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 41,
+        "freshShare30d": 0.46,
+        "freshShare90d": 0.62,
+        "freshShare180d": 0.66
+      }
+    },
+    {
+      "name": "Ambient / Experimental",
+      "id": 100,
+      "tracks": 100,
+      "labels": 75,
+      "artists": 108,
+      "D1": {
+        "labelTop10Share": 0.25,
+        "labelTop1pctShare": 0.06,
+        "labelGini": 0.2117,
+        "artistTop10Share": 0.2391,
+        "artistGini": 0.1903,
+        "topLabels": [
+          [
+            "recordJet",
+            6
+          ],
+          [
+            "Erased Tapes",
+            4
+          ],
+          [
+            "Anjunachill",
+            3
+          ],
+          [
+            "light-years",
+            3
+          ],
+          [
+            "AstroPilot Music",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "Pascal Faerber",
+            6
+          ],
+          [
+            "Kiasmos",
+            4
+          ],
+          [
+            "Olafur Arnalds",
+            4
+          ],
+          [
+            "Janus Rasmussen",
+            4
+          ],
+          [
+            "Maxime Denuc",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 14,
+        "freshShare30d": 0.66,
+        "freshShare90d": 0.8,
+        "freshShare180d": 0.86
+      }
+    },
+    {
+      "name": "Downtempo",
+      "id": 63,
+      "tracks": 100,
+      "labels": 50,
+      "artists": 95,
+      "D1": {
+        "labelTop10Share": 0.29,
+        "labelTop1pctShare": 0.09,
+        "labelGini": 0.3664,
+        "artistTop10Share": 0.2568,
+        "artistGini": 0.2801,
+        "topLabels": [
+          [
+            "Serafin Audio Imprint",
+            9
+          ],
+          [
+            "down.",
+            6
+          ],
+          [
+            "Sol Selectas",
+            5
+          ],
+          [
+            "Easy Tiger",
+            5
+          ],
+          [
+            "Cosmic Awakenings",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Iorie",
+            6
+          ],
+          [
+            "I'm Mady",
+            6
+          ],
+          [
+            "Der Gauner",
+            4
+          ],
+          [
+            "Turu Anasi",
+            4
+          ],
+          [
+            "bawab",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 76,
+        "freshShare30d": 0.36,
+        "freshShare90d": 0.56,
+        "freshShare180d": 0.64
+      }
+    },
+    {
+      "name": "Electro (Classic / Detroit / Modern)",
+      "id": 94,
+      "tracks": 100,
+      "labels": 61,
+      "artists": 86,
+      "D1": {
+        "labelTop10Share": 0.35,
+        "labelTop1pctShare": 0.1,
+        "labelGini": 0.3236,
+        "artistTop10Share": 0.3115,
+        "artistGini": 0.2625,
+        "topLabels": [
+          [
+            "Ravesta Records",
+            10
+          ],
+          [
+            "Kaleidoscope Music",
+            7
+          ],
+          [
+            "ElectroBreakz",
+            5
+          ],
+          [
+            "Elektroshok Records",
+            4
+          ],
+          [
+            "Dancepush",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Ondamike",
+            10
+          ],
+          [
+            "DJ Richie Rich",
+            6
+          ],
+          [
+            "Mizzo",
+            4
+          ],
+          [
+            "German Brigante",
+            4
+          ],
+          [
+            "Huda Hudia",
+            4
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 83,
+        "freshShare30d": 0.39,
+        "freshShare90d": 0.52,
+        "freshShare180d": 0.67
+      }
+    },
+    {
+      "name": "Mainstage",
+      "id": 96,
+      "tracks": 100,
+      "labels": 63,
+      "artists": 141,
+      "D1": {
+        "labelTop10Share": 0.34,
+        "labelTop1pctShare": 0.1,
+        "labelGini": 0.3171,
+        "artistTop10Share": 0.276,
+        "artistGini": 0.2313,
+        "topLabels": [
+          [
+            "EXTATIC Records",
+            10
+          ],
+          [
+            "SPINNIN' RECORDS",
+            8
+          ],
+          [
+            "Revealed Recordings",
+            4
+          ],
+          [
+            "RAVE THE WORLD",
+            3
+          ],
+          [
+            "mau5trap",
+            3
+          ]
+        ],
+        "topArtists": [
+          [
+            "David Guetta",
+            10
+          ],
+          [
+            "Maddix",
+            7
+          ],
+          [
+            "Alok",
+            4
+          ],
+          [
+            "MARTEN HØRGER",
+            3
+          ],
+          [
+            "Men Machine",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 125,
+        "freshShare30d": 0.2,
+        "freshShare90d": 0.47,
+        "freshShare180d": 0.56
+      }
+    },
+    {
+      "name": "Dance / Pop",
+      "id": 39,
+      "tracks": 100,
+      "labels": 72,
+      "artists": 153,
+      "D1": {
+        "labelTop10Share": 0.29,
+        "labelTop1pctShare": 0.05,
+        "labelGini": 0.2406,
+        "artistTop10Share": 0.2287,
+        "artistGini": 0.1646,
+        "topLabels": [
+          [
+            "Columbia (Sony)",
+            5
+          ],
+          [
+            "Experts Only",
+            5
+          ],
+          [
+            "SPINNIN' RECORDS",
+            5
+          ],
+          [
+            "Atlantic Records UK",
+            4
+          ],
+          [
+            "Positiva",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "Calvin Harris",
+            6
+          ],
+          [
+            "David Guetta",
+            5
+          ],
+          [
+            "HUGEL",
+            3
+          ],
+          [
+            "Kuuda",
+            3
+          ],
+          [
+            "Kettama",
+            3
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 230,
+        "freshShare30d": 0.2,
+        "freshShare90d": 0.32,
+        "freshShare180d": 0.43
+      }
+    },
+    {
+      "name": "DJ Tools / Acapellas",
+      "id": 16,
+      "tracks": 100,
+      "labels": 52,
+      "artists": 123,
+      "D1": {
+        "labelTop10Share": 0.39,
+        "labelTop1pctShare": 0.16,
+        "labelGini": 0.3954,
+        "artistTop10Share": 0.2177,
+        "artistGini": 0.1442,
+        "topLabels": [
+          [
+            "Defected",
+            16
+          ],
+          [
+            "Armada Music Albums",
+            7
+          ],
+          [
+            "4 To The Floor Records",
+            5
+          ],
+          [
+            "South American House",
+            4
+          ],
+          [
+            "BeLove",
+            4
+          ]
+        ],
+        "topArtists": [
+          [
+            "DJ Power Tool",
+            4
+          ],
+          [
+            "Roland Clark",
+            4
+          ],
+          [
+            "Massivedrum",
+            3
+          ],
+          [
+            "Mauro MBS",
+            3
+          ],
+          [
+            "Inner City",
+            2
+          ]
+        ]
+      },
+      "A1": {
+        "dated": 100,
+        "medianAgeDays": 1588,
+        "freshShare30d": 0.1,
+        "freshShare90d": 0.13,
+        "freshShare180d": 0.16
+      }
+    }
+  ]
+}

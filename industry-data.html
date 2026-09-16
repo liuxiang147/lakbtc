@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行业指数数据 · 电子音乐流派集中度与内容供给 · LAKBTC.com</title>
+<meta name="description" content="娱乐 / 电子音乐行业景气指数的第一期真实指标：7 个流派家族的集中度（Top 10% 厂牌份额、Gini）与内容供给（榜单新鲜度），以及 35 个流派的明细。数据来自 Beatport 公开榜单，算法与口径全部公开可复核。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/board.css?v=4">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">₿</div>
+      <div>
+        <div class="brand-name">LAK<span>BTC</span></div>
+        <div class="brand-sub">Industry Index</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">官网</a>
+      <a href="board.html">实时看板</a>
+      <a href="analytics.html">数据分析</a>
+      <a href="pool.html">流动性池</a>
+      <a href="industry-index.html">行业指数</a>
+      <a href="industry-data.html" class="active">指数数据</a>
+    </nav>
+    <div class="topbar-right">
+      <div id="status-slot"></div>
+      <a class="btn" href="industry-index.html" title="查看方法论">方法论</a>
+      <button class="btn" id="btn-refresh" onclick="location.reload()" title="重新载入数据">↻ 刷新</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner warn">
+    <b>口径声明（务必先读）</b> ·
+    <b>D1 集中度</b>基于「榜单在榜曲目数」，是<b>曝光集中度</b>，<b>不是销量集中度</b>（销量非公开数据）；
+    <b>A1 内容供给</b>测量的是「<b>榜单新鲜度</b>」（榜单曲目的发布日期分布），属<b>代理指标</b>，<b>不是新发行量</b>。
+    本期未计算 A2（榜单换手率）与 D3（榜单固化度）—— 两者都需要两期快照对比。
+    全部原始数据与算法公开，可独立复核（详见 <a href="industry-index.html">方法论</a>）。
+  </div>
+
+  <!-- KPI -->
+  <section class="section">
+    <div class="grid kpi-grid">
+      <div class="card kpi">
+        <div class="kpi-label">流派家族</div>
+        <div class="kpi-value" id="kpi-families">—</div>
+        <div class="kpi-foot">按 Beatport 官方流派归并</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">覆盖流派</div>
+        <div class="kpi-value" id="kpi-genres">—</div>
+        <div class="kpi-foot">个（各有独立榜单）</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">样本曲目</div>
+        <div class="kpi-value" id="kpi-tracks">—</div>
+        <div class="kpi-foot">条 Top 100 在榜记录</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">集中度最高</div>
+        <div class="kpi-value" id="kpi-conc-high">—</div>
+        <div class="kpi-foot" id="kpi-conc-high-foot">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">集中度最低</div>
+        <div class="kpi-value" id="kpi-conc-low">—</div>
+        <div class="kpi-foot" id="kpi-conc-low-foot">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">更新最快</div>
+        <div class="kpi-value" id="kpi-fresh">—</div>
+        <div class="kpi-foot" id="kpi-fresh-foot">在榜曲目发布中位年龄</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 家族对比 -->
+  <section class="section">
+    <div class="grid main-grid">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">D1 · 厂牌集中度 <small>前 10% 厂牌所占的曲目份额</small></div>
+        </div>
+        <div class="chart-box" style="height:250px"><canvas id="chart-share"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">D1 · 厂牌分布 Gini <small>不依赖阈值，分布越不均数值越高</small></div>
+        </div>
+        <div class="chart-box" style="height:250px"><canvas id="chart-gini"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card section" style="margin-top:16px">
+      <div class="card-head">
+        <div class="card-title">A1 · 榜单新鲜度 <small>在榜曲目发布时间的<b>中位数</b>（天）—— 越小说明更新越快</small></div>
+      </div>
+      <div class="chart-box" style="height:250px"><canvas id="chart-fresh"></canvas></div>
+    </div>
+  </section>
+
+  <!-- 洞察 -->
+  <section class="card section">
+    <div class="card-head"><div class="card-title">数据读出来的几个结论 <small>由本期数值自动推导，数据变化时文字随之变化</small></div></div>
+    <ul id="insight-list" class="hint" style="line-height:1.95;margin:6px 0 0;padding-left:20px"></ul>
+  </section>
+
+  <!-- 流派明细 -->
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">流派明细 <small>共 35 个流派，可切换排序</small></div>
+      <div class="seg">
+        <select id="sort-slot" class="btn" style="padding:6px 10px">
+          <option value="labelTop10Share">按厂牌集中度</option>
+          <option value="gini">按 Gini</option>
+          <option value="artistShare">按艺人集中度</option>
+          <option value="medianAge">按更新速度（新→旧）</option>
+          <option value="fresh30">按 30 天内占比</option>
+          <option value="tracks">按曲目数</option>
+          <option value="labels">按厂牌数</option>
+          <option value="name">按名称</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>流派</th><th>曲目</th><th>厂牌</th>
+            <th>厂牌 Top10%</th><th>Gini</th><th>艺人 Top10%</th>
+            <th>中位年龄</th><th>30 天内</th><th>头部厂牌</th>
+          </tr>
+        </thead>
+        <tbody id="genre-body"><tr><td colspan="9" class="empty">加载中…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="hint" style="margin-top:12px">
+      「中位年龄」= 该流派 Top 100 曲目发布日期的中位数。<b>DJ Tools / Acapellas</b> 收录的是 loops、
+      acapellas 等制作工具，本就不按新曲节奏更新，其中位年龄偏高属<b>口径差异而非流派老化</b>，已在结论区单独说明。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      LAKBTC.COM · 行业指数数据。数据来自 Beatport 公开流派页（其 robots.txt 声明
+      <span class="mono">User-agent: * → Allow: /</span>），仅含榜单聚合信息（曲目名 / 艺人 / 厂牌 / 流派），
+      不含音频内容。本页为统计产品，<b>不挂钩任何代币</b>，不构成投资建议或任何价格承诺。
+    </div>
+    <div id="foot-src" class="mono">—</div>
+  </footer>
+</main>
+
+<script type="module" src="assets/js/industry-data.js?v=2"></script>
+</body>
+</html>
