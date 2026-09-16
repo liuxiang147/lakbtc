@@ -429,21 +429,53 @@ The project entity is established in the Lao People's Democratic Republic (Lao P
 
 ### 11.2 Risk disclosure
 
-**Market risk** — Token prices are affected by supply and demand, industry conditions and macroeconomic factors; they may fluctuate sharply or fall to zero.
+Holding and using the token involves a range of risks, disclosed below by category. **Group B (contract and governance risks) describes design features the project discloses proactively** — these capabilities are deliberately retained to meet compliance and risk-control requirements and should be read carefully.
 
-**Liquidity risk** — Until the token is listed, it cannot be freely traded; insufficient liquidity may make it impossible to execute at an expected price.
+#### A. Token and market risks
 
-**Technical risk** — Although the project uses a well-audited standard library and multiple safeguards, smart contracts may still contain undiscovered defects. Cross-chain bridge components carry higher risk than single-chain contracts.
+| Risk | Description | Project response |
+| --- | --- | --- |
+| **Market risk** | Price is affected by supply and demand, industry conditions and macro factors; it may fluctuate sharply or fall to zero | No price commitment; no redemption or principal protection (see 7.6) |
+| **Liquidity risk** | The token cannot be freely traded before DEX listing; insufficient liquidity may prevent execution at an expected price | 25% of supply is allocated to liquidity; LP locking disclosed after launch |
+| **Concentration risk** | Genesis supply is concentrated in a few addresses and may influence market price | Staged release per the roadmap; every step is verifiable on-chain |
+| **Discount-change risk** | Settlement discounts are **set and changed at each merchant's discretion** and may differ between merchants; LAK market price movements also change the effective payment cost | Discounts create no stable expectation (see 7.6); merchants should publish their rates |
+| **Valuation-gap risk** | LAK's market price is set by public markets and may differ materially from any merchant's discount standard | Participants should judge by market price, not by merchant discounts |
 
-**Regulatory risk** — Digital-asset regulation continues to evolve across jurisdictions and may adversely affect the circulation, trading and holding of the token. The classification of crypto assets in major jurisdictions such as the United States, the European Union and mainland China may differ from that in the project's own jurisdiction.
+#### B. Contract and governance risks
 
-**Governance risk** — If multisig holders' keys are lost or stolen, governance capability may be impaired; hardware wallets, geographically distributed storage and threshold signing are therefore recommended.
+| Risk | Description | Status |
+| --- | --- | --- |
+| **Technical risk** | Despite a long-audited standard library (OpenZeppelin v5.0.2) and layered on-chain safeguards, undiscovered defects remain possible | Project self-audit completed (Solhint / Slither / coverage); third-party audit pending |
+| **Administrative-power risk** | Seven roles are retained, enabling: **minting** (capped by the 21,000,000 hard limit), **emergency pause of all transfers**, **freezing of specific addresses**, **fee and burn-rate adjustment** (each capped at 5%) and **industry-index reporting** | All roles held by a Gnosis Safe multisig; full handover drill completed on testnet |
+| **Blocklist / freeze risk** | Addresses flagged by `COMPLIANCE_ROLE` **cannot transfer out, receive, or be minted to**. Freezing may occur due to compliance determinations or judicial assistance requests | Intentional feature (supporting KYC/AML); governance can lift the flag |
+| **Pause risk** | While an emergency pause is active via `PAUSER_ROLE`, **all transfers and minting are blocked** until resumed | Used for security incidents and regulatory requirements |
+| **Governance-key risk** | Loss or theft of multisig holders' keys may impair or even paralyse governance | Hardware wallets, geographically distributed storage and threshold signing recommended; the threshold should be raised before mainnet |
+| **Immutability** | The contract cannot be upgraded or modified; parameter errors or logic defects cannot be fixed by an upgrade | All critical parameters must be finalised before mainnet deployment; known improvements are completed pre-deployment |
+| **Cross-chain risk** | Bridge security depends on external implementations and carries materially higher risk than single-chain contracts | Bridges require an independent audit before activation |
 
-**Concentration risk** — During the genesis phase, tokens are concentrated in a small number of addresses, which may influence market price. The project will reduce concentration through staged release and public disclosure.
+#### C. Operational and third-party risks
 
-**Immutability** — Once a smart contract is deployed to mainnet it cannot be modified. All critical parameters must be finalised before deployment.
+| Risk | Description |
+| --- | --- |
+| **Early-stage project risk** | The project is at an early stage; delivery of roadmap phases depends on funding, partners and market conditions, and is **not guaranteed** |
+| **Third-party dependency risk** | Services rely on RPC nodes, oracle data sources, wallets, exchanges and bridges; failure, downtime or misconduct by any of them may affect availability and security |
+| **Fiat-rail risk** | A fiat on/off-ramp requires a local payment / money-services licence; **the project does not provide this service** until such a licence is obtained |
+| **Partner risk** | Merchants, venues and market makers are independent entities; their performance, pricing and service quality are not controlled by the project |
 
-> **LAK is an ecosystem utility token and does not constitute any security, equity, debt instrument, or promise of return.** Any individual or institution should fully understand the risks above and make an independent decision before participating.
+#### D. Legal and tax risks
+
+| Risk | Description |
+| --- | --- |
+| **Regulatory risk** | Digital-asset regulation continues to evolve and may adversely affect circulation, trading and holding. The classification of crypto assets in major jurisdictions such as the United States, the European Union and mainland China may differ from the project's own jurisdiction |
+| **Tax risk** | Tax treatment of crypto assets (acquisition, transfer, settlement) varies considerably across jurisdictions and may be adjusted retroactively; holders should consult their own tax advisers |
+| **Jurisdictional restrictions** | The project does not serve residents of jurisdictions where digital-asset trading is prohibited or restricted; participants must confirm the legality of their own participation |
+
+> **Important notices**
+>
+> - LAK is an **ecosystem utility token**. It does not constitute any security, equity, debt instrument, fund share or promise of return, and represents no form of investment return.
+> - This whitepaper **does not constitute investment, financial, legal or tax advice**, nor an offer or solicitation of an offer in any jurisdiction.
+> - Digital assets carry extremely high risk and may result in the **total loss of capital**. Consult independent financial, legal and tax advisers and make an independent decision based on your own risk tolerance.
+> - The roadmap, parameters and mechanisms described may change with market conditions, regulatory policy and technical constraints; material changes will be announced through official channels.
 
 ---
 
