@@ -420,7 +420,7 @@ The project entity is **intended to be established** in the Lao People's Democra
 - Implementing KYC / AML procedures and an address blocklist mechanism (the contract already provides `setBlocked`)
 - Conducting due diligence on partner exchanges, venues and market makers
 - Providing contract-level `pause` and `setBlocked` capabilities to respond to regulatory requirements and judicial assistance requests
-- Completing entity registration and tax-compliance procedures
+- Entity registration and tax-compliance procedures (Phase 5 of the roadmap)
 - Commercial settlement uses a discount-based model (see 7.6) and provides **no fiat exchange service**
 
 > **Scope note**: compliance spending is phased according to the roadmap in Section 10.
