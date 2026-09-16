@@ -470,6 +470,64 @@
 <p>EIP-2612 Permit 让小额打赏无需先执行 approve 交易，一次签名即可完成授权；配合默认零手续费，显著降低高频小额场景的成本。</p>
 <h3 id="7-5-演出与场地结算">7.5 演出与场地结算</h3>
 <p>主办方、场地方、艺人、供应商之间的分成可通过 Batch Transfer 一次性完成，链上记录即为结算凭证。</p>
+<h3 id="7-6-结算与计价机制">7.6 结算与计价机制</h3>
+<p>生态内的商业结算采用「<strong>USD 计价、LAK 结算</strong>」模式，把法币世界的价格锚点与链上结算的效率结合起来：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>计价单位</strong></td>
+<td>以美元（USD）作为生态内的记账与定价单位：商户菜单、演出票价、分成合同均以 USD 标注</td>
+</tr>
+<tr>
+<td><strong>结算资产</strong></td>
+<td>实际收付使用 LAK，按生态参考价折算</td>
+</tr>
+<tr>
+<td><strong>生态参考价</strong></td>
+<td><strong>1 LAK ≈ 2 USD</strong>（即 0.5 LAK = 1 USD）；1 USDT 按 1 USD 等值折算</td>
+</tr>
+<tr>
+<td><strong>法币入金</strong></td>
+<td>以 USD 计价；法币通道须在取得所在地支付 / 货币服务相关牌照后方可开放</td>
+</tr>
+</tbody></table></div>
+<p><strong>结算示例</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>USD 标价</th>
+<th>按参考价折算</th>
+<th>链上处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>音乐节门票</td>
+<td>100 USD</td>
+<td>50 LAK</td>
+<td>购票即结算，二级转售版税自动回流</td>
+</tr>
+<tr>
+<td>Club 卡座消费</td>
+<td>500 USD</td>
+<td>250 LAK</td>
+<td>即时到账，场地方与艺人按预设份额自动分成</td>
+</tr>
+<tr>
+<td>粉丝小额打赏</td>
+<td>10 USD</td>
+<td>5 LAK</td>
+<td>Permit 一次签名完成，零手续费</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>重要限定</strong>：上述「生态参考价」是<strong>供生态内商户与用户计价使用的参考数值</strong>，由参与方自愿约定、可随生态共识调整。它<strong>不构成项目方对 LAK 价格的支持、保证或兑付承诺</strong>；项目方不提供任何形式的保本、回购或固定兑换义务。LAK 的市场价格由公开市场供需决定，可能与参考价存在差异，任何人不应基于该参考价作出投资判断。</p>
+</blockquote>
 <hr>
 <h2 id="8-治理与权限模型">8. 治理与权限模型</h2>
 <h3 id="8-1-七角色权限矩阵">8.1 七角色权限矩阵</h3>
@@ -629,46 +687,56 @@
 </blockquote>
 <hr>
 <h2 id="10-发展路线图">10. 发展路线图</h2>
+<p>路线设计遵循一条原则：<strong>先用不依赖合规文件的部分把生态跑起来，把合规投入集中到真正需要它的节点上</strong> —— 即 CEX 上币与实体持牌业务。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>阶段</th>
 <th>里程碑</th>
+<th>前置条件</th>
 <th>状态</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>第一阶段 · 合约与基础设施</strong></td>
-<td>合约开发与单元测试；多链发行方案设计；品牌与官网；测试网部署与源码验证；多签权限移交演练</td>
+<td>合约开发与测试（42 项）；多链发行方案；品牌与官网；测试网部署与源码验证；多签权限移交演练</td>
+<td>—</td>
 <td>✅ 已完成</td>
 </tr>
 <tr>
-<td><strong>第二阶段 · 审计与合规</strong></td>
-<td>静态分析自查；第三方合约审计；老挝法律意见书；白皮书定稿</td>
-<td>⏳ 进行中</td>
-</tr>
-<tr>
-<td><strong>第三阶段 · 主网发行</strong></td>
-<td>EVM 主网部署；合约源码开源验证；权限移交主网多签（硬件钱包）；官方公告与用户教育</td>
+<td><strong>第二阶段 · 主网发行与流动性</strong></td>
+<td>EVM 主网部署；合约源码验证；权限移交主网多签（硬件钱包）；DEX 交易对创建与初始流动性；LP 锁定与公示</td>
+<td>合约自查已完成</td>
 <td>⏳ 待启动</td>
 </tr>
 <tr>
-<td><strong>第四阶段 · 流动性建设</strong></td>
-<td>DEX 交易对创建与初始流动性注入；流动性池手续费豁免配置；LP 锁定与公示</td>
+<td><strong>第三阶段 · 生态落地与结算</strong></td>
+<td>Club / 演出场景接入；USD 计价 + LAK 结算试点；票务与版税模块试运行；空投与早期用户激励；Solana / BRC-20 版本发行</td>
+<td>第二阶段上线</td>
 <td>⏳ 待启动</td>
 </tr>
 <tr>
-<td><strong>第五阶段 · 生态落地</strong></td>
-<td>空投与早期用户激励；首批 Club / 演出场景接入；票务与版税模块试运行；Solana / BRC-20 版本发行</td>
+<td><strong>第四阶段 · 安全审计</strong></td>
+<td>第三方合约审计；审计报告公开；漏洞赏金计划</td>
+<td>主网稳定运行</td>
+<td>⏳ 待启动</td>
+</tr>
+<tr>
+<td><strong>第五阶段 · 合规与 CEX 上币</strong></td>
+<td>老挝主体登记与税务合规；<strong>法律意见书</strong>；CEX 上币申请与尽调</td>
+<td><strong>法律意见书 + 审计报告</strong></td>
 <td>⏳ 待启动</td>
 </tr>
 <tr>
 <td><strong>第六阶段 · 治理成熟</strong></td>
-<td>关键参数时间锁；社区治理机制；第二家交易所合作；跨链桥安全审计与上线</td>
+<td>关键参数时间锁；社区治理机制；跨链桥审计与上线</td>
+<td>—</td>
 <td>⏳ 待启动</td>
 </tr>
 </tbody></table></div>
 <blockquote>
+<p><strong>关于 CEX 上币的前置条件</strong>：主流中心化交易所的尽调清单普遍要求发行主体提供<strong>法律意见书</strong>与<strong>审计报告</strong>，并完成主体 KYC/AML 核查。这是行业通行门槛，<strong>无法通过调整路线顺序来规避</strong>。</p>
+<p>因此本路线把合规投入<strong>集中到第五阶段</strong>：第二至第四阶段（主网、DEX 流动性、生态结算与运营）<strong>不以法律意见书为前提</strong>，可先行推进并把生态跑起来；CEX 上币则必须在合规文件完成之后进行。</p>
 <p>各阶段的<strong>具体时间表</strong>由项目方结合审计与合规进度确认后公布（见附录 D）。</p>
 </blockquote>
 <hr>

@@ -281,6 +281,27 @@ EIP-2612 Permit lets small tips skip the separate approve transaction — one si
 
 Revenue splits among organisers, venues, artists and suppliers can be settled in a single batch transfer, with the on-chain record serving as the settlement receipt.
 
+### 7.6 Settlement and pricing
+
+Commercial settlement within the ecosystem follows a **priced in USD, settled in LAK** model, combining a fiat-world price anchor with the efficiency of on-chain settlement:
+
+| Element | Approach |
+| --- | --- |
+| **Unit of account** | USD is the accounting and pricing unit within the ecosystem: menus, ticket prices and revenue-share contracts are all denominated in USD |
+| **Settlement asset** | Actual payments are made in LAK, converted at the ecosystem reference rate |
+| **Ecosystem reference rate** | **1 LAK ≈ 2 USD** (i.e. 0.5 LAK = 1 USD); 1 USDT is treated as equivalent to 1 USD |
+| **Fiat on-ramp** | Denominated in USD; the fiat channel will open only after the relevant local payment / money-services licence is obtained |
+
+**Worked examples**
+
+| Scenario | USD list price | At reference rate | On-chain handling |
+| --- | --- | --- | --- |
+| Festival ticket | 100 USD | 50 LAK | Settled at purchase; resale royalties flow back automatically |
+| Club table spend | 500 USD | 250 LAK | Instant settlement; venue and artist splits paid automatically |
+| Fan micro-tip | 10 USD | 5 LAK | One Permit signature, zero fee |
+
+> **Important qualification**: the "ecosystem reference rate" above is a **reference figure for pricing between ecosystem merchants and users**, agreed voluntarily by participants and adjustable by ecosystem consensus. It **does not constitute any price support, guarantee or redemption commitment by the project**; the project assumes no obligation of principal protection, buy-back or fixed exchange. The market price of LAK is determined by public supply and demand and may differ from the reference rate. No one should make an investment decision based on this reference rate.
+
 ---
 
 ## 8. Governance and Permission Model
@@ -348,15 +369,21 @@ Revenue splits among organisers, venues, artists and suppliers can be settled in
 
 ## 10. Roadmap
 
-| Phase | Milestones | Status |
-| --- | --- | --- |
-| **Phase 1 · Contracts and infrastructure** | Contract development and unit tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill | ✅ Complete |
-| **Phase 2 · Audit and compliance** | Static-analysis self-check; third-party contract audit; Laos legal opinion; final whitepaper | ⏳ In progress |
-| **Phase 3 · Mainnet issuance** | EVM mainnet deployment; source verification; permission handover to mainnet multisig (hardware wallets); public announcement and user education | ⏳ Pending |
-| **Phase 4 · Liquidity** | DEX pair creation and initial liquidity; fee exemption for the pool; LP locking and disclosure | ⏳ Pending |
-| **Phase 5 · Ecosystem rollout** | Airdrop and early-user incentives; first club / live-event integrations; ticketing and royalty modules in pilot; Solana / BRC-20 issuance | ⏳ Pending |
-| **Phase 6 · Governance maturity** | Timelock on critical parameters; community governance; second exchange partnership; bridge audit and launch | ⏳ Pending |
+The roadmap follows one principle: **run the ecosystem on everything that does not depend on compliance filings first, and concentrate compliance spending at the points where it is genuinely required** — namely CEX listing and licensed physical-business operations.
 
+| Phase | Milestones | Prerequisite | Status |
+| --- | --- | --- | --- |
+| **Phase 1 · Contracts and infrastructure** | Contract development and 42 tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill | — | ✅ Complete |
+| **Phase 2 · Mainnet issuance and liquidity** | EVM mainnet deployment; source verification; handover to mainnet multisig (hardware wallets); DEX pair creation and initial liquidity; LP locking and disclosure | Contract self-audit complete | ⏳ Pending |
+| **Phase 3 · Ecosystem rollout and settlement** | Club / live-event integrations; USD-priced, LAK-settled pilot; ticketing and royalty modules in pilot; airdrop and early-user incentives; Solana / BRC-20 issuance | Phase 2 live | ⏳ Pending |
+| **Phase 4 · Security audit** | Third-party contract audit; publication of the audit report; bug bounty programme | Mainnet running stably | ⏳ Pending |
+| **Phase 5 · Compliance and CEX listing** | Laos entity registration and tax compliance; **legal opinion**; CEX listing application and due diligence | **Legal opinion + audit report** | ⏳ Pending |
+| **Phase 6 · Governance maturity** | Timelock on critical parameters; community governance; bridge audit and launch | — | ⏳ Pending |
+
+> **On CEX listing prerequisites**: the due-diligence checklists of mainstream centralised exchanges routinely require the issuing entity to provide a **legal opinion** and an **audit report**, together with entity-level KYC/AML checks. This is an industry-wide threshold and **cannot be circumvented by reordering the roadmap**.
+>
+> This roadmap therefore **concentrates compliance spending in Phase 5**: Phases 2 to 4 (mainnet, DEX liquidity, ecosystem settlement and operations) **do not depend on the legal opinion** and can proceed first; CEX listing must wait until the compliance documents are complete.
+>
 > The **absolute schedule** for each phase will be published once the audit and compliance timeline is confirmed (see Appendix D).
 
 ---

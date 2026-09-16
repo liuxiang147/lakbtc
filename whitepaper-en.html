@@ -477,6 +477,64 @@ indexDeviation = max(0, (industryIndex − target) / target)
 <p>EIP-2612 Permit lets small tips skip the separate approve transaction — one signature completes the authorisation. Combined with a default zero fee, this substantially lowers the cost of high-frequency micro-payments.</p>
 <h3 id="7-5-performance-and-venue-settlement">7.5 Performance and venue settlement</h3>
 <p>Revenue splits among organisers, venues, artists and suppliers can be settled in a single batch transfer, with the on-chain record serving as the settlement receipt.</p>
+<h3 id="7-6-settlement-and-pricing">7.6 Settlement and pricing</h3>
+<p>Commercial settlement within the ecosystem follows a <strong>priced in USD, settled in LAK</strong> model, combining a fiat-world price anchor with the efficiency of on-chain settlement:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit of account</strong></td>
+<td>USD is the accounting and pricing unit within the ecosystem: menus, ticket prices and revenue-share contracts are all denominated in USD</td>
+</tr>
+<tr>
+<td><strong>Settlement asset</strong></td>
+<td>Actual payments are made in LAK, converted at the ecosystem reference rate</td>
+</tr>
+<tr>
+<td><strong>Ecosystem reference rate</strong></td>
+<td><strong>1 LAK ≈ 2 USD</strong> (i.e. 0.5 LAK = 1 USD); 1 USDT is treated as equivalent to 1 USD</td>
+</tr>
+<tr>
+<td><strong>Fiat on-ramp</strong></td>
+<td>Denominated in USD; the fiat channel will open only after the relevant local payment / money-services licence is obtained</td>
+</tr>
+</tbody></table></div>
+<p><strong>Worked examples</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>USD list price</th>
+<th>At reference rate</th>
+<th>On-chain handling</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Festival ticket</td>
+<td>100 USD</td>
+<td>50 LAK</td>
+<td>Settled at purchase; resale royalties flow back automatically</td>
+</tr>
+<tr>
+<td>Club table spend</td>
+<td>500 USD</td>
+<td>250 LAK</td>
+<td>Instant settlement; venue and artist splits paid automatically</td>
+</tr>
+<tr>
+<td>Fan micro-tip</td>
+<td>10 USD</td>
+<td>5 LAK</td>
+<td>One Permit signature, zero fee</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Important qualification</strong>: the &quot;ecosystem reference rate&quot; above is a <strong>reference figure for pricing between ecosystem merchants and users</strong>, agreed voluntarily by participants and adjustable by ecosystem consensus. It <strong>does not constitute any price support, guarantee or redemption commitment by the project</strong>; the project assumes no obligation of principal protection, buy-back or fixed exchange. The market price of LAK is determined by public supply and demand and may differ from the reference rate. No one should make an investment decision based on this reference rate.</p>
+</blockquote>
 <hr>
 <h2 id="8-governance-and-permission-model">8. Governance and Permission Model</h2>
 <h3 id="8-1-seven-role-permission-matrix">8.1 Seven-role permission matrix</h3>
@@ -636,46 +694,56 @@ indexDeviation = max(0, (industryIndex − target) / target)
 </blockquote>
 <hr>
 <h2 id="10-roadmap">10. Roadmap</h2>
+<p>The roadmap follows one principle: <strong>run the ecosystem on everything that does not depend on compliance filings first, and concentrate compliance spending at the points where it is genuinely required</strong> — namely CEX listing and licensed physical-business operations.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Phase</th>
 <th>Milestones</th>
+<th>Prerequisite</th>
 <th>Status</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>Phase 1 · Contracts and infrastructure</strong></td>
-<td>Contract development and unit tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill</td>
+<td>Contract development and 42 tests; multi-chain issuance design; brand and website; testnet deployment with verified source; multisig handover drill</td>
+<td>—</td>
 <td>✅ Complete</td>
 </tr>
 <tr>
-<td><strong>Phase 2 · Audit and compliance</strong></td>
-<td>Static-analysis self-check; third-party contract audit; Laos legal opinion; final whitepaper</td>
-<td>⏳ In progress</td>
-</tr>
-<tr>
-<td><strong>Phase 3 · Mainnet issuance</strong></td>
-<td>EVM mainnet deployment; source verification; permission handover to mainnet multisig (hardware wallets); public announcement and user education</td>
+<td><strong>Phase 2 · Mainnet issuance and liquidity</strong></td>
+<td>EVM mainnet deployment; source verification; handover to mainnet multisig (hardware wallets); DEX pair creation and initial liquidity; LP locking and disclosure</td>
+<td>Contract self-audit complete</td>
 <td>⏳ Pending</td>
 </tr>
 <tr>
-<td><strong>Phase 4 · Liquidity</strong></td>
-<td>DEX pair creation and initial liquidity; fee exemption for the pool; LP locking and disclosure</td>
+<td><strong>Phase 3 · Ecosystem rollout and settlement</strong></td>
+<td>Club / live-event integrations; USD-priced, LAK-settled pilot; ticketing and royalty modules in pilot; airdrop and early-user incentives; Solana / BRC-20 issuance</td>
+<td>Phase 2 live</td>
 <td>⏳ Pending</td>
 </tr>
 <tr>
-<td><strong>Phase 5 · Ecosystem rollout</strong></td>
-<td>Airdrop and early-user incentives; first club / live-event integrations; ticketing and royalty modules in pilot; Solana / BRC-20 issuance</td>
+<td><strong>Phase 4 · Security audit</strong></td>
+<td>Third-party contract audit; publication of the audit report; bug bounty programme</td>
+<td>Mainnet running stably</td>
+<td>⏳ Pending</td>
+</tr>
+<tr>
+<td><strong>Phase 5 · Compliance and CEX listing</strong></td>
+<td>Laos entity registration and tax compliance; <strong>legal opinion</strong>; CEX listing application and due diligence</td>
+<td><strong>Legal opinion + audit report</strong></td>
 <td>⏳ Pending</td>
 </tr>
 <tr>
 <td><strong>Phase 6 · Governance maturity</strong></td>
-<td>Timelock on critical parameters; community governance; second exchange partnership; bridge audit and launch</td>
+<td>Timelock on critical parameters; community governance; bridge audit and launch</td>
+<td>—</td>
 <td>⏳ Pending</td>
 </tr>
 </tbody></table></div>
 <blockquote>
+<p><strong>On CEX listing prerequisites</strong>: the due-diligence checklists of mainstream centralised exchanges routinely require the issuing entity to provide a <strong>legal opinion</strong> and an <strong>audit report</strong>, together with entity-level KYC/AML checks. This is an industry-wide threshold and <strong>cannot be circumvented by reordering the roadmap</strong>.</p>
+<p>This roadmap therefore <strong>concentrates compliance spending in Phase 5</strong>: Phases 2 to 4 (mainnet, DEX liquidity, ecosystem settlement and operations) <strong>do not depend on the legal opinion</strong> and can proceed first; CEX listing must wait until the compliance documents are complete.</p>
 <p>The <strong>absolute schedule</strong> for each phase will be published once the audit and compliance timeline is confirmed (see Appendix D).</p>
 </blockquote>
 <hr>
