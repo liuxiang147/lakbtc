@@ -1,6 +1,6 @@
 /** 实时看板首页 */
 import * as api from './core/api.js';
-import { lineChart, donutChart, barChart, gauge, sparkline, THEME } from './core/charts.js?v=2';
+import { lineChart, donutChart, barChart, gauge, sparkline, THEME } from './core/charts.js?v=3';
 import { compact, usd, price as fmtPrice, pct, num, tone, el, esc, relTime, downloadCSV, debounce } from './core/format.js';
 import { statusChip, bindNav, toast, banner } from './ui.js';
 
@@ -315,7 +315,7 @@ function renderStructure() {
   const top = store.coins.slice(0, 8);
   const restCap = store.coins.slice(8).reduce((a, c) => a + (c.marketCap || 0), 0);
   const items = top.map((c, i) => ({ label: c.symbol, value: c.marketCap || 0, color: PALETTE[i % PALETTE.length] }));
-  if (restCap > 0) items.push({ label: '其他', value: restCap, color: 'rgba(23,23,40,0.18)' });
+  if (restCap > 0) items.push({ label: '其他', value: restCap, color: 'rgba(214,232,255,0.18)' });
   const total = items.reduce((a, b) => a + b.value, 0);
   if (domChart) domChart.destroy();
   domChart = donutChart($('#dom-chart'), {

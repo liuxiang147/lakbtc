@@ -5,17 +5,17 @@
 import { price as fmtPrice } from './format.js';
 
 export const THEME = {
-  text: '#71728a',
-  textStrong: '#17171d',
-  grid: 'rgba(23,23,40,0.07)',
-  axis: 'rgba(23,23,40,0.13)',
-  up: '#0f9d6e',
-  down: '#e0314f',
-  accent: '#627eea',
+  text: '#8ea3bd',
+  textStrong: '#e6f1ff',
+  grid: 'rgba(214,232,255,0.07)',
+  axis: 'rgba(214,232,255,0.13)',
+  up: '#00ff9d',
+  down: '#ff2d95',
+  accent: '#00e5ff',
   blue: '#4f86f7',
-  purple: '#8b5cf6',
-  cyan: '#22b8cf',
-  panel: '#ffffff',
+  purple: '#a855f7',
+  cyan: '#22d3ee',
+  panel: '#0d1018',
 };
 
 const FONT = "12px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif";
@@ -245,7 +245,7 @@ export function lineChart(canvas, cfg = {}) {
     for (const m of cfg.markers || []) {
       const y = Y(m.value);
       if (y < pad.t || y > pad.t + H) continue;
-      ctx.strokeStyle = m.color || 'rgba(23,23,40,0.28)';
+      ctx.strokeStyle = m.color || 'rgba(214,232,255,0.28)';
       ctx.setLineDash(m.dash || [4, 4]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(pad.l, y + 0.5); ctx.lineTo(pad.l + W, y + 0.5); ctx.stroke();
       ctx.setLineDash([]);
@@ -258,7 +258,7 @@ export function lineChart(canvas, cfg = {}) {
     // 十字准线
     if (hoverIdx >= 0 && hoverIdx < n) {
       const x = X(hoverIdx);
-      ctx.strokeStyle = 'rgba(23,23,40,0.18)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(214,232,255,0.18)'; ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(x + 0.5, pad.t); ctx.lineTo(x + 0.5, pad.t + H); ctx.stroke();
       ctx.setLineDash([]);
@@ -405,7 +405,7 @@ export function candleChart(canvas, cfg = {}) {
 
     if (hoverIdx >= 0 && hoverIdx < n) {
       const x = X(hoverIdx);
-      ctx.strokeStyle = 'rgba(23,23,40,0.2)'; ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(214,232,255,0.2)'; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, pad.t); ctx.lineTo(Math.round(x) + 0.5, pad.t + H); ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -493,7 +493,7 @@ export function barChart(canvas, cfg = {}) {
       const color = d.color || (d.value >= 0 ? THEME.up : THEME.down);
       ctx.textAlign = 'right'; ctx.fillStyle = THEME.text;
       ctx.fillText(d.label, pad.l - 8, y + bh / 2);
-      ctx.fillStyle = 'rgba(98,126,234,0.05)';
+      ctx.fillStyle = 'rgba(0,229,255,0.05)';
       roundRect(ctx, pad.l, y, W, bh, 4); ctx.fill();
       const g = ctx.createLinearGradient(pad.l, 0, pad.l + w, 0);
       g.addColorStop(0, hexToRgba(color, 0.55)); g.addColorStop(1, hexToRgba(color, hoverIdx === i ? 1 : 0.9));
@@ -686,7 +686,7 @@ export function gauge(canvas, cfg = {}) {
     const start = Math.PI, end = Math.PI * 2;
     ctx.lineWidth = Math.max(8, R * 0.16);
     ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(23,23,40,0.08)';
+    ctx.strokeStyle = 'rgba(214,232,255,0.08)';
     ctx.beginPath(); ctx.arc(cx, cy, R, start, end); ctx.stroke();
     const g = ctx.createLinearGradient(cx - R, 0, cx + R, 0);
     g.addColorStop(0, THEME.down); g.addColorStop(0.5, '#f0b90b'); g.addColorStop(1, THEME.up);

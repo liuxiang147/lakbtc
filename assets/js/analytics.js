@@ -1,6 +1,6 @@
 /** 深度数据分析页 */
 import * as api from './core/api.js';
-import { lineChart, candleChart, histogram, heatmap, makeBins, THEME } from './core/charts.js?v=2';
+import { lineChart, candleChart, histogram, heatmap, makeBins, THEME } from './core/charts.js?v=3';
 import * as ta from './core/ta.js';
 import { compact, usd, price as fmtPrice, pct, num, tone, esc, el, dateMD, dateYMD, downloadCSV } from './core/format.js';
 import { toast, banner, bindNav, statusChip } from './ui.js';
@@ -286,7 +286,7 @@ function renderOscillators(candles) {
   mount('rsi', '#rsi-chart', lineChart, {
     labels,
     series: [{ data: rsiArr, color: THEME.purple, width: 1.8 }],
-    markers: [{ value: 70, color: 'rgba(246,70,93,0.5)' }, { value: 30, color: 'rgba(34,201,138,0.5)' }, { value: 50, color: 'rgba(23,23,40,0.12)' }],
+    markers: [{ value: 70, color: 'rgba(246,70,93,0.5)' }, { value: 30, color: 'rgba(34,201,138,0.5)' }, { value: 50, color: 'rgba(214,232,255,0.12)' }],
     padding: { t: 10, r: 12, b: 22, l: 38 },
     yFormat: (v) => v.toFixed(0),
     xFormat,
@@ -305,7 +305,7 @@ function renderOscillators(candles) {
       { data: m.line, color: THEME.blue, width: 1.8 },
       { data: m.signal, color: THEME.accent, width: 1.6 },
     ],
-    markers: [{ value: 0, color: 'rgba(23,23,40,0.16)' }],
+    markers: [{ value: 0, color: 'rgba(214,232,255,0.16)' }],
     padding: { t: 10, r: 12, b: 22, l: 52 },
     yFormat: (v) => fmtPrice(v),
     xFormat,
@@ -500,7 +500,7 @@ function runMonteCarlo(candles) {
       { lower: mc.p05, upper: mc.p95, color: 'rgba(76,141,255,0.10)', stroke: 'rgba(76,141,255,0.35)' },
       { lower: mc.p25, upper: mc.p75, color: 'rgba(247,147,26,0.16)' },
     ],
-    markers: [{ value: mc.s0, color: 'rgba(23,23,40,0.24)', label: '当前价' }],
+    markers: [{ value: mc.s0, color: 'rgba(214,232,255,0.24)', label: '当前价' }],
     padding: { t: 12, r: 14, b: 24, l: 56 },
     yFormat: (v) => fmtPrice(v),
     xFormat: (t) => dateMD(t),
