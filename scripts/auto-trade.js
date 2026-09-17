@@ -217,9 +217,14 @@ function impactOf(s, x) {
       }
     }
 
-    const gotEth = n(ethers.formatEther(after.eth)) - n(ethers.formatEther(s.eth));
+    // ⚠️ 不能用 (after.eth − s.eth) 算"本轮到账多少"：
+    //    publicnode 这类公共 RPC 有多个后端，**getBalance 会滞后一轮** ——
+    //    实测三轮里每轮都显示「+0.00000000 ETH」，看着像不亏钱，实际每轮净亏 gas。
+    //    而同一个快照里的池子储备（getReserves）是准的，所以「换出多少」用池子口径算，
+    //    余额只如实打印并标注它可能滞后。
+    const gotWeth = s.rWETH - after.rWETH;
     const spentLak = n(ethers.formatUnits(s.lak, 18)) - n(ethers.formatUnits(after.lak, 18));
-    gained += gotEth;
+    gained += gotWeth;
 
     // 🔴 预演模式必须把 trade.js 自己算的数字展示出来。
     //    否则"预演"只剩本脚本的摘要（链上余额没变 → 全 0），等于白跑一趟：
@@ -240,11 +245,11 @@ function impactOf(s, x) {
       continue;
     }
 
-    say(`  ✅ 成交   ${spentLak.toFixed(4)} LAK → ${gotEth >= 0 ? "+" : ""}${gotEth.toFixed(8)} ETH（含 gas）`);
+    say(`  ✅ 成交   卖出 ${spentLak.toFixed(4)} LAK，换出 ${gotWeth.toFixed(8)} ETH（池子口径）`);
     if (hash) say(`     交易哈希 ${hash}`);
     if (hash) say(`     区块浏览器 ${EXPLORER}/tx/${hash}`);
     say(`     池子变为 ${f8(after.rLAK)} LAK + ${f8(after.rWETH)} WETH`);
-    say(`     ETH 余额 ${ethers.formatEther(after.eth)}`);
+    say(`     ETH 余额 ${ethers.formatEther(after.eth)}（⚠️ 公共 RPC 的余额查询可能滞后一轮，仅作参考）`);
     done++;
 
     if (i < ROUNDS) {
