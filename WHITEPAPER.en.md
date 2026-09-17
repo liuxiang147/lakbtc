@@ -293,17 +293,27 @@ Ecosystem merchants price in **USD**; when a user chooses to pay in LAK, the mer
 | --- | --- |
 | **Unit of account** | USD — merchant menus, ticket prices and revenue-share contracts are all denominated in USD |
 | **Settlement asset** | LAK |
-| **Discount rate** | Set and published by each merchant; the current ecosystem suggested standard is 50% of the USD list price |
-| **Secondary-market reference** | Where a market-based conversion is required, it is calculated at the market reference price read from the on-chain oracle at settlement time (the contract already provides `ORACLE_ROLE` and industry-index reporting) |
+| **Discount rate** | Set and published by each merchant, expressed as a **percentage reduction off the USD list price** (the suggested ecosystem standard is 50% of the list price; merchants may adjust it or not adopt it). Rates are not required to be consistent across merchants, and **no fixed discount rate is promised** |
+| **How the LAK amount is determined** | **Converted at the market reference price read from the on-chain oracle at settlement time** (the contract already provides `ORACLE_ROLE` and industry-index reporting). The resulting amount **moves with the market price**; this whitepaper **states and promises no fixed LAK amount or exchange ratio** |
 | **Fiat on-ramp** | Denominated in USD; the fiat channel will open only after the relevant local payment / money-services licence is obtained |
 
-**Worked examples** (at the suggested ecosystem discount)
+**Conversion method (illustrating the calculation logic only; no fixed amounts)**
 
-| Scenario | USD list price | LAK settlement | On-chain handling |
-| --- | --- | --- | --- |
-| Festival ticket | 100 USD | 50 LAK | Settled at purchase; resale royalties flow back automatically |
-| Club table spend | 500 USD | 250 LAK | Instant settlement; venue and artist splits paid automatically |
-| Fan micro-tip | 10 USD | 5 LAK | One Permit signature, zero fee |
+Let **D%** be the merchant's discount, **P** the USD list price, and **R** the market reference price read from the on-chain oracle at settlement time (USD / LAK):
+
+| Step | Calculation | Note |
+| --- | --- | --- |
+| ① Consideration payable | `P × (1 − D%)` | Still denominated in **USD** |
+| ② Convert to a LAK amount | `P × (1 − D%) ÷ R` | **Determined entirely by R**, moving with the market |
+| ③ Settlement | Pay that LAK amount | Splits and receipts recorded on-chain |
+
+> **Example (illustrating the calculation only; the reference price shown is hypothetical)**
+>
+> List price P = 100 USD, discount D = 50%, market reference price at settlement R = 0.05 USD/LAK
+> ⇒ consideration = 50 USD ⇒ LAK amount = 50 ÷ 0.05 = **1,000 LAK**
+>
+> The 1,000 LAK above **depends entirely on the hypothetical R**: if R were 0.01 USD/LAK, the same order would require **5,000 LAK**.
+> The figure therefore **does not represent any actual settlement ratio and constitutes no price or quantity commitment**; the actual amount payable is determined by the oracle reading at settlement time.
 
 > **Settlement principles and qualifications**
 >

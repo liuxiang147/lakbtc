@@ -35,6 +35,7 @@ module.exports = {
     holesky: net(process.env.HOLESKY_RPC_URL || "https://ethereum-holesky-rpc.publicnode.com", 17000),
     bsc: net(process.env.BSC_RPC_URL || "https://bsc-dataseed.binance.org", 56),
     bscTestnet: net(process.env.BSCTEST_RPC_URL || "https://data-seed-prebsc-1-s1.bnbchain.org:8545", 97),
+    xlayer: net(process.env.XLAYER_RPC_URL || "https://rpc.xlayer.tech", 196),
     polygon: net(process.env.POLYGON_RPC_URL || "https://polygon-bor-rpc.publicnode.com", 137),
     base: net(process.env.BASE_RPC_URL || "https://mainnet.base.org", 8453),
     arbitrum: net(process.env.ARB_RPC_URL || "https://arb1.arbitrum.io/rpc", 42161),

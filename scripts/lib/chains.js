@@ -132,6 +132,41 @@ const CHAINS = {
       USDT: { address: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", decimals: 6 },
     },
   },
+
+  /* --------------------------- X Layer（OKX）--------------------------- */
+  xlayer: {
+    chainId: 196,
+    label: "X Layer（OKX）",
+    native: "OKB",
+    wrappedSymbol: "WOKB",
+    dex: "Uniswap V3",
+    // 🔴 dexType = "v3" —— 本链**没有 V2 部署**，create-pool.js / trade.js 这类 V2 脚本不适用。
+    //    （以下 V2 路由地址在 X Layer 上均无合约，2026-09-17 已探针确认：
+    //      UniswapV2 Router02 老地址/新地址、PancakeSwap V2 Router02 —— 全部 "无合约代码"）
+    dexType: "v3",
+    rpc: "https://rpc.xlayer.tech",
+    explorer: "https://web3.okx.com/explorer/xlayer",
+    router: null,
+    factory: null,
+    wrapped: "0xe538905cf8410324e03A5A23C1c177a474D59b2b", // WOKB（已验：symbol=WOKB，18 位）
+    // V3 手续费不是固定值，而是按费率档（500 = 0.05% / 3000 = 0.30% / 10000 = 1%）
+    feeNumerator: null,
+    feeDenominator: null,
+    v3: {
+      factory: "0x4B2ab38DBF28D31D467aA8993f6c2585981D6804",
+      swapRouter02: "0x4f0c28f5926afda16bf2506d5d9e57ea190f9bca",
+      quoterV2: "0xd1b797d92d87b688193a2b976efc8d577d204343",
+      positionManager: "0x315e413A11AB0df498eF83873012430ca36638Ae",
+      universalRouter: "0xda00ae15d3a71466517129255255db7c0c0956d3", // v2.1
+      // 常用费率档（建池时要显式选一个）
+      feeTiers: { "0.05%": 500, "0.30%": 3000, "1%": 10000 },
+      tickSpacing: { 500: 10, 3000: 60, 10000: 200 },
+    },
+    stables: {
+      USDT: { address: "0x1E4a5963aBFD975d8c9021ce480b42188849D41d", decimals: 6 },
+      USDC: { address: "0x74b7F16337b8972027F6196A17a631aC6dE26d22", decimals: 6 },
+    },
+  },
 };
 
 const KNOWN = Object.keys(CHAINS).join(" / ");

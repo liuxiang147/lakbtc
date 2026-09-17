@@ -71,6 +71,14 @@ async function main() {
   const [deployer] = await ethers.getSigners();
 
   const cfg = getChain(network.name);
+  // 🔴 X Layer 这类链只有 Uniswap V3，本脚本的 V2 路径在上面无合约可用 —— 提前拒绝，
+  //    而不是让 router.factory() 抛一句看不出所以然的 "could not decode result data"
+  if (cfg.dexType === "v3") {
+    throw new Error(
+      `${cfg.label} 上只有 ${cfg.dex}，没有 V2 部署，本脚本（V2 路径）不适用。` +
+        `请改用 scripts/create-pool-v3.js --network ${network.name}`
+    );
+  }
   const routerAddress = process.env.ROUTER || cfg.router;
   const factoryAddress = process.env.FACTORY || cfg.factory;
   const wrappedAddress = process.env.WRAPPED || cfg.wrapped;
