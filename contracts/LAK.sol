@@ -45,6 +45,13 @@ contract LAK is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessControl,
     uint256 public constant MAX_FEE_BPS = 500; // 5%
     uint256 public constant MAX_BURN_BPS = 500; // 5%
     uint256 public constant INDEX_SCALE = 1e18; // 行情指数基准 1.0
+    /// @notice 景气指数上限：基准的 10 倍（基准 100 → 上限 1000）。
+    ///         缺了它，`setIndustryIndex` 可写入天文数字，令 currentBurnBps() 内的乘法溢出。
+    uint256 public constant MAX_INDUSTRY_INDEX = 10 * INDEX_SCALE;
+    /// @notice 单侧偏离度上限（10000%）。纯防御性封顶：正常指数下偏离最多 90000 bps，永远触不到。
+    uint256 public constant MAX_DEV_BPS = 100 * BPS;
+    /// @notice 销毁灵敏度上限。与 MAX_DEV_BPS 相乘后仍远小于 2^256，从根本上消除溢出可能。
+    uint256 public constant MAX_BURN_SENSITIVITY = BPS;
 
     /* --------------------------------- 手续费 --------------------------------- */
 
@@ -101,6 +108,7 @@ contract LAK is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessControl,
     error ArrayLengthMismatch(uint256 recipients, uint256 amounts);
     error RescueNotAllowed();
     error InvalidIndex(uint256 value);
+    error SensitivityTooHigh(uint256 sensitivity, uint256 maxSensitivity);
 
     /* -------------------------------- 构造函数 -------------------------------- */
 
@@ -199,7 +207,12 @@ contract LAK is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessControl,
         external
         onlyRole(ORACLE_ROLE)
     {
-        if (newEntertainmentIndex == 0 || newMusicIndex == 0) revert InvalidIndex(0);
+        // 🔴 上限校验（CONTRACT-REVIEW 6.3）：指数不设上限时，(index − target) × BPS
+        //    及后续乘法可被推到溢出，导致**所有符合计费条件的转账永久回滚**。
+        if (newEntertainmentIndex == 0 || newEntertainmentIndex > MAX_INDUSTRY_INDEX) {
+            revert InvalidIndex(newEntertainmentIndex);
+        }
+        if (newMusicIndex == 0 || newMusicIndex > MAX_INDUSTRY_INDEX) revert InvalidIndex(newMusicIndex);
         entertainmentIndex = newEntertainmentIndex;
         musicIndex = newMusicIndex;
         emit IndustryIndexUpdated(newEntertainmentIndex, newMusicIndex, msg.sender);
@@ -216,6 +229,10 @@ contract LAK is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessControl,
         if (newMaxBurnBps > MAX_BURN_BPS) revert BurnTooHigh(newMaxBurnBps, MAX_BURN_BPS);
         if (newBaseBurnBps > newMaxBurnBps) revert BurnTooHigh(newBaseBurnBps, newMaxBurnBps);
         if (newMusicWeightBps > BPS) revert WeightTooHigh(newMusicWeightBps);
+        // 🔴 上限校验（CONTRACT-REVIEW 6.3）：原实现对 burnSensitivity 完全无约束
+        if (newBurnSensitivity > MAX_BURN_SENSITIVITY) {
+            revert SensitivityTooHigh(newBurnSensitivity, MAX_BURN_SENSITIVITY);
+        }
 
         baseBurnBps = newBaseBurnBps;
         burnSensitivity = newBurnSensitivity;
@@ -233,8 +250,16 @@ contract LAK is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, AccessControl,
             entertainmentIndex > indexTarget ? ((entertainmentIndex - indexTarget) * BPS) / indexTarget : 0;
         uint256 devMusic = musicIndex > indexTarget ? ((musicIndex - indexTarget) * BPS) / indexTarget : 0;
 
+        // 防御性封顶：即使上面的写入校验被绕过（例如未来新增写入路径），后续乘法也不可能溢出。
+        // 与合约其他位置一致 —— 上限在链上强制，而不是靠"预期不会被设成那样"。
+        if (devEntertainment > MAX_DEV_BPS) devEntertainment = MAX_DEV_BPS;
+        if (devMusic > MAX_DEV_BPS) devMusic = MAX_DEV_BPS;
+
         uint256 weightedDev = (devEntertainment * (BPS - musicWeightBps) + devMusic * musicWeightBps) / BPS;
-        uint256 total = baseBurnBps + (weightedDev * burnSensitivity) / BPS;
+        if (weightedDev > MAX_DEV_BPS) weightedDev = MAX_DEV_BPS;
+
+        uint256 sensitivity = burnSensitivity > MAX_BURN_SENSITIVITY ? MAX_BURN_SENSITIVITY : burnSensitivity;
+        uint256 total = baseBurnBps + (weightedDev * sensitivity) / BPS;
 
         return total > maxBurnBps ? maxBurnBps : total;
     }

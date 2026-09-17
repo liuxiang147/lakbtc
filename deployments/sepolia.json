@@ -14,5 +14,6 @@
   "txHash": "0x1519cd8c883fa425d4fd7083354ba5758ee69cd962953a6b1ed2746472e4a4c0",
   "deployedAt": "2026-09-16T00:00:00.000Z",
   "note": "重新部署版本：部署时未带时间锁；角色交接需由 scripts/handover-roles.js 补做",
+  "sourceNote": "⚠️ 2026-09-17 起 contracts/LAK.sol 已合入 CONTRACT-REVIEW 6.3 的参数上限修复（MAX_INDUSTRY_INDEX / MAX_BURN_SENSITIVITY + currentBurnBps 计算侧防御性封顶）。本地址部署于修复之前，其链上字节码与当前仓库源码**不再逐位一致**；Etherscan 上的源码验证只代表该地址自身，第 2 节所述「字节码↔仓库源码一致」仅对修复前的提交成立。下次部署（含主网）必须重新编译、重新验证并重新核验一致性。",
   "superseded": "0x3856238452d751979C7892B6e9fd51419C52Dcd6"
 }

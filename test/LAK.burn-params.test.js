@@ -3,22 +3,30 @@
  *
  * 目的：把 `CONTRACT-REVIEW.md` 第 6.3 / 6.4 节的推演变成**可复现的实证**。
  *
- * 背景：`setIndustryIndex` 与 `setBurnPolicy` 对 `entertainmentIndex` / `musicIndex` /
- *      `burnSensitivity` **没有上限校验**（只校验了 `maxBurnBps` / `baseBurnBps` / `musicWeightBps`）。
- *      由于 `currentBurnBps()` 会在**符合计费条件的每一笔转账**中被调用，一旦其内部算术溢出，
- *      这些转账将全部 revert —— 链上等价于一次 `unpause` 无法恢复的冻结。
+ * ── 历史背景与本次修复 ──────────────────────────────────────────────
+ * 修复前：`setIndustryIndex` 与 `setBurnPolicy` 对 `entertainmentIndex` / `musicIndex` /
+ *        `burnSensitivity` **没有上限校验**（只校验了 `maxBurnBps` / `baseBurnBps` / `musicWeightBps`）。
+ *        而 `currentBurnBps()` 会在**符合计费条件的每一笔转账**中被调用，
+ *        一旦其内部算术溢出，这些转账将全部 revert —— 链上等价于一次 `unpause` 无法恢复的冻结。
+ *
+ * 修复后（本文件当前断言的行为，双保险）：
+ *        ① 写入时拒绝：`MAX_INDUSTRY_INDEX`（≤ 基准 10 倍）、`MAX_BURN_SENSITIVITY`（≤ BPS）
+ *        ② 计算时封顶：`currentBurnBps()` 对 `dev*` 与 `weightedDev` 做防御性上限
+ *        ⇒ 溢出在**入口就进不来**，即便绕过入口**也计算不出来**
  *
  * ⚠️ 关键前提：构造函数会执行 `isFeeExempt[admin] = true` 与 `isFeeExempt[address(this)] = true`，
  *    因此**部署账户的一切转账都不走计费分支、不产生销毁与手续费**。
  *    测试计费逻辑时必须使用**双方均未豁免**的地址，否则会被短路而测不到。
- *
- * 本测试**不修改合约源码**，只记录当前实现的实际行为，
- * 供主网版本决定是否补加上限校验时作为回归基线。
  */
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
 const E = ethers.parseUnits;
+const BPS = 10_000n;
+const INDEX_SCALE = E("1", 18);
+const MAX_INDUSTRY_INDEX = 10n * INDEX_SCALE;
+const MAX_DEV_BPS = 100n * BPS;
+const MAX_BURN_SENSITIVITY = BPS;
 
 describe("LAK · 行情销毁参数边界", function () {
   let lak, admin, alice, bob;
@@ -47,48 +55,74 @@ describe("LAK · 行情销毁参数边界", function () {
     expect(rate).to.be.lte(500n); // 常量上限生效
   });
 
-  /* --------------------- 🔴 6.3：参数无上限 → 算术溢出 --------------------- */
-
-  it("🔴 极端指数 + 极端敏感度 → currentBurnBps 算术溢出并回滚", async function () {
-    await lak.setBurnPolicy(0, 10n ** 40n, 500, 5000, true); // burnSensitivity 无上限约束
-    await lak.setIndustryIndex(2n ** 200n, 2n ** 200n);      // 指数同样无上限
-
-    // 内部 (weightedDev * burnSensitivity) 超过 2^256 → Solidity 0.8 溢出检查回滚
-    await expect(lak.currentBurnBps()).to.be.reverted;
+  it("三个新增常量取值符合预期", async function () {
+    expect(await lak.MAX_INDUSTRY_INDEX()).to.equal(MAX_INDUSTRY_INDEX);
+    expect(await lak.MAX_DEV_BPS()).to.equal(MAX_DEV_BPS);
+    expect(await lak.MAX_BURN_SENSITIVITY()).to.equal(MAX_BURN_SENSITIVITY);
   });
 
-  it("🔴 溢出后果：符合计费条件的普通转账也会一并回滚", async function () {
-    await lak.setBurnPolicy(0, 10n ** 40n, 500, 5000, true);
-    await lak.setIndustryIndex(2n ** 200n, 2n ** 200n);
+  /* ---------------- 🔴 6.3 修复：极端参数在写入时即被拒绝 ---------------- */
 
-    // alice → bob：双方均未豁免 → 走计费分支 → 调用 currentBurnBps → 溢出 → 回滚
-    await expect(lak.connect(alice).transfer(bob.address, E("1", 18))).to.be.reverted;
+  it("🔴 天文数字指数被拒（修复前会被接受，随后导致溢出）", async function () {
+    await expect(lak.setIndustryIndex(2n ** 200n, E("1", 18))).to.be.revertedWithCustomError(
+      lak,
+      "InvalidIndex"
+    );
+    await expect(lak.setIndustryIndex(E("1", 18), 2n ** 200n)).to.be.revertedWithCustomError(
+      lak,
+      "InvalidIndex"
+    );
+  });
 
-    // pause / unpause 无法解救（问题在计算本身，不在暂停状态）
-    await lak.pause();
-    await lak.unpause();
-    await expect(lak.connect(alice).transfer(bob.address, E("1", 18))).to.be.reverted;
+  it("🔴 超大 burnSensitivity 被拒（修复前会被接受）", async function () {
+    await expect(lak.setBurnPolicy(0, 10n ** 40n, 500, 5000, true)).to.be.revertedWithCustomError(
+      lak,
+      "SensitivityTooHigh"
+    );
+    await expect(lak.setBurnPolicy(0, 10n ** 60n, 500, 5000, true)).to.be.revertedWithCustomError(
+      lak,
+      "SensitivityTooHigh"
+    );
+  });
 
-    // 恢复方式：治理方把参数调回合理区间
-    await lak.setIndustryIndex(E("1", 18), E("1", 18));
-    await lak.setBurnPolicy(0, 0, 500, 5000, false);
+  it("限值边界：恰好等于上限放行，多一个单位即拒绝", async function () {
+    await expect(lak.setIndustryIndex(MAX_INDUSTRY_INDEX, MAX_INDUSTRY_INDEX)).to.not.be.reverted;
+    await expect(
+      lak.setIndustryIndex(MAX_INDUSTRY_INDEX + 1n, E("1", 18))
+    ).to.be.revertedWithCustomError(lak, "InvalidIndex");
+
+    await expect(lak.setBurnPolicy(0, MAX_BURN_SENSITIVITY, 500, 5000, true)).to.not.be.reverted;
+    await expect(
+      lak.setBurnPolicy(0, MAX_BURN_SENSITIVITY + 1n, 500, 5000, true)
+    ).to.be.revertedWithCustomError(lak, "SensitivityTooHigh");
+  });
+
+  it("🔴 修复后：把每个参数都推到允许的最大值，currentBurnBps 不溢出、转账始终可用", async function () {
+    await lak.setBurnPolicy(500, MAX_BURN_SENSITIVITY, 500, BPS, true); // 全拉满
+    await lak.setIndustryIndex(MAX_INDUSTRY_INDEX, MAX_INDUSTRY_INDEX);
+
+    const rate = await lak.currentBurnBps();
+    expect(rate).to.be.lte(500n); // 既没回滚，也被 maxBurnBps 封顶
+
+    // alice → bob：双方均未豁免 → 走计费分支 → 修复前这里会 revert
     await expect(lak.connect(alice).transfer(bob.address, E("1", 18))).to.not.be.reverted;
   });
 
   /* --------------------------- 参数校验覆盖面 --------------------------- */
 
-  it("指数仅校验非零，零值被拒", async function () {
+  it("指数校验非零与上限，零值被拒", async function () {
     await expect(lak.setIndustryIndex(0, E("1", 18))).to.be.revertedWithCustomError(lak, "InvalidIndex");
     await expect(lak.setIndustryIndex(E("1", 18), 0)).to.be.revertedWithCustomError(lak, "InvalidIndex");
   });
 
-  it("setBurnPolicy 校验三项，但 burnSensitivity 不受任何限制", async function () {
+  it("setBurnPolicy 四项校验均生效", async function () {
     await expect(lak.setBurnPolicy(0, 0, 501, 5000, true)).to.be.revertedWithCustomError(lak, "BurnTooHigh");
     await expect(lak.setBurnPolicy(501, 0, 500, 5000, true)).to.be.revertedWithCustomError(lak, "BurnTooHigh");
     await expect(lak.setBurnPolicy(0, 0, 500, 10001, true)).to.be.revertedWithCustomError(lak, "WeightTooHigh");
-
-    // 这正是 6.3 的成因：任意大的敏感度都会被接受
-    await expect(lak.setBurnPolicy(0, 10n ** 60n, 500, 5000, true)).to.not.be.reverted;
+    await expect(lak.setBurnPolicy(0, 10n ** 60n, 500, 5000, true)).to.be.revertedWithCustomError(
+      lak,
+      "SensitivityTooHigh"
+    );
   });
 
   /* ------------------------ 6.4：豁免同时免除销毁 ------------------------ */

@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td>源码来源</td>
-<td>链上已验证源码，<strong>经字节码比对确认与仓库源码一致</strong>（见第 2 节）</td>
+<td>链上已验证源码，<strong>经字节码比对确认与仓库源码一致</strong>（见第 2 节）—— ⚠️ <strong>该一致性现仅对 2026-09-17 修复前的提交成立</strong></td>
 </tr>
 <tr>
 <td>审查方式</td>
@@ -66,13 +66,18 @@
 </tr>
 <tr>
 <td>报告日期</td>
-<td>2026-09-16</td>
+<td>2026-09-16（2026-09-17 更新：6.3 修复落地，见 6.3 节）</td>
 </tr>
 <tr>
 <td>配套文件</td>
 <td><code>AUDIT-SELF-CHECK.md</code>（工具驱动的自查）、<code>ISSUANCE-STRUCTURE.md</code>（治理事实）、<code>WHITEPAPER.md</code>（对外口径）</td>
 </tr>
 </tbody></table></div>
+<blockquote>
+<p>⚠️ <strong>源码修订影响（2026-09-17）</strong>：6.3 的修复已合入仓库源码，但<strong>尚未部署</strong>。
+Sepolia 上的 <code>0xb25E69…DBF6</code> 仍是修复前的字节码，<strong>与当前仓库源码不再逐位一致</strong>。
+第 2 节的一致性核验结论<strong>只对修复前的提交成立</strong>；下一次部署（含主网）必须重新核验。</p>
+</blockquote>
 <hr>
 <h2 id="1-结论摘要">1. 结论摘要</h2>
 <div class="table-wrap"><table>
@@ -100,11 +105,11 @@
 </tr>
 <tr>
 <td>链上约束</td>
-<td>硬顶 / 费率上限 / 销毁率上限为<strong>常量</strong>，超限交易直接回滚</td>
+<td>硬顶 / 费率上限 / 销毁率上限 / <strong>指数与灵敏度上限</strong>均为<strong>常量</strong>，超限交易直接回滚</td>
 </tr>
 <tr>
 <td>本次新发现</td>
-<td><strong>1 项值得注意的风险点</strong>（见 6.3：治理参数可导致转账全局回滚），此前自查报告未覆盖</td>
+<td><strong>1 项值得注意的风险点</strong>（见 6.3：治理参数可导致转账全局回滚），此前自查报告未覆盖 —— <strong>已于 2026-09-17 在仓库源码修复，待下次部署生效</strong></td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -437,7 +442,22 @@ super._update(from, to, value - burnAmount - feeAmount);
 若对外以 <code>totalBurned</code> 作为&quot;通缩证据&quot;，口径会偏低。</p>
 <p><strong>建议</strong>：对外表述改为「协议销毁量」，或在前端同时展示 <code>MAX_SUPPLY − totalSupply()</code> 作为总销毁量。
 （属<strong>语义/展示问题</strong>，非安全缺陷。）</p>
-<h3 id="6-3-治理参数可导致转账全局回滚-本次新发现">6.3 ⚠️ 治理参数可导致转账全局回滚（<strong>本次新发现</strong>）</h3>
+<h3 id="6-3-治理参数可导致转账全局回滚-本次新发现-已在源码修复">6.3 ✅ 治理参数可导致转账全局回滚（<strong>本次新发现 · 已在源码修复</strong>）</h3>
+<blockquote>
+<p><strong>修复已落地（2026-09-17，仓库源码；尚未部署）</strong></p>
+<ul>
+<li><strong>指数上限</strong>：新增常量 <code>MAX_INDUSTRY_INDEX = 10 × INDEX_SCALE</code>（基准 100 → 上限 1000），
+<code>setIndustryIndex</code> 两个参数均校验</li>
+<li><strong>灵敏度上限</strong>：新增常量 <code>MAX_BURN_SENSITIVITY = BPS</code>，<code>setBurnPolicy</code> 超限 revert <code>SensitivityTooHigh</code></li>
+<li><strong>计算侧防御</strong>：<code>currentBurnBps()</code> 对 <code>devEntertainment</code> / <code>devMusic</code> / <code>weightedDev</code> 按 <code>MAX_DEV_BPS</code> 封顶
+—— 即使将来新增写入路径绕过入口校验，也不可能溢出</li>
+<li>上限以<strong>链上常量</strong>强制，与合约既有风格一致（硬顶 / 费率上限 / 销毁率上限同为常量）</li>
+<li>回归测试 <code>test/LAK.burn-params.test.js</code> 已从「记录缺陷行为」改为「断言拒绝」，并新增
+「把每个参数都推到允许的最大值后 <code>currentBurnBps</code> 不溢出、转账始终可用」一例</li>
+<li>全量 <strong>54 项测试通过</strong>（本文件 12 项）；合约体积 14,428 / 24,576 字节（58.7%）</li>
+</ul>
+<p>以下为<strong>修复前</strong>的原始记录，保留以便对照。</p>
+</blockquote>
 <p><code>currentBurnBps()</code>（<code>:229</code>）在三处做了算术，其中两处<strong>没有上限约束</strong>：</p>
 <pre><code class="language-solidity">uint256 devEntertainment = entertainmentIndex &gt; indexTarget ? ((entertainmentIndex - indexTarget) * BPS) / indexTarget : 0;
 uint256 weightedDev = (devEntertainment * (BPS - musicWeightBps) + devMusic * musicWeightBps) / BPS;
@@ -624,8 +644,8 @@ uint256 total = baseBurnBps + (weightedDev * burnSensitivity) / BPS;   // ← bu
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>中</strong></td>
-<td>主网版本为 <code>entertainmentIndex</code> / <code>musicIndex</code> / <code>burnSensitivity</code> 增加上限校验，或加入参数试算</td>
+<td>✅ 已完成</td>
+<td>为 <code>entertainmentIndex</code> / <code>musicIndex</code> / <code>burnSensitivity</code> 增加上限校验（<code>MAX_INDUSTRY_INDEX</code> / <code>MAX_BURN_SENSITIVITY</code>）+ <code>currentBurnBps</code> 计算侧防御性封顶</td>
 <td>6.3</td>
 </tr>
 <tr>
@@ -650,13 +670,16 @@ uint256 total = baseBurnBps + (weightedDev * burnSensitivity) / BPS;   // ← bu
 </tr>
 <tr>
 <td>✅ 已完成</td>
-<td>字节码与仓库源码一致性核验</td>
+<td>字节码与仓库源码一致性核验（⚠️ <strong>仅对 2026-09-17 修复前的提交成立</strong>，见文首提示）</td>
 <td>第 2 节</td>
 </tr>
 </tbody></table></div>
 <blockquote>
 <p>⚠️ 上述建议中，<strong>凡涉及源码改动的，均须重新编译、重新部署、重新验证并重做多签交接</strong>（合约不可升级）。
 建议与第三方审计的发现合并处理，一次性进入主网版本。</p>
+<p>🔴 <strong>本条现已触发</strong>：6.3 的修复已于 2026-09-17 改动源码，因此<strong>必须</strong>走完
+重新编译 → 重新部署 → 重新验证 → 重做多签交接。当前 Sepolia 部署仍是修复前版本、
+与仓库源码不一致；下一次部署应把本修复与第三方审计的发现<strong>合并为同一个版本</strong>，避免改两次。</p>
 </blockquote>
 <hr>
 <h2 id="9-免责声明">9. 免责声明</h2>
