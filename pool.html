@@ -21,6 +21,14 @@
   #swap-card .swap-line small { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--dim); }
   #swap-card .swap-line > b { color: var(--text); font-weight: 700; }
   #swap-card .wallet-pick { padding: 3px 10px; font-size: 12px; }
+
+  /* 分子结构图例（配色刻意避开绿 / 品红 —— 那两个在本项目里是涨跌语义色） */
+  #flow-card .flow-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+  #flow-card .flow-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+  #flow-card .flow-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  #flow-card .flow-dot.lak { background: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+  #flow-card .flow-dot.weth { background: #a855f7; box-shadow: 0 0 10px rgba(168, 85, 247, 0.8); }
+  #flow-card canvas { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -148,6 +156,19 @@
     </div>
   </section>
 
+  <!-- 流动性分子结构 -->
+  <section class="card section" id="flow-card">
+    <div class="card-head">
+      <div class="card-title">流动性分子结构 <small id="flow-unit">加载中…</small></div>
+      <div class="flow-legend">
+        <span><i class="flow-dot lak"></i>LAK</span>
+        <span><i class="flow-dot weth"></i>WETH</span>
+      </div>
+    </div>
+    <div class="chart-box" style="height:340px"><canvas id="flow-canvas"></canvas></div>
+    <div id="flow-msg" class="hint" style="margin-top:10px">加载中…</div>
+  </section>
+
   <!-- K 线主图 -->
   <section class="card section">
     <div class="card-head">
@@ -207,6 +228,7 @@
 </main>
 
 <script type="module" src="assets/js/swap.js?v=1"></script>
-<script type="module" src="assets/js/pool.js?v=11"></script>
+<script type="module" src="assets/js/pool-flow.js?v=2"></script>
+<script type="module" src="assets/js/pool.js?v=12"></script>
 </body>
 </html>

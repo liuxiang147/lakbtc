@@ -324,6 +324,12 @@ async function load({ silent } = {}) {
         $('status-slot').innerHTML = `<span class="pill flat">${CFG.chainName} · 链上只读</span>`;
         renderKpis();
         renderPoolInfo();
+        // 通知可视化层（pool-flow.js）：链上实时储备已更新。
+        // ⚠️ 用它而不是让可视化自己去拉一次 RPC —— 同一个页面上两个数字必须来自同一次读取，
+        //    否则「池内储备」与「分子结构」会对不上，而访客只会觉得页面在骗人。
+        document.dispatchEvent(
+          new CustomEvent('lak:pool', { detail: { reserves: live.reserves, price: live.price } })
+        );
       })
       .catch(() => {
         /* 实时读取失败不致命：页面继续使用导出快照 */
