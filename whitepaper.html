@@ -491,46 +491,50 @@
 </tr>
 <tr>
 <td><strong>折让比例</strong></td>
-<td>由各生态商户自行设定并公示；当前生态建议标准为 USD 标价的 50%</td>
+<td>由各生态商户自行设定并公示，表现为<strong>对 USD 标价的百分比减免</strong>（生态建议标准为标价的 50%，商户可自行调整或不采用）。生态不要求商户之间保持一致，<strong>不承诺任何固定的折让比例</strong></td>
 </tr>
 <tr>
-<td><strong>二级市场参考</strong></td>
-<td>需要市场化换算时，按结算时刻链上预言机读取的市场参考价折算（合约已具备 <code>ORACLE_ROLE</code> 与行业指数上报能力）</td>
+<td><strong>LAK 数量如何确定</strong></td>
+<td><strong>按结算时刻链上预言机读取的市场参考价折算</strong>（合约已具备 <code>ORACLE_ROLE</code> 与行业指数上报能力）。折算所得数量<strong>随市价变动</strong>；白皮书<strong>不给出、也不承诺任何固定的 LAK 数量或兑换比率</strong></td>
 </tr>
 <tr>
 <td><strong>法币入金</strong></td>
 <td>以 USD 计价；法币通道须在取得所在地支付 / 货币服务相关牌照后方可开放</td>
 </tr>
 </tbody></table></div>
-<p><strong>结算示例</strong>（按生态建议折让标准）</p>
+<p><strong>折算方式（演示计算逻辑，不含任何固定数量）</strong></p>
+<p>设商户设定的折让为 <strong>D%</strong>、商品 USD 标价为 <strong>P</strong>、结算时刻链上预言机读取的市场参考价为 <strong>R</strong>（USD / LAK）：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>场景</th>
-<th>USD 标价</th>
-<th>LAK 结算</th>
-<th>链上处理</th>
+<th>步骤</th>
+<th>计算</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>音乐节门票</td>
-<td>100 USD</td>
-<td>50 LAK</td>
-<td>购票即结算，二级转售版税自动回流</td>
+<td>① 用户应付对价</td>
+<td><code>P × (1 − D%)</code></td>
+<td>仍以 <strong>USD</strong> 计量</td>
 </tr>
 <tr>
-<td>Club 卡座消费</td>
-<td>500 USD</td>
-<td>250 LAK</td>
-<td>即时到账，场地方与艺人按预设份额自动分成</td>
+<td>② 折算为 LAK 数量</td>
+<td><code>P × (1 − D%) ÷ R</code></td>
+<td><strong>数量完全由 R 决定</strong>，随市价浮动</td>
 </tr>
 <tr>
-<td>粉丝小额打赏</td>
-<td>10 USD</td>
-<td>5 LAK</td>
-<td>Permit 一次签名完成，零手续费</td>
+<td>③ 结算</td>
+<td>以该 LAK 数量支付</td>
+<td>链上完成分成与凭证留存</td>
 </tr>
 </tbody></table></div>
+<blockquote>
+<p><strong>示例（仅为计算方式演示，其中的参考价是假想值）</strong></p>
+<p>标价 P = 100 USD、折让 D = 50%、结算时刻市场参考价 R = 0.05 USD/LAK
+⇒ 应付对价 = 50 USD ⇒ LAK 数量 = 50 ÷ 0.05 = <strong>1,000 LAK</strong></p>
+<p>上例中的 1,000 LAK <strong>完全取决于假想值 R</strong>：若 R 为 0.01 USD/LAK，同一单需支付 <strong>5,000 LAK</strong>。
+该数字<strong>不代表任何实际结算比例，也不构成任何价格或数量承诺</strong>；实际支付数量以结算时刻的预言机读数为准。</p>
+</blockquote>
 <blockquote>
 <p><strong>结算原则与限定</strong></p>
 <ol>
