@@ -94,6 +94,24 @@ const ROUTER_ABI = [
   "function swapExactTokensForETH(uint256 amountIn, uint256 amountOutMin, address[] path, address to, uint256 deadline) returns (uint256[] amounts)",
 ];
 
+/* ------------------------- gas 定价（可选覆盖） ------------------------- */
+
+/**
+ * ⚠️ 为什么需要这个开关：
+ *    ethers 默认按 `maxFeePerGas = 2 × baseFee` 预留缓冲，而本项目钱包长期只有
+ *    0.0003 ETH 上下 —— 按缓冲算会直接报
+ *    `insufficient funds for intrinsic transaction cost`（实测**只差 0.0000015 ETH**），
+ *    可实际按当前 gasPrice 明明够。
+ *    设 GAS_PRICE_GWEI 即改发**传统（legacy）交易**：用固定 gasPrice 结算，不再预留双倍缓冲。
+ *
+ * 用法：$env:GAS_PRICE_GWEI="1.6"    ← 要略高于当时的 baseFee，否则节点会拒收
+ */
+function gasOverrides() {
+  const gwei = Number(process.env.GAS_PRICE_GWEI || 0);
+  if (!(gwei > 0)) return {};
+  return { gasPrice: ethers.parseUnits(String(gwei), "gwei") };
+}
+
 /* ------------------------------- 参数解析 ------------------------------- */
 
 function parseArgs(argv) {
@@ -339,7 +357,10 @@ async function main() {
       );
     }
     line("发送交易：swapExactETHForTokens ...");
-    tx = await router.swapExactETHForTokens(minOut, [WETH, TOKEN], account, deadline, { value: amountIn });
+    tx = await router.swapExactETHForTokens(minOut, [WETH, TOKEN], account, deadline, {
+      ...gasOverrides(),
+      value: amountIn,
+    });
   } else {
     if (s.lakBal < amountIn) {
       throw new Error(`LAK 不足：需要 ${fmtLak(amountIn)}，钱包只有 ${fmtLak(s.lakBal)}`);
@@ -347,13 +368,13 @@ async function main() {
     if (s.allowance < amountIn) {
       line("授权额度不足，先 approve ...");
       const tokenAsWallet = new ethers.Contract(TOKEN, TOKEN_ABI, wallet);
-      const ap = await tokenAsWallet.approve(ROUTER, ethers.MaxUint256);
+      const ap = await tokenAsWallet.approve(ROUTER, ethers.MaxUint256, gasOverrides());
       line(`  approve 已提交 ${ap.hash}`);
       await ap.wait();
       line("  approve 已确认");
     }
     line("发送交易：swapExactTokensForETH ...");
-    tx = await router.swapExactTokensForETH(amountIn, minOut, [TOKEN, WETH], account, deadline);
+    tx = await router.swapExactTokensForETH(amountIn, minOut, [TOKEN, WETH], account, deadline, gasOverrides());
   }
 
   line(`  已提交 ${tx.hash}`);
