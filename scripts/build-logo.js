@@ -100,12 +100,23 @@ const CONFIG = {
   hexOpacity: 0.55,
 
   topText: "LAK",
-  bottomText: "LAKBTC.COM",
-  fontStack: "Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif",
+  /**
+   * 环字字体：往"古老"走。
+   * Trajan / Cinzel 是罗马碑刻体（最贴合古币），但都不随系统预装 ——
+   * 故后面接一串**古典衬线**做退路，最后落到通用 serif，任何环境都不会掉字。
+   * ⚠️ 环字仍依赖系统字体渲染。若要彻底摆脱字体依赖，需把字形转成矢量路径。
+   */
+  fontStack:
+    "'Trajan Pro', Cinzel, Garamond, 'Baskerville Old Face', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', Georgia, serif",
 
-  topPairs: 5,
-  topFromDeg: -170,
-  topToDeg: -10,
+  /** 环字绕满一圈：LAK 与太极交替，共 2×ringPairs 个。取 10 → 正上、正下各落一个 LAK，左右对称 */
+  ringPairs: 10,
+  ringStartDeg: -90, // 第 0 个（LAK）落在正上方
+  /** 碑刻大写字母的间距要松，紧了就不"古" */
+  letterSpacing: 1.6,
+
+  /** 环字"刻进金属"的暗部（光从左上来，故阴影压在左上角） */
+  inciseColor: "#3a2a06",
 
   gridSpacing: 26,
   gridAngles: [0, 60, 120],
@@ -144,10 +155,15 @@ function yinYang(cx, cy, r) {
     </g>`;
 }
 
-/** 环字：实色 + 描边。paint-order 让描边画在填充之下，字不会被描边吃掉 */
+/**
+ * 环字：实色 + 描边 + 刻痕暗影。
+ * - paint-order="stroke" 让描边画在填充**之下**，字才不会被描边吃掉
+ * - 再叠一层偏左上的暗影（filter=incise），做出"字是刻进金属里"的古币观感
+ * - letter-spacing 要放宽：碑刻大写字母挤在一起就不"古"了
+ */
 function label(ch, r, deg, size, weight = "700") {
   const [x, y] = pt(r, deg);
-  return `    <text x="${n(x)}" y="${n(y)}" transform="rotate(${rotAt(deg)} ${n(x)} ${n(y)})" font-family="${CONFIG.fontStack}" font-size="${size}" font-weight="${weight}" fill="${CONFIG.textFill}" stroke="${CONFIG.textStroke}" stroke-width="${n(size * 0.055)}" paint-order="stroke" text-anchor="middle" dominant-baseline="central">${ch}</text>`;
+  return `    <text x="${n(x)}" y="${n(y)}" transform="rotate(${rotAt(deg)} ${n(x)} ${n(y)})" font-family="${CONFIG.fontStack}" font-size="${size}" font-weight="${weight}" letter-spacing="${CONFIG.letterSpacing}" fill="${CONFIG.textFill}" stroke="${CONFIG.textStroke}" stroke-width="${n(size * 0.055)}" paint-order="stroke" filter="url(#incise)" text-anchor="middle" dominant-baseline="central">${ch}</text>`;
 }
 
 /* ============================ defs ============================ */
@@ -185,10 +201,13 @@ const defs = `  <defs>
       <stop offset="100%" stop-color="${CONFIG.goldMid}"/>
     </linearGradient>
 
-    <!-- 眼角膜用暗铜而不是照片，避免旧版那种"贴了张图"的突兀感 -->
-    <radialGradient id="eyeField" cx="46%" cy="38%" r="68%">
-      <stop offset="0%" stop-color="#41300a"/>
-      <stop offset="100%" stop-color="#1a1303"/>
+    <!-- 眼角膜：用「金 → 深金」同一色系，而不是近黑。
+         🔴 关键：整枚徽章都是黄金质感，眼眶若压成黑色就成了"金币上挖了个洞"。
+         靠明暗差（不是靠换色系）把眼睛从三角里托出来。 -->
+    <radialGradient id="eyeField" cx="46%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#d8ae35"/>
+      <stop offset="52%" stop-color="#a37c17"/>
+      <stop offset="100%" stop-color="#6b4f0c"/>
     </radialGradient>
 
     <radialGradient id="iris" cx="50%" cy="42%" r="62%">
@@ -202,6 +221,11 @@ const defs = `  <defs>
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="noise"/>
       <feColorMatrix in="noise" type="saturate" values="0"/>
       <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+    </filter>
+
+    <!-- 环字"刻进金属"的暗部：光从左上来，故阴影压在左上角 -->
+    <filter id="incise" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-0.7" dy="-0.9" stdDeviation="0.35" flood-color="${CONFIG.inciseColor}" flood-opacity="0.72"/>
     </filter>
 
     <clipPath id="fieldClip"><circle cx="${C}" cy="${C}" r="${CONFIG.rField}"/></clipPath>
@@ -260,27 +284,21 @@ const rimTop = `  <circle cx="${C}" cy="${C}" r="${CONFIG.rField}" fill="none" s
   <circle cx="${C}" cy="${C}" r="${CONFIG.rRingInner}" fill="none" stroke="url(#goldRim)" stroke-width="2.5"/>
   <circle cx="${C}" cy="${C}" r="${CONFIG.rDots}" fill="none" stroke="${CONFIG.goldMid}" stroke-width="1" stroke-dasharray="2.4 5.6" stroke-opacity="0.85"/>`;
 
-// ⑤ 环字 + 太极
+// ⑤ 环字 + 太极（绕满一圈；按用户要求去掉底部的域名文字）
 function ring() {
   const out = [];
-  const span = CONFIG.topToDeg - CONFIG.topFromDeg;
-  const slots = CONFIG.topPairs * 2 - 1;
+  // ⚠️ 槽位总数必须是偶数，绕满 360° 之后 LAK / 太极 才能交替闭合
+  const slots = CONFIG.ringPairs * 2;
+  const stepDeg = 360 / slots;
   for (let i = 0; i < slots; i++) {
-    const deg = CONFIG.topFromDeg + (span * (i + 0.5)) / slots;
+    const deg = CONFIG.ringStartDeg + stepDeg * i;
     if (i % 2 === 0) {
-      out.push(label(CONFIG.topText, CONFIG.rText, deg, 26));
+      out.push(label(CONFIG.topText, CONFIG.rText, deg, 25));
     } else {
       const [x, y] = pt(CONFIG.rText, deg);
       out.push(yinYang(x, y, CONFIG.yinRadius));
     }
   }
-
-  const chars = CONFIG.bottomText.split("");
-  const step = 158 / (chars.length - 1);
-  chars.forEach((ch, i) => {
-    const deg = 169 - i * step;
-    out.push(label(ch === "." ? "·" : ch, CONFIG.rText, deg, 19));
-  });
   return out.join("\n");
 }
 
@@ -290,9 +308,12 @@ function center() {
   const inner = `M ${C} 176 L ${C + 56} 260 L ${C - 56} 260 Z`;
   const ex = C;
   const ey = C - 4; // 眼睛中心（与 eyeLens 裁剪路径一致）
-  const hatch = Array.from({ length: 18 }, (_, i) => {
-    const a = (360 / 18) * i;
-    return `<line x1="${n(ex + 19 * Math.cos(rad(a)))}" y1="${n(ey + 19 * Math.sin(rad(a)))}" x2="${n(ex + 46 * Math.cos(rad(a)))}" y2="${n(ey + 46 * Math.sin(rad(a)))}" stroke="${CONFIG.gold}" stroke-opacity="0.32" stroke-width="1"/>`;
+  // 雕刻排线：用**深金**而不是亮金。眼眶已是金色，亮金线在上面等于没画。
+  const hatch = Array.from({ length: 22 }, (_, i) => {
+    const a = (360 / 22) * i;
+    const r0 = 18;
+    const r1 = 48;
+    return `<line x1="${n(ex + r0 * Math.cos(rad(a)))}" y1="${n(ey + r0 * Math.sin(rad(a)))}" x2="${n(ex + r1 * Math.cos(rad(a)))}" y2="${n(ey + r1 * Math.sin(rad(a)))}" stroke="#6b4f0c" stroke-opacity="0.42" stroke-width="1"/>`;
   }).join("\n      ");
 
   return `  <path d="${outer}" fill="none" stroke="url(#gold)" stroke-width="21" stroke-linejoin="round"/>
@@ -301,17 +322,17 @@ function center() {
   <path d="${inner}" fill="url(#goldFace)" stroke="${CONFIG.goldDeep}" stroke-width="1.6" stroke-linejoin="round"/>
 
   <path d="M ${ex - 46} ${ey} Q ${ex} ${ey - 30} ${ex + 46} ${ey} Q ${ex} ${ey + 30} ${ex - 46} ${ey} Z"
-        fill="url(#eyeField)" stroke="${CONFIG.goldDeep}" stroke-width="1.4"/>
+        fill="url(#eyeField)" stroke="#4a3406" stroke-width="1.5"/>
 
   <g clip-path="url(#eyeLens)">
       ${hatch}
   </g>
-  <circle cx="${ex}" cy="${ey}" r="13.5" fill="url(#iris)" stroke="${CONFIG.goldShade}" stroke-width="1"/>
-  <circle cx="${ex}" cy="${ey}" r="5.4" fill="#120d02"/>
+  <circle cx="${ex}" cy="${ey}" r="13.5" fill="url(#iris)" stroke="#4a3406" stroke-width="1.1"/>
+  <circle cx="${ex}" cy="${ey}" r="5.4" fill="#2a1e04"/>
   <circle cx="${n(ex - 4.4)}" cy="${n(ey - 4.4)}" r="2.5" fill="#fff8dd" opacity="0.92"/>
 
-  <path d="M ${ex - 50} ${ey} Q ${ex} ${ey - 36} ${ex + 50} ${ey}" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M ${ex - 50} ${ey} Q ${ex} ${ey + 33} ${ex + 50} ${ey}" fill="none" stroke="${CONFIG.goldMid}" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M ${ex - 50} ${ey} Q ${ex} ${ey - 36} ${ex + 50} ${ey}" fill="none" stroke="#fff4c2" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M ${ex - 50} ${ey} Q ${ex} ${ey + 33} ${ex + 50} ${ey}" fill="none" stroke="${CONFIG.goldMid}" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
 
   <rect x="${C - 72}" y="262" width="144" height="7" rx="2" fill="url(#gold)" stroke="${CONFIG.goldShade}" stroke-width="0.8"/>`;
 }
@@ -319,7 +340,7 @@ function center() {
 /* ============================ 输出 ============================ */
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="LAK Logo">
-  <title>LAK — LAKBTC.com</title>
+  <title>LAK</title>
   <!-- 本文件由 scripts/build-logo.js 生成，请勿手改；改参数后重新运行 -->
 ${defs}
 

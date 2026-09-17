@@ -27,7 +27,7 @@ const NAV = (home, link, homeLabel, linkLabel) => `
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="${home}">
-      <img src="assets/img/lak-logo.svg?v=2" alt="LAK" class="logo" />
+      <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
       <div>
         <strong>LAK</strong>
         <em>LAKBTC.COM · Entertainment / Electronic Music / Club</em>
@@ -72,7 +72,7 @@ function render(mdFile, outFile, meta) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${meta.title}</title>
 <meta name="description" content="${meta.description}" />
-<link rel="icon" href="assets/img/lak-logo.svg?v=2" />
+<link rel="icon" href="assets/img/lak-logo.svg?v=4" />
 <link rel="stylesheet" href="assets/css/style.css?v=3" />
 <link rel="stylesheet" href="assets/css/doc.css?v=2" />
 </head>
@@ -92,7 +92,7 @@ ${html}
   <div class="footer-inner">
     <div>
       <div class="footer-brand">
-        <img src="assets/img/lak-logo.svg?v=2" alt="LAK" class="logo" />
+        <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
         <strong>LAK</strong>
       </div>
       <p style="color:var(--muted);font-size:14.5px;margin:0">${meta.footer}</p>

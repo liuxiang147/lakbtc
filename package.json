@@ -34,6 +34,7 @@
     "index:beatport": "node scripts/collect-beatport.js",
     "index:build": "node scripts/build-index.js",
     "trade": "node scripts/trade.js",
+    "auto": "node scripts/auto-trade.js",
     "fund": "node scripts/fund-wallet.js",
     "solana:mint": "node chains/solana/createMint.mjs"
   },
