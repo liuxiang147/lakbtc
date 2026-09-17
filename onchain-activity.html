@@ -68,8 +68,9 @@
 <hr>
 <h2 id="1-一句话现状">1. 一句话现状</h2>
 <blockquote>
-<p><strong>LAK 的全部 630 万代币自创世以来共发生 17 笔转账，全部可追溯。</strong>
-其中 629 万由国库多签持有，池中约 607 枚，运营账户约 9,393 枚。
+<p><strong>LAK 的全部 630 万代币自创世以来共发生 18 笔转账，全部可追溯。</strong>
+其中 629 万由国库多签持有，池中约 607 枚，运营账户约 9,293 枚，
+另有 100 枚在<strong>项目方自持的 OKX 钱包</strong>（2026-09-17 转入，用于验证 OKX Web3 钱包兼容性）。
 治理侧共 9 笔多签交易，<strong>全部为治理与运营操作，无不透明转账</strong>。</p>
 </blockquote>
 <hr>
@@ -102,9 +103,14 @@
 <td><code>0xa948CE83ca05DdED1A1Ad2027c7C5a3eD3b910C2</code></td>
 <td>LAK/WETH 交易对，LP 凭证由多签持有</td>
 </tr>
+<tr>
+<td>项目方自持 OKX 钱包</td>
+<td><code>0x98130A6370dc26180B7A6D19FC45ef9ece4dbFa9</code></td>
+<td><strong>项目方自有地址（非第三方）</strong>；2026-09-17 起持有 100 LAK，用于验证 OKX Web3 钱包可直接持有本代币</td>
+</tr>
 </tbody></table></div>
 <hr>
-<h2 id="3-代币流转全记录-共-17-笔">3. 代币流转全记录（共 17 笔）</h2>
+<h2 id="3-代币流转全记录-共-18-笔">3. 代币流转全记录（共 18 笔）</h2>
 <p>按区块升序。所有哈希可在 <code>sepolia.etherscan.io</code> 复核。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -253,6 +259,14 @@
 <td>池子卖出</td>
 <td><code>0x5b57e0a9cf4e9be9…</code></td>
 </tr>
+<tr>
+<td>18</td>
+<td>11721313</td>
+<td>100</td>
+<td>运营账户 → OKX 钱包</td>
+<td><strong>转入项目方自持的 OKX 钱包</strong>（验证兼容性，非对外分发）</td>
+<td><code>0xc961734c6ccd8347…</code></td>
+</tr>
 </tbody></table></div>
 <p><strong>结构性观察</strong></p>
 <div class="table-wrap"><table>
@@ -264,7 +278,7 @@
 </thead>
 <tbody><tr>
 <td>去向封闭</td>
-<td>全部代币仅在<strong>三个自有地址</strong>（多签、运营账户、池子）之间流动，<strong>从未转出至任何外部地址</strong></td>
+<td>全部代币仅在<strong>四个自有地址</strong>（多签、运营账户、池子、项目方自持的 OKX 钱包）之间流动，<strong>从未转出至任何第三方地址</strong></td>
 </tr>
 <tr>
 <td>无公众分发</td>
@@ -273,6 +287,10 @@
 <tr>
 <td>无异常转出</td>
 <td>没有从多签直接向外部地址的转账</td>
+</tr>
+<tr>
+<td>第 18 笔说明</td>
+<td>2026-09-17 从运营账户转入<strong>项目方自持的 OKX 钱包</strong> 100 LAK，用于验证「标准 ERC-20 可直接加入 OKX Web3 钱包」。收款地址归项目方所有，<strong>不构成对外分发</strong></td>
 </tr>
 <tr>
 <td>第 3–4 笔为零损耗</td>
@@ -369,12 +387,17 @@
 <tbody><tr>
 <td>国库多签</td>
 <td>6,290,000</td>
-<td>99.84%</td>
+<td>99.8413%</td>
 </tr>
 <tr>
 <td>运营账户</td>
-<td>≈ 9,393.3154</td>
-<td>0.149%</td>
+<td>≈ 9,293.3154</td>
+<td>0.1475%</td>
+</tr>
+<tr>
+<td>项目方自持 OKX 钱包</td>
+<td>100</td>
+<td>0.0016%</td>
 </tr>
 <tr>
 <td>流动性池</td>
@@ -502,7 +525,7 @@
 <p><strong>独立复核路径</strong>（任何第三方均可复现）：</p>
 <ol>
 <li>打开 <code>https://sepolia.etherscan.io/address/0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6</code></li>
-<li>切到 <strong>Token Transfers (ERC-20)</strong> 页签 → 应显示 17 笔</li>
+<li>切到 <strong>Token Transfers (ERC-20)</strong> 页签 → 应显示 18 笔</li>
 <li>打开多签地址 <code>0x61019DaD671064a840666241685E98cd973870D3</code> → <strong>Transactions</strong> 页签 → 应显示 9 笔</li>
 <li>逐笔点开交易哈希，核对本文表格中的区块号与数量</li>
 </ol>
