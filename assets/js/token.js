@@ -14,6 +14,10 @@
  *      故检测到 2 个以上钱包时，由用户显式切换，而不是猜。
  */
 
+// 网络校验的实现统一放在 core/wallet.js —— 首页与池页**共用同一份**。
+// ⚠️ 不要在这里重新实现：此前两份并存已经分叉过一次，症状极难定位（详见 ensureChain 的注释）。
+import { ensureChain as coreEnsureChain } from "./core/wallet.js";
+
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = "lak:token:v2"; // 版本后缀：官方合约地址变更后，旧的本地缓存自动作废
 const LOGO_URL = new URL("/assets/img/lak-logo.svg", location.origin).href;
@@ -359,49 +363,34 @@ async function connect() {
  * 流程：未连接先连接 → 读链 → 一致就放行 → 不一致请求切换 →
  *      钱包里没有这条链（4902）则先 addEthereumChain → 最后复核一次。
  */
-const CHAIN_PARAMS = {
-  11155111: {
-    chainId: "0xaa36a7",
-    chainName: "Sepolia 测试网",
-    nativeCurrency: { name: "Sepolia ETH", symbol: "ETH", decimals: 18 },
-    rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
-    blockExplorerUrls: ["https://sepolia.etherscan.io"],
-  },
-  56: {
-    chainId: "0x38",
-    chainName: "BNB Chain",
-    nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
-    rpcUrls: ["https://bsc-dataseed.binance.org"],
-    blockExplorerUrls: ["https://bscscan.com"],
-  },
-};
-
+/* 🔴 实现已统一到 assets/js/core/wallet.js（2026-09-18 合并）
+ *
+ * 为什么必须只有一份：这类「同类检查只做一半」的 bug 极难定位 ——
+ * watch() 曾因为漏了网络校验，把代币加到了**钱包当前所在的链**而不是合约所在的链，
+ * 用户在 MetaMask 里看到的是一个 0 余额的空代币，只会以为项目坏了。
+ * 首页与池页各留一份 = 迟早出现「一处修了、另一处没修」。
+ *
+ * 原来的 CHAIN_PARAMS 也一并删除 —— 链参数现在只在 core/wallet.js 里定义一份。
+ *
+ * 这里只做适配：把全局 state 与页面提示接到那个参数的纯函数上。
+ * （core/wallet.js 的 ensureChain(provider, chainId, onNote) 自己读链 → 一致就放行 →
+ *   不一致请求切换 → 钱包缺链（4902）则先添加 → 最后复核，不一致就抛错。）
+ */
 async function ensureChain() {
   if (!state.account) await connect();
   if (!state.account) throw new Error("请先连接钱包");
 
-  state.walletChainId = parseInt(await rpc("eth_chainId", []), 16);
-  if (state.walletChainId === state.chainId) return;
-
-  const target = chainLabel(state.chainId);
-  setMsg(`钱包当前在 ${chainLabel(state.walletChainId)}，正在请求切换到 ${target}…`);
-
-  try {
-    await rpc("wallet_switchEthereumChain", [{ chainId: "0x" + state.chainId.toString(16) }]);
-  } catch (e) {
-    // 4902 = 钱包里没有这条链，需要先添加
-    const missing = e?.code === 4902 || /4902|Unrecognized chain|not added/i.test(e?.message || "");
-    const params = CHAIN_PARAMS[state.chainId];
-    if (missing && params) await rpc("wallet_addEthereumChain", [params]);
-    else if (missing) throw new Error(`${target} 不在你的钱包里，请先手动添加该网络`);
-    else throw e;
+  const provider = state.wallet && state.wallet.provider;
+  if (!provider) {
+    throw new Error(
+      state.wallets.length
+        ? "请在页面上选择一个钱包后再试"
+        : "未检测到浏览器钱包 —— 可安装 MetaMask / OKX Wallet 等扩展；手机钱包请复制合约地址手动「导入代币」"
+    );
   }
 
-  state.walletChainId = parseInt(await rpc("eth_chainId", []), 16);
+  state.walletChainId = await coreEnsureChain(provider, state.chainId, setMsg);
   updateNetworkTag();
-  if (state.walletChainId !== state.chainId) {
-    throw new Error(`钱包仍不在 ${target}，请手动切换网络后重试`);
-  }
 }
 
 /* ------------------------------ 加载合约 ----------------------------- */
