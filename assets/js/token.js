@@ -345,6 +345,65 @@ async function connect() {
   }
 }
 
+/* --------------------------- 确保网络一致 --------------------------- */
+
+/**
+ * 确保「钱包所在的链」与「合约所在的链」一致。
+ *
+ * 🔴 为什么必须有这一步：
+ *    `wallet_watchAsset` 会把代币加到**钱包当前所在的链**，而不是合约真正所在的链。
+ *    刚装好的 MetaMask 默认停在 Ethereum 主网，而 LAK 部署在 Sepolia ——
+ *    少了这道校验就点「添加 LAK 到钱包」，加进去的是一个**主网上并不存在的代币**
+ *    （显示 0 余额、可能带问号），用户会以为项目有问题。
+ *
+ * 流程：未连接先连接 → 读链 → 一致就放行 → 不一致请求切换 →
+ *      钱包里没有这条链（4902）则先 addEthereumChain → 最后复核一次。
+ */
+const CHAIN_PARAMS = {
+  11155111: {
+    chainId: "0xaa36a7",
+    chainName: "Sepolia 测试网",
+    nativeCurrency: { name: "Sepolia ETH", symbol: "ETH", decimals: 18 },
+    rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
+    blockExplorerUrls: ["https://sepolia.etherscan.io"],
+  },
+  56: {
+    chainId: "0x38",
+    chainName: "BNB Chain",
+    nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+    rpcUrls: ["https://bsc-dataseed.binance.org"],
+    blockExplorerUrls: ["https://bscscan.com"],
+  },
+};
+
+async function ensureChain() {
+  if (!state.account) await connect();
+  if (!state.account) throw new Error("请先连接钱包");
+
+  state.walletChainId = parseInt(await rpc("eth_chainId", []), 16);
+  if (state.walletChainId === state.chainId) return;
+
+  const target = chainLabel(state.chainId);
+  setMsg(`钱包当前在 ${chainLabel(state.walletChainId)}，正在请求切换到 ${target}…`);
+
+  try {
+    await rpc("wallet_switchEthereumChain", [{ chainId: "0x" + state.chainId.toString(16) }]);
+  } catch (e) {
+    // 4902 = 钱包里没有这条链，需要先添加
+    const missing = e?.code === 4902 || /4902|Unrecognized chain|not added/i.test(e?.message || "");
+    const params = CHAIN_PARAMS[state.chainId];
+    if (missing && params) await rpc("wallet_addEthereumChain", [params]);
+    else if (missing) throw new Error(`${target} 不在你的钱包里，请先手动添加该网络`);
+    else throw e;
+  }
+
+  state.walletChainId = parseInt(await rpc("eth_chainId", []), 16);
+  updateNetworkTag();
+  if (state.walletChainId !== state.chainId) {
+    throw new Error(`钱包仍不在 ${target}，请手动切换网络后重试`);
+  }
+}
+
 /* ------------------------------ 加载合约 ----------------------------- */
 
 async function loadToken(addr) {
@@ -409,12 +468,8 @@ async function send() {
     if (!state.account) await connect();
     if (!state.account) return setMsg("请先连接钱包", "err");
     if (!state.token) return setMsg("请先加载合约地址", "err");
-    if (state.walletChainId !== state.chainId) {
-      return setMsg(
-        `钱包当前在 ${chainLabel(state.walletChainId)}，请先切换到 ${chainLabel(state.chainId)} 再转账`,
-        "err"
-      );
-    }
+    // 钱包在别的链上时主动请求切换 —— 只丢一句「请先切换」用户容易卡住
+    await ensureChain();
 
     const to = $("toInput").value.trim();
     const amount = $("amountInput").value.trim();
@@ -438,6 +493,9 @@ async function send() {
 async function watch() {
   try {
     if (!state.token) return setMsg("请先加载合约地址", "err");
+    // 🔴 必须先确保网络一致：wallet_watchAsset 加的永远是「钱包当前所在的链」，
+    //    而不是合约真正所在的链。少了这一步，主网钱包会把 LAK 加成一个空代币。
+    await ensureChain();
     const added = await rpc("wallet_watchAsset", [
       {
         type: "ERC20",
