@@ -131,18 +131,21 @@ function explorerTx(hash) {
 
 /* ----------------------------- 池子与报价 ----------------------------- */
 
+const { tryGetChain, quoteOut: chainQuoteOut } = require("./lib/chains");
+
+/** 手续费率**按链取**：Uniswap V2 = 0.30%（997/1000）；PancakeSwap V2 = 0.25%（9975/10000） */
+const FEE = tryGetChain(NETWORK) || { feeNumerator: 997n, feeDenominator: 1000n };
+
 /**
- * Uniswap V2 恒定乘积报价：
- *     amountOut = reserveOut × (amountIn × 997) / (reserveIn × 1000 + amountIn × 997)
+ * 恒定乘积报价（含手续费）—— 不要把 0.30% 写死
+ *     amountOut = reserveOut × (amountIn × feeNum) / (reserveIn × feeDen + amountIn × feeNum)
  *
- * ⚠️ 分子分母的量纲必须一致（都以 ×1000 为基准）。
- *    曾写成 `inAfterFee = amountIn*997/1000` 再塞进分母 → 分母一边 ×1000、一边 ÷1000，
- *    量纲混了，算出的报价偏小约 1000 倍。**务必用 amountIn * 997n（不是 /1000n）。**
+ * ⚠️ 分子分母量纲必须一致（都以 feeDen 为基准）。
+ *    曾写成 `inAfterFee = amountIn*997/1000` 再塞进分母 → 两边量纲不同，报价偏小约 1000 倍。
+ *    现统一委托给 scripts/lib/chains.js，避免每个脚本各写一份、各自漂移。
  */
 function quoteOut(amountIn, reserveIn, reserveOut) {
-  const amountInWithFee = amountIn * 997n;
-  const out = (reserveOut * amountInWithFee) / (reserveIn * 1000n + amountInWithFee);
-  return { amountInWithFee, out };
+  return chainQuoteOut(amountIn, reserveIn, reserveOut, FEE);
 }
 
 async function loadState(provider, account) {
