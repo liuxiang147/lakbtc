@@ -422,6 +422,54 @@ function renderCaption() {
   el.innerHTML = el.dataset.base;
 }
 
+/* --------------------------- 实时增量接入 --------------------------- */
+
+/**
+ * 让分子结构「长出来」，而不是等下一次构建部署。
+ *
+ * 分工（重要）：
+ *   - **历史**成交：仍然读构建期导出的 pool-sepolia.json（可靠、快、免 CORS）
+ *   - **增量**成交：由 core/live-trades.js 只查「导出区块之后」的新日志
+ *     （范围极小，躲开公共 RPC 的大范围查询超时）
+ *
+ * 🔴 两条不可妥协的原则：
+ *   ① 前端**不编造任何一笔成交** —— 每条都来自链上真实 Swap 事件，带 tx 可复核
+ *   ② 同步失败**只降级、不伪造** —— 拿不到就停在旧数据，界面如实说明
+ *
+ * ⚠️ import 放在文件中部是**合法**的：ES module 的 import 声明会被提升到模块顶部，
+ *    不要求写在第一行。
+ */
+import { startLiveFeed } from "./core/live-trades.js";
+
+let liveFeed = null;
+
+function startLive() {
+  if (liveFeed || !state.dat) return;
+  try {
+    liveFeed = startLiveFeed({
+      pair: state.dat.pair,
+      fromBlock: Number(state.dat.latestBlock || 0) + 1,
+      onTrades(tr) {
+        state.dat.trades.push(...tr);
+        state.activity = activityOf(state.dat.trades);
+        renderCaption();
+        // 每笔新成交播一次粒子脉冲 —— 视觉上的「分子结构长出来」就来自这里
+        tr.forEach((t) => {
+          const amt = Number(t.wethIn || 0) || Number(t.wethOut || 0);
+          spawnPulse(t.side, amt);
+        });
+        flashNote(`实时 · 新增成交 ${tr.length} 笔（区块 ${tr[0].bn}）`);
+      },
+      onStatus(s) {
+        if (s === "error") flashNote("实时同步暂时受阻（公共 RPC 限流），已自动退避重试");
+      },
+    });
+  } catch (e) {
+    // 实时是增强项：起不来就保持静态行为，不影响页面任何已有功能
+    flashNote("实时同步不可用，已回退到导出数据");
+  }
+}
+
 /* ------------------------------- 启动 ------------------------------- */
 
 async function boot() {
@@ -442,6 +490,9 @@ async function boot() {
   rebuildParticles();
   renderCaption();
   start();
+
+  // 静态数据渲染完再开始实时增量（顺序：先有历史，再往上长）
+  startLive();
 
   // 页面尺寸变化 → 重新适配（移动端旋转、窗口拉伸）
   if (window.ResizeObserver) {
