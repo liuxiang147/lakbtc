@@ -1,0 +1,14 @@
+{
+  "name": "LAK Entertainment Token",
+  "type": "BEP20",
+  "symbol": "LAK",
+  "decimals": 18,
+  "website": "https://lakbtc.com",
+  "description": "LAK is a BEP-20 community entertainment token on BNB Chain with a fixed 21,000,000 supply, zero transfer tax and all admin roles renounced.",
+  "explorer": "https://bscscan.com/token/0x53f6d1fa3Cc384B150037eC8D3c3576f6B780Fb6",
+  "status": "active",
+  "id": "0x53f6d1fa3Cc384B150037eC8D3c3576f6B780Fb6",
+  "links": [
+    {"name": "whitepaper", "url": "https://lakbtc.com/whitepaper-en.html"}
+  ]
+}
