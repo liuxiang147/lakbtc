@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<title>链上数据核对 · 代币技术顾问服务</title>
+<meta name="description" content="代币项目的链上数据核对、风险评级诊断、上币材料准备。用链上可复核的方式解决交易所标红与行情数据对不上的问题。" />
+<link rel="canonical" href="https://lakbtc.com/consulting.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LAKBTC" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://lakbtc.com/consulting.html" />
+<meta property="og:title" content="链上数据核对 · 代币技术顾问服务" />
+<meta property="og:description" content="代币项目的链上数据核对、风险评级诊断、上币材料准备。用链上可复核的方式解决交易所标红与行情数据对不上的问题。" />
+<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="链上数据核对 · 代币技术顾问服务" />
+<meta name="twitter:description" content="代币项目的链上数据核对、风险评级诊断、上币材料准备。用链上可复核的方式解决交易所标红与行情数据对不上的问题。" />
+<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#131720; --line:#1f2530; --line2:#2b3340;
+  --fg:#e6e9ef; --dim:#98a2b3; --dim2:#6b7480;
+  --acc:#4ade80; --warn:#fbbf24; --bad:#f87171; --link:#60a5fa;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg); line-height:1.7;
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  padding:0 20px 80px;
+}
+.wrap{max-width:860px;margin:0 auto}
+header{padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px}
+h1{font-size:30px;letter-spacing:-.02em;margin-bottom:14px;font-weight:650}
+.sub{color:var(--dim);font-size:17px}
+.marker{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--acc);
+  border:1px solid rgba(74,222,128,.3);border-radius:4px;padding:2px 8px;margin-bottom:18px}
+h2{font-size:21px;margin:52px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
+h3{font-size:17px;margin:26px 0 10px;font-weight:600}
+p{margin:14px 0;color:#cfd5df}
+ul,ol{margin:14px 0 14px 22px;color:#cfd5df}
+li{margin:7px 0}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.3)}
+a:hover{border-bottom-color:var(--link)}
+code{font-family:var(--mono);font-size:13.5px;background:#1a1f2b;padding:2px 6px;border-radius:3px;color:#a5e8b0}
+pre{background:#11151d;border:1px solid var(--line);border-radius:8px;padding:16px;
+  overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;color:#c8d3e0;font-size:13px;line-height:1.65}
+.tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+.tbl th,.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tbl tr:hover td{background:rgba(255,255,255,.015)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;margin:20px 0}
+.svc{display:grid;gap:16px;margin:24px 0}
+.svc-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;
+  border-left:3px solid var(--acc)}
+.svc-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.svc-h h3{margin:0;font-size:18px}
+.price{font-family:var(--mono);color:var(--acc);font-size:15px;white-space:nowrap;font-weight:600}
+.svc-item p{margin:8px 0 0;font-size:15px;color:var(--dim)}
+.tags{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:12px;font-family:var(--mono);color:var(--dim2);border:1px solid var(--line2);
+  border-radius:3px;padding:2px 8px}
+.ok{color:var(--acc)} .no{color:var(--bad)} .mid{color:var(--warn)}
+.note{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.22);
+  border-radius:8px;padding:16px 18px;margin:22px 0;font-size:15px}
+.note b{color:var(--warn)}
+footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);color:var(--dim2);font-size:14px}
+.tz{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;
+  color:var(--acc);border:1px solid rgba(74,222,128,.25);border-radius:4px;padding:4px 10px;margin:18px 0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
+    <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/pool.html">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html">行业指数</a></nav>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
+  </div>
+</header>
+<main class="wrap page-main">
+<div class="wrap">
+
+
+
+<h2>我做的是什么</h2>
+<p>代币项目的行情数据经常出问题，但项目方往往查不出原因：<strong>代码看起来完全合理，数字却差着几倍</strong>。
+我做的事是用链上可复核的方式，把每一个数字的来源、口径、方向验证一遍，让它和你在交易所看到的完全一致。</p>
+
+<p>下面三类问题，都是我在真实项目里排查出来的。</p>
+
+<div class="card">
+<h3>问题一：行情与交易所差 3 倍</h3>
+<p>池子是 <code>TOKEN/WBNB</code>，折算 USD 却用了 ETH/USD。<strong>BNB 和 ETH 在同一时刻能差 3 倍</strong>，
+而代码里有 oracle、有汇率、有注释，看起来毫无问题。</p>
+<p>叠加第二个错误后，实测偏差 <span class="no">99.87%</span>。</p>
+</div>
+
+<div class="card">
+<h3>问题二：交易所标红，但说不清为什么</h3>
+<p>交易所的「开发者代币占比」经常被误读。实际计算是：</p>
+<pre><code>部署地址持有       12.39%
+流动性池内代币      8.13%
+另一池内代币        1.39%
+──────────────────────────
+合计              21.91%  ← 与交易所显示一致</code></pre>
+<p>关键结论：<strong>单纯把代币转走钱包，降不了这个数字</strong>，因为池子里的筹码也被算进去了。</p>
+</div>
+
+<div class="card">
+<h3>问题三：报价直接 revert</h3>
+<p>你的 AMM 池可能根本不是标准合约。四个链上判据，30 秒出结果：</p>
+<table class="tbl">
+<tr><th>判据</th><th>方法</th><th>标准池应</th></tr>
+<tr><td><code>liquidity()</code></td><td>直接调用</td><td class="ok">返回 uint112</td></tr>
+<tr><td><code>factory.getPair()</code></td><td>反查比对</td><td class="ok">等于该 pair</td></tr>
+<tr><td>CREATE2 复算</td><td><code>pairFor</code> 公式</td><td class="ok">算出同一地址</td></tr>
+<tr><td>LP <code>totalSupply</code></td><td>查总量变化</td><td class="ok">稳定（下降=撤流动性）</td></tr>
+</table>
+<p>若 CREATE2 推导出的地址与实际不符，说明合约不是标准 init code 部署的，
+<strong>所有标准 Router 都会报价失败</strong>，用户在前端点兑换会直接报错。</p>
+</div>
+
+<h2>服务清单</h2>
+<div class="svc">
+
+<div class="svc-item">
+  <div class="svc-h"><h3>代币数据核对</h3><span class="price">$300 – 800</span></div>
+  <p>官网 / 看板行情与交易所数据对齐，逐项验证价格口径、储备方向、成交记录流向。交付含完整核对报告与可复核脚本。</p>
+  <div class="tags"><span class="tag">口径校验</span><span class="tag">链上复核</span><span class="tag">修复脚本</span></div>
+</div>
+
+<div class="svc-item">
+  <div class="svc-h"><h3>风险评级诊断</h3><span class="price">$400 – 1000</span></div>
+  <p>解释交易所标红的每一项成因，指出哪些可改、哪些是链上事实、改动的成本与收益。避免在无效方向上投入。</p>
+  <div class="tags"><span class="tag">持仓集中度</span><span class="tag">流动性评估</span><span class="tag">整改优先级</span></div>
+</div>
+
+<div class="svc-item">
+  <div class="svc-h"><h3>上币材料准备</h3><span class="price">$300 – 600</span></div>
+  <p>CoinGecko / Gate / Bitget 的现行上架要求研究、材料整理与提交。含硬性门槛核实——<strong>先告诉你够不够格，再决定要不要花时间</strong>。</p>
+  <div class="tags"><span class="tag">门槛核实</span><span class="tag">材料整理</span><span class="tag">代提交</span></div>
+</div>
+
+<div class="svc-item">
+  <div class="svc-h"><h3>合约初步审查</h3><span class="price">$500 – 1500</span></div>
+  <p>合约标准性、权限边界、流动性可撤性、常见 honeypot 特征初筛。链上判据 + 源码交叉验证，输出风险清单。</p>
+  <div class="tags"><span class="tag">标准性</span><span class="tag">权限</span><span class="tag">流动性风险</span></div>
+</div>
+
+<div class="svc-item">
+  <div class="svc-h"><h3>官网部署</h3><span class="price">$200 – 500</span></div>
+  <p>静态站上线、CDN 与缓存策略配置、版本号管理。含部署前双向文件核对——<strong>rsync 增量会静默掩盖文件缺失</strong>。</p>
+  <div class="tags"><span class="tag">rsync</span><span class="tag">CDN 缓存</span><span class="tag">回滚预案</span></div>
+</div>
+
+</div>
+
+<h2>工作方式</h2>
+<ol>
+  <li><strong>先复现。</strong>把数据不一致的现象量化——差多少、哪个字段、哪个时点。</li>
+  <li><strong>再定位。</strong>所有结论必须有链上证据（存储槽、事件、CREATE2 推导、恒等式断言）。</li>
+  <li><strong>最后修复。</strong>交付脚本带自检断言，让同类错误不可能再次静默发生。</li>
+</ol>
+
+<div class="note">
+<b>关于数据来源：</b>我只用链上可复核的数据源。缺数据就说缺，不会用估算、模拟或补齐的方式让它「看起来正常」——
+一个被掩盖的错误比一个暴露的错误危险得多。
+</div>
+
+<h2>技术复盘</h2>
+<p>我在实战中写过完整的排查记录，公开在 X 与 Telegram Web3 社群：</p>
+<ul>
+  <li><strong>《同一代币两个池价差 84%》</strong> —— 三个叠加的数据陷阱，以及如何用恒等式断言防住它们</li>
+  <li><strong>《你的 AMM 池可能不是标准合约》</strong> —— 四个链上判据与 CREATE2 验证方法</li>
+</ul>
+<p>需要完整检查清单可以直接找我。</p>
+
+
+
+</div>
+</main>
+<div class="wrap"><footer class="site-footer"><div class="cols">
+<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
+<div><h4>产品</h4><ul><li><a href="/pool.html">行情 · K 线</a></li><li><a href="/buy.html">如何购买</a></li><li><a href="/onchain-activity.html">链上活动</a></li><li><a href="/industry-index.html">行业指数</a></li><li><a href="/industry-data.html">指数数据</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/whitepaper.html">白皮书</a></li><li><a href="/whitepaper-en.html">Whitepaper (EN)</a></li><li><a href="/contract-review.html">合约审查报告</a></li><li><a href="/consulting.html">技术顾问服务</a></li></ul></div>
+<div><h4>核验</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li><li><a href="https://dexscreener.com/bsc/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">DexScreener</a></li></ul></div>
+</div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
+</div>
+
+<script src="/assets/js/site.js?v=20261101" defer></script>
+</body>
+</html>

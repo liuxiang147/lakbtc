@@ -21,11 +21,18 @@
 ⚠️ 这是**第二步**：先跑 node scripts/apply-logo-tweaks.js（改八卦/太极/去域名），
    再跑本脚本。顺序反了锚点找不到，脚本会直接报错退出。
 """
+import sys
+
+sys.exit(
+    "retired: the official LAK logo is assets/img/lak-logo.svg "
+    "(same mark as assets/brand/ and listing-assets/). "
+    "This script rewrites the old eye mark and must not be run."
+)
+
 import argparse
 import math
 import os
 import re
-import sys
 
 try:
     from fontTools.ttLib import TTFont

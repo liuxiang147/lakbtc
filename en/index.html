@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<title>LAK · Entertainment &amp; Electronic Music Token · LAKBTC.com</title>
+<meta name="description" content="LAK is an independent BNB Chain token for entertainment and electronic music: fixed 21,000,000 cap, ERC-20 + Permit, 0% transfer tax, all admin roles renounced. No third-party audit yet." />
+<link rel="canonical" href="https://lakbtc.com/en/" />
+<link rel="alternate" hreflang="zh-CN" href="https://lakbtc.com/" />
+<link rel="alternate" hreflang="en" href="https://lakbtc.com/en/" />
+<link rel="alternate" hreflang="x-default" href="https://lakbtc.com/" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LAKBTC" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://lakbtc.com/en/" />
+<meta property="og:title" content="LAK · Entertainment &amp; Electronic Music Token · LAKBTC.com" />
+<meta property="og:description" content="LAK is an independent BNB Chain token for entertainment and electronic music: fixed 21,000,000 cap, ERC-20 + Permit, 0% transfer tax, all admin roles renounced. No third-party audit yet." />
+<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LAK · Entertainment &amp; Electronic Music Token · LAKBTC.com" />
+<meta name="twitter:description" content="LAK is an independent BNB Chain token for entertainment and electronic music: fixed 21,000,000 cap, ERC-20 + Permit, 0% transfer tax, all admin roles renounced. No third-party audit yet." />
+<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+  
+  .m-hero{padding:56px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+  @media(max-width:980px){.m-hero{grid-template-columns:1fr}}
+  .m-hero h1{font-size:46px;line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:18px 0 16px}
+  .grad{background:linear-gradient(120deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:15px;max-width:640px;line-height:1.85}
+  .hero-actions{display:flex;gap:12px;margin:22px 0 26px;flex-wrap:wrap}
+  .m-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  @media(max-width:640px){.m-stats{grid-template-columns:repeat(2,1fr)}}
+  .m-stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+  .m-stat b{display:block;font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .m-stat span{font-size:12px;color:var(--dim)}
+  .m-panel{margin-top:32px}
+  .m-panel>h2{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+  .m-panel .sub{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:780px;line-height:1.78}
+  .m-soft{background:linear-gradient(168deg,rgba(255,255,255,.022),transparent);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px}
+  .m-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+  .m-mini{background:linear-gradient(168deg,rgba(255,255,255,.034),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:border-color .35s var(--ease),transform .35s var(--ease)}
+  .m-mini:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+  .m-mini .ico{font-size:20px}
+  .m-mini b{display:block;margin:8px 0 6px;font-size:14.5px;font-weight:500}
+  .m-mini span{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .m-alloc{display:grid;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+  .m-alloc .row{display:grid;grid-template-columns:1.4fr .7fr 1fr 2fr;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.045);align-items:center}
+  .m-alloc .row:last-child{border-bottom:0}
+  .m-alloc .row.head{background:rgba(255,255,255,.03);color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono)}
+  .m-alloc .row b{font-variant-numeric:tabular-nums}
+  .m-alloc .row span{color:var(--muted);font-size:13px}
+  .m-roles{display:grid;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:6px}
+  .m-roles .row{display:grid;grid-template-columns:1.7fr 2fr 1fr;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.045);align-items:center;font-family:var(--mono);font-size:13px}
+  .m-roles .row:last-child{border-bottom:0}
+  .m-roles .row.head{background:rgba(255,255,255,.03);color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .pill.ok{background:rgba(95,201,154,.12);color:var(--up)}
+  .m-faq details{border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 16px;margin-bottom:10px;background:var(--panel)}
+  .m-faq summary{cursor:pointer;padding:14px 0;font-weight:500;font-size:14.5px;list-style:none}
+  .m-faq summary::-webkit-details-marker{display:none}
+  .m-faq details p{padding:0 0 14px;margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .m-faq code{font-family:var(--mono);background:rgba(255,255,255,.06);padding:1px 6px;border-radius:4px;font-size:12.5px}
+  .footer-wrap{margin-top:54px;border-top:1px solid var(--border);padding-top:30px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+  @media(max-width:720px){.footer-grid{grid-template-columns:1fr 1fr}}
+  .footer-grid h4{font-size:13px;color:var(--text);margin:0 0 12px;font-weight:500}
+  .footer-grid ul{list-style:none;padding:0;margin:0}
+  .footer-grid li{margin:8px 0}
+  .footer-grid a{color:var(--muted);font-size:13px;transition:color .3s var(--ease)}
+  .footer-grid a:hover{color:var(--text)}
+  .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .footer-brand img{width:30px;height:30px;border-radius:7px;background:#0d1018;border:1px solid var(--border)}
+  .footer-copy{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);color:var(--dim);font-size:12px;font-family:var(--mono);line-height:1.7}
+  .hero-side .card{padding:20px}
+  .hero-card-top{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+  .hero-card-top img{width:38px;height:38px;border-radius:50%;background:#0d1018;border:1px solid var(--border)}
+  .hero-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+  .hero-line:last-child{border-bottom:0}
+  .hero-line span{color:var(--muted)}
+  .hero-line b{font-family:var(--mono);font-weight:400}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chips span{font-size:11px;padding:3px 9px;border-radius:100px;background:rgba(255,255,255,.045);border:1px solid var(--border);color:var(--muted)}
+  .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .row input{flex:1;min-width:160px}
+  .meta{margin-top:12px;font-size:12.5px;color:var(--muted);font-family:var(--mono);line-height:1.8}
+  .bal{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .bal span{font-size:12px;color:var(--dim)}
+  .bal strong{font-size:22px;font-family:var(--mono);font-weight:400}
+  .bal em{font-size:11px;font-style:normal;color:var(--dim);font-family:var(--mono)}
+  .msg{margin-top:12px;font-size:13px}
+  
+  #swap-card .swap-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  #swap-card .swap-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
+  #swap-card .swap-cell>label{font-size:11.5px;color:var(--muted)}
+  #swap-card .swap-cell-narrow{max-width:132px}
+  #swap-card .swap-actions{display:flex;gap:8px;flex-wrap:wrap}
+  #swap-card .swap-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+  #swap-card .swap-head>span:first-child{font-size:12px;font-weight:700;color:var(--text)}
+  #swap-card .swap-quote{font-size:12.5px;color:var(--muted);line-height:1.8}
+  #swap-card .swap-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--border)}
+  #swap-card .swap-line small{margin-left:6px;font-size:11px;font-weight:400;color:var(--dim)}
+  #swap-card .swap-line>b{color:var(--text);font-weight:700}
+  #swap-card .wallet-pick{padding:3px 10px;font-size:12px}
+  #flow-card .flow-legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+  #flow-card .flow-legend>span{display:inline-flex;align-items:center;gap:6px}
+  #flow-card .flow-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+  #flow-card .flow-dot.lak{background:#96d6e8}
+  #flow-card .flow-dot.weth{background:#d4b483}
+  #flow-card canvas{cursor:pointer}
+  .pool-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}
+  #pool .banner.warn{margin-bottom:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/en/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
+    <nav class="nav" aria-label="Main"><a href="/en/" class="active" aria-current="page">Home</a><a href="/en/pool.html">Chart</a><a href="/whitepaper-en.html">Whitepaper</a><a href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">Buy on PancakeSwap</a></nav>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> Roles renounced · 0% tax</div><a class="lang-link" href="/" hreflang="zh-CN">中文</a><button id="connectBtn" class="btn primary">Connect wallet</button><button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button></div>
+  </div>
+</header>
+<main class="wrap page-main">
+<div class="banner"><b>Live on BNB Chain mainnet</b> · Contract <span class="mono">0x53f6…80fb6</span> · Tradable on PancakeSwap · Fixed cap 21,000,000 · 32 internal unit tests (<b>no third-party audit yet</b>) · BSC only · <b>All seven admin roles renounced on 2026-11-01; transfer tax 0%</b></div>
+<section class="m-hero">
+  <div>
+    <span class="pill flat">21M fixed cap · Roles renounced</span>
+    <h1>A crypto token built for <span class="grad">electronic music</span><br />and entertainment</h1>
+    <p class="lead">LAK is an independently issued BNB Chain token for the global entertainment, electronic music and club scene. It uses a fixed 21,000,000 supply cap, the ERC-20 / EIP-2612 standard and batch distribution. LAK is not affiliated with, endorsed by, or partnered with Bitcoin, Ethereum, Solana, OKX or any other project or exchange.</p>
+    <div class="hero-actions"><a class="btn primary" href="/en/pool.html">Live chart</a><a class="btn" href="#app">On-chain tools</a><a class="btn" href="#econ">Tokenomics</a></div>
+    <div class="m-stats">
+      <div class="m-stat"><b data-count="21000000">21M</b><span>Fixed cap</span></div>
+      <div class="m-stat"><b>18</b><span>Decimals</span></div>
+      <div class="m-stat"><b>ERC-20</b><span>+ Permit (gasless approval)</span></div>
+      <div class="m-stat"><b>0%</b><span>Transfer tax</span></div>
+    </div>
+  </div>
+  <aside class="hero-side"><div class="card">
+    <div class="hero-card-top"><img src="/assets/img/lak-logo-128.png?v=7" alt="LAK" width="38" height="38" /><div><strong>LAK</strong><br /><em style="font-size:11px;color:var(--dim);font-style:normal;font-family:var(--mono)">Entertainment Token</em></div></div>
+    <div class="hero-line"><span>Max supply</span><b>21,000,000</b></div>
+    <div class="hero-line"><span>Standard</span><b>ERC-20 + EIP-2612</b></div>
+    <div class="hero-line"><span>Solidity</span><b>0.8.24</b></div>
+    <div class="hero-line"><span>Admin roles</span><b style="color:var(--up)">Renounced</b></div>
+    <div class="hero-line"><span>Network</span><b>BNB Chain</b></div>
+    <div class="hero-actions" style="margin:16px 0 0"><a class="btn primary" href="/en/pool.html">View chart</a><a class="btn" href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">PancakeSwap ↗</a></div>
+  </div></aside>
+</section>
+<section id="app" class="reveal m-panel">
+  <h2>On-chain tools</h2>
+  <p class="sub">Read live on-chain data without a wallet. Connect MetaMask, OKX Wallet or similar to check your balance, send LAK, or add LAK to your wallet. Always verify the contract address before signing.</p>
+  <div class="grid-2">
+    <div class="card">
+      <label for="tokenInput" style="font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase">ERC-20 contract address</label>
+      <div class="row"><input id="tokenInput" placeholder="0x..." spellcheck="false" value="0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" /><button id="loadBtn" class="btn primary">Load</button></div>
+      <div id="tokenMeta" class="meta"></div>
+    </div>
+    <div class="card">
+      <div class="bal"><span>My balance</span><strong id="balance">—</strong><em id="networkTag">Not connected</em></div>
+      <div class="row"><input id="toInput" placeholder="Recipient 0x..." spellcheck="false" aria-label="Recipient" /></div>
+      <div class="row"><input id="amountInput" placeholder="Amount, e.g. 100" inputmode="decimal" aria-label="Amount" /><button id="sendBtn" class="btn primary">Send</button></div>
+      <div class="row"><button id="watchBtn" class="btn">Add LAK to wallet</button></div>
+      <div id="walletSlot" class="meta"></div>
+    </div>
+  </div>
+  <div id="msg" class="msg"></div>
+</section>
+<section id="econ" class="reveal m-panel m-soft">
+  <h2>Tokenomics</h2>
+  <p class="sub">Total supply is fixed at 21,000,000 and fully minted. The table shows the planned allocation.</p>
+  <div class="m-alloc">
+    <div class="row head"><span>Use</span><span>Share</span><span>Amount</span><span>Notes</span></div>
+    <div class="row"><span>Ecosystem &amp; event rewards</span><b>35%</b><span>7,350,000</span><span>Festivals, DJs, fan quests</span></div>
+    <div class="row"><span>Liquidity</span><b>25%</b><span>5,250,000</span><span>DEX market making</span></div>
+    <div class="row"><span>Clubs &amp; venues</span><b>15%</b><span>3,150,000</span><span>Membership, ticket settlement</span></div>
+    <div class="row"><span>Team</span><b>15%</b><span>3,150,000</span><span>4-year linear vesting (planned)</span></div>
+    <div class="row"><span>Treasury &amp; airdrop</span><b>10%</b><span>2,100,000</span><span>Public addresses + early users</span></div>
+  </div>
+</section>
+<section id="eco" class="reveal m-panel">
+  <h2>Use cases (roadmap)</h2>
+  <p class="sub">Planned applications. None are live partnerships unless announced separately.</p>
+  <div class="m-features">
+    <div class="m-mini"><b>Ticketing &amp; NFT tickets</b><span>On-chain tickets with transfer and resale royalties</span></div>
+    <div class="m-mini"><b>Artist royalties</b><span>Streaming and show revenue split by on-chain shares</span></div>
+    <div class="m-mini"><b>Club membership</b><span>Holder tiers for tables, drinks and event priority</span></div>
+    <div class="m-mini"><b>Fan tipping</b><span>Permit + batch transfer to cut small-payment fees</span></div>
+  </div>
+</section>
+<section id="roles" class="reveal m-panel">
+  <h2>Permissions &amp; security</h2>
+  <p class="sub">LAK uses OpenZeppelin AccessControl with seven roles. <b style="color:var(--up)">All seven were renounced by the deployer on 2026-11-01.</b> The functions still exist in the code, but no address can call them: nobody can mint, change the fee, pause or blacklist. Verify with <span class="mono">hasRole</span> on <a href="https://bscscan.com/address/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6#readContract" target="_blank" rel="noopener" style="text-decoration:underline">BscScan · Read Contract</a> or the RoleRevoked entries under <a href="https://bscscan.com/address/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6#events" target="_blank" rel="noopener" style="text-decoration:underline">Events</a>.</p>
+  <div class="m-roles">
+    <div class="row head"><span>Role</span><span>Original duty</span><span>Status</span></div>
+    <div class="row"><span>DEFAULT_ADMIN_ROLE</span><span>Role admin / rescue</span><span class="pill ok">Renounced ✓</span></div>
+    <div class="row"><span>MINTER_ROLE</span><span>Mint (capped)</span><span class="pill ok">Renounced ✓</span></div>
+    <div class="row"><span>BURNER_ROLE</span><span>Burn policy</span><span class="pill ok">Renounced ✓</span></div>
+    <div class="row"><span>PAUSER_ROLE</span><span>Emergency pause</span><span class="pill ok">Renounced ✓</span></div>
+    <div class="row"><span>COMPLIANCE_ROLE</span><span>Blacklist</span><span class="pill ok">Renounced ✓</span></div>
+    <div class="row"><span>FEE_ROLE</span><span>Fee &amp; exemptions</span><span class="pill ok">Renounced ✓</span></div>
+    <div class="row"><span>ORACLE_ROLE</span><span>Industry index feed</span><span class="pill ok">Renounced ✓</span></div>
+  </div>
+</section>
+<section id="faq" class="reveal m-panel m-faq">
+  <h2>FAQ</h2>
+  <details><summary>Is LAK related to BTC, ETH, SOL or OKX?</summary><p>No. LAK is an independent BNB Chain token. It only uses public standards such as a fixed 21M cap and ERC-20 / Permit, and has no endorsement, partnership or investment from those projects.</p></details>
+  <details><summary>Has the contract been audited?</summary><p>Not by a third party yet. There are 32 internal unit tests and a developer-oriented contract review (Chinese) — not a security audit. Do your own research.</p></details>
+  <details><summary>Can fees or supply still change?</summary><p>No. All admin roles are renounced, the transfer tax is 0%, and the full 21,000,000 supply is already minted.</p></details>
+</section>
+<section class="reveal m-panel"><h2>Disclaimer</h2><div class="card"><p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.85">LAK is a utility token. It does not represent equity or profit rights and carries no promise of returns or price. Liquidity is very low and prices can move sharply. Follow the laws of your jurisdiction. Not investment advice.</p></div></section>
+</main>
+<div class="wrap"><footer class="site-footer"><div class="cols">
+<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">An independent BNB Chain token for the entertainment and electronic music scene. Not affiliated with Bitcoin, Ethereum, Solana or OKX.</p></div>
+<div><h4>Product</h4><ul><li><a href="/en/pool.html">Chart</a></li><li><a href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">PancakeSwap</a></li></ul></div>
+<div><h4>Docs</h4><ul><li><a href="/whitepaper-en.html">Whitepaper</a></li><li><a href="/">中文站</a></li></ul></div>
+<div><h4>Verify</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li></ul></div>
+</div><div class="legal">LAK © 2026 · LAKBTC.com · Live on BNB Chain only · No third-party audit yet · Not investment advice. Chart by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™.</div></footer>
+</div>
+<script src="/assets/js/token.en.js?v=20261101e" type="module"></script>
+<script src="/assets/js/site.js?v=20261101" defer></script>
+</body>
+</html>

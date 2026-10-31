@@ -16,6 +16,11 @@
  * ⚠️ 与 scripts/build-logo.js 的关系：那个生成器产出的是**另一套设计**（白银底 + 矢量眼睛），
  *    已废弃、不属于当前品牌稿。本脚本操作的才是**现行** logo。两者不要混用。
  */
+console.error(
+  "retired: the official LAK logo is assets/img/lak-logo.svg (same mark as assets/brand/ and listing-assets/). This script rewrites the old eye mark and must not be run."
+);
+process.exit(1);
+
 const fs = require("fs");
 const path = require("path");
 

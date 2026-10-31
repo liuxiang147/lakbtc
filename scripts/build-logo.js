@@ -42,6 +42,11 @@
  * ── 输出特点 ─────────────────────────────────────────────────────────
  * **不含任何内嵌位图**（旧版 67.6 KB 里有 45.6 KB 是一张 JPEG）。
  */
+console.error(
+  "retired: the official LAK logo is assets/img/lak-logo.svg (same mark as assets/brand/ and listing-assets/). This generator draws the old eye mark and must not be run."
+);
+process.exit(1);
+
 const fs = require("fs");
 const path = require("path");
 

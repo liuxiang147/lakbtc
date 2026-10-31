@@ -2,94 +2,187 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
 <title>LAK · 全球娱乐与电子音乐加密生态代币 · LAKBTC.com</title>
-<meta name="description" content="LAK 是面向全球娱乐行业、电子音乐与夜店场景的去中心化生态代币：2,100 万恒定硬顶、ERC-20 + Permit、批量分发、行情联动销毁，支持全部 EVM 链并可映射 Solana 与 Bitcoin。" />
-<link rel="icon" href="assets/img/lak-logo.svg?v=4" />
-<link rel="stylesheet" href="assets/css/style.css?v=3" />
+<meta name="description" content="LAK 是面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币：2,100 万恒定硬顶、ERC-20 + Permit、转账税 0、七类管理角色已全部放弃。尚未经第三方审计。" />
+<link rel="canonical" href="https://lakbtc.com/" />
+<link rel="alternate" hreflang="zh-CN" href="https://lakbtc.com/" />
+<link rel="alternate" hreflang="en" href="https://lakbtc.com/en/" />
+<link rel="alternate" hreflang="x-default" href="https://lakbtc.com/" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LAKBTC" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://lakbtc.com/" />
+<meta property="og:title" content="LAK · 全球娱乐与电子音乐加密生态代币 · LAKBTC.com" />
+<meta property="og:description" content="LAK 是面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币：2,100 万恒定硬顶、ERC-20 + Permit、转账税 0、七类管理角色已全部放弃。尚未经第三方审计。" />
+<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LAK · 全球娱乐与电子音乐加密生态代币 · LAKBTC.com" />
+<meta name="twitter:description" content="LAK 是面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币：2,100 万恒定硬顶、ERC-20 + Permit、转账税 0、七类管理角色已全部放弃。尚未经第三方审计。" />
+<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+  
+  .m-hero{padding:56px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+  @media(max-width:980px){.m-hero{grid-template-columns:1fr}}
+  .m-hero h1{font-size:46px;line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:18px 0 16px}
+  .grad{background:linear-gradient(120deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:15px;max-width:640px;line-height:1.85}
+  .hero-actions{display:flex;gap:12px;margin:22px 0 26px;flex-wrap:wrap}
+  .m-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  @media(max-width:640px){.m-stats{grid-template-columns:repeat(2,1fr)}}
+  .m-stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+  .m-stat b{display:block;font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .m-stat span{font-size:12px;color:var(--dim)}
+  .m-panel{margin-top:32px}
+  .m-panel>h2{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+  .m-panel .sub{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:780px;line-height:1.78}
+  .m-soft{background:linear-gradient(168deg,rgba(255,255,255,.022),transparent);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px}
+  .m-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+  .m-mini{background:linear-gradient(168deg,rgba(255,255,255,.034),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:border-color .35s var(--ease),transform .35s var(--ease)}
+  .m-mini:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+  .m-mini .ico{font-size:20px}
+  .m-mini b{display:block;margin:8px 0 6px;font-size:14.5px;font-weight:500}
+  .m-mini span{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .m-alloc{display:grid;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+  .m-alloc .row{display:grid;grid-template-columns:1.4fr .7fr 1fr 2fr;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.045);align-items:center}
+  .m-alloc .row:last-child{border-bottom:0}
+  .m-alloc .row.head{background:rgba(255,255,255,.03);color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono)}
+  .m-alloc .row b{font-variant-numeric:tabular-nums}
+  .m-alloc .row span{color:var(--muted);font-size:13px}
+  .m-roles{display:grid;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:6px}
+  .m-roles .row{display:grid;grid-template-columns:1.7fr 2fr 1fr;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.045);align-items:center;font-family:var(--mono);font-size:13px}
+  .m-roles .row:last-child{border-bottom:0}
+  .m-roles .row.head{background:rgba(255,255,255,.03);color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .pill.ok{background:rgba(95,201,154,.12);color:var(--up)}
+  .m-faq details{border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 16px;margin-bottom:10px;background:var(--panel)}
+  .m-faq summary{cursor:pointer;padding:14px 0;font-weight:500;font-size:14.5px;list-style:none}
+  .m-faq summary::-webkit-details-marker{display:none}
+  .m-faq details p{padding:0 0 14px;margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .m-faq code{font-family:var(--mono);background:rgba(255,255,255,.06);padding:1px 6px;border-radius:4px;font-size:12.5px}
+  .footer-wrap{margin-top:54px;border-top:1px solid var(--border);padding-top:30px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+  @media(max-width:720px){.footer-grid{grid-template-columns:1fr 1fr}}
+  .footer-grid h4{font-size:13px;color:var(--text);margin:0 0 12px;font-weight:500}
+  .footer-grid ul{list-style:none;padding:0;margin:0}
+  .footer-grid li{margin:8px 0}
+  .footer-grid a{color:var(--muted);font-size:13px;transition:color .3s var(--ease)}
+  .footer-grid a:hover{color:var(--text)}
+  .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .footer-brand img{width:30px;height:30px;border-radius:7px;background:#0d1018;border:1px solid var(--border)}
+  .footer-copy{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);color:var(--dim);font-size:12px;font-family:var(--mono);line-height:1.7}
+  .hero-side .card{padding:20px}
+  .hero-card-top{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+  .hero-card-top img{width:38px;height:38px;border-radius:50%;background:#0d1018;border:1px solid var(--border)}
+  .hero-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+  .hero-line:last-child{border-bottom:0}
+  .hero-line span{color:var(--muted)}
+  .hero-line b{font-family:var(--mono);font-weight:400}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chips span{font-size:11px;padding:3px 9px;border-radius:100px;background:rgba(255,255,255,.045);border:1px solid var(--border);color:var(--muted)}
+  .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .row input{flex:1;min-width:160px}
+  .meta{margin-top:12px;font-size:12.5px;color:var(--muted);font-family:var(--mono);line-height:1.8}
+  .bal{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .bal span{font-size:12px;color:var(--dim)}
+  .bal strong{font-size:22px;font-family:var(--mono);font-weight:400}
+  .bal em{font-size:11px;font-style:normal;color:var(--dim);font-family:var(--mono)}
+  .msg{margin-top:12px;font-size:13px}
+  
+  #swap-card .swap-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  #swap-card .swap-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
+  #swap-card .swap-cell>label{font-size:11.5px;color:var(--muted)}
+  #swap-card .swap-cell-narrow{max-width:132px}
+  #swap-card .swap-actions{display:flex;gap:8px;flex-wrap:wrap}
+  #swap-card .swap-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+  #swap-card .swap-head>span:first-child{font-size:12px;font-weight:700;color:var(--text)}
+  #swap-card .swap-quote{font-size:12.5px;color:var(--muted);line-height:1.8}
+  #swap-card .swap-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--border)}
+  #swap-card .swap-line small{margin-left:6px;font-size:11px;font-weight:400;color:var(--dim)}
+  #swap-card .swap-line>b{color:var(--text);font-weight:700}
+  #swap-card .wallet-pick{padding:3px 10px;font-size:12px}
+  #flow-card .flow-legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+  #flow-card .flow-legend>span{display:inline-flex;align-items:center;gap:6px}
+  #flow-card .flow-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+  #flow-card .flow-dot.lak{background:#96d6e8}
+  #flow-card .flow-dot.weth{background:#d4b483}
+  #flow-card canvas{cursor:pointer}
+  .pool-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}
+  #pool .banner.warn{margin-bottom:0}
+</style>
 </head>
 <body>
-
-<canvas id="cyber-bg" aria-hidden="true"></canvas>
-
-<div class="notice"><span><b>LAK v1 已上线</b> · Sepolia 测试网已部署且源码开源验证 · 51 项自动化测试全部通过 · 全 EVM 链可部署</span></div>
-
-<header class="nav">
-  <div class="nav-inner">
-    <div class="brand">
-      <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
-      <div>
-        <strong>LAK</strong>
-        <em>LAKBTC.COM · 娱乐 / 电子音乐 / Club</em>
-      </div>
-    </div>
-    <nav>
-      <a href="#econ">代币经济</a>
-      <a href="#eco">生态场景</a>
-      <a href="#app">链上交互</a>
-      <a href="pool.html">流动性池</a>
-      <a href="whitepaper.html">白皮书</a>
-    </nav>
-    <button id="connectBtn" class="btn btn-primary">连接钱包</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
+    <nav class="nav" aria-label="主导航"><a href="/" class="active" aria-current="page">首页</a><a href="/pool.html">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html">行业指数</a></nav>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button id="connectBtn" class="btn primary">连接钱包</button><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
   </div>
 </header>
+<main class="wrap page-main">
 
-<main>
-  <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <span class="pill">2,100 万硬顶 · 恒定稀缺</span>
-        <h1>为娱乐与<span class="grad">电子音乐</span><br />而生的加密代币</h1>
-        <p class="lead">
-          LAK 是面向全球娱乐行业、电子音乐与夜店场景的去中心化生态代币。参照 BTC 的稀缺发行、
-          ETH 的合约标准、SOL 的低摩擦体验与 OKX 的流动性通道构建，
-          让票务、打赏、版税与 Club 结算在同一层网络上完成。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#app">进入链上交互</a>
-          <a class="btn btn-ghost" href="#econ">查看代币经济</a>
-        </div>
-        <div class="stats">
-          <div><b data-count="21000000">0</b><span>恒定硬顶（BTC 模型）</span></div>
-          <div><b>18</b><span>精度（ETH 标准）</span></div>
-          <div><b>ERC-20</b><span>+ Permit 免 gas 授权</span></div>
-          <div><b>0–5%</b><span>费率 / 销毁率上限</span></div>
-        </div>
+<div class="wrap">
+
+  <div class="banner">
+    <b>LAK 已部署至 BNB Chain 主网</b> · 合约 <span class="mono">0x53f6…80fb6</span> · PancakeSwap 已可交易 · 恒定硬顶 21,000,000 · 32 项内部单元测试（<b>尚未经第三方审计</b>） · 当前仅部署于 BSC · <b>七类治理角色已于 2026-11-01 全部放弃（renounced），转账税为 0</b>
+  </div>
+
+  <section class="m-hero">
+    <div>
+      <span class="pill flat">2,100 万硬顶 · 恒定稀缺 · 不可变</span>
+      <h1>为娱乐与<span class="grad">电子音乐</span><br />而生的加密代币</h1>
+      <p class="lead">
+        LAK 是面向全球娱乐行业、电子音乐与夜店场景的去中心化生态代币。采用 2,100 万枚固定上限、ERC-20 / EIP-2612 标准与批量分发能力构建（与 BTC、ETH、SOL、OKX 等项目无任何关联），
+        让票务、打赏、版税与 Club 结算在同一层网络上完成。合约的全部管理角色已于 2026-11-01 由部署者放弃，此后无人能增发、改税、暂停或冻结。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/pool.html">实时行情 · K 线</a><a class="btn" href="#app">链上交互</a>
+        <a class="btn" href="#econ">查看代币经济</a>
       </div>
+      <div class="m-stats">
+        <div class="m-stat"><b data-count="21000000">21M</b><span>恒定硬顶</span></div>
+        <div class="m-stat"><b>18</b><span>位精度</span></div>
+        <div class="m-stat"><b>ERC-20</b><span>+ Permit 免 gas 授权</span></div>
+        <div class="m-stat"><b>0%</b><span>转账税 · 永久为 0</span></div>
+      </div>
+    </div>
 
-      <aside class="hero-side">
-        <div class="hero-card">
-          <div class="hero-card-top">
-            <img src="assets/img/lak-logo.svg?v=4" alt="LAK Logo" class="hero-logo" />
-            <div>
-              <strong>LAK</strong>
-              <em>Entertainment Token</em>
-            </div>
-          </div>
-          <div class="hero-lines">
-            <div class="hero-line"><span>总供应上限</span><b>21,000,000</b></div>
-            <div class="hero-line"><span>合约标准</span><b>ERC-20 + EIP-2612</b></div>
-            <div class="hero-line"><span>Solidity 版本</span><b>0.8.24</b></div>
-          </div>
-          <div class="chips">
-            <span>Ethereum</span><span>Sepolia</span><span>BNB Chain</span>
-            <span>Polygon</span><span>Base</span><span>Arbitrum</span>
-            <span>Solana SPL</span><span>BRC-20</span>
+    <aside class="hero-side">
+      <div class="card">
+        <div class="hero-card-top">
+          <img src="assets/img/lak-logo.svg?v=7" alt="LAK Logo" />
+          <div>
+            <strong>LAK</strong><br />
+            <em style="font-size:11px;color:var(--dim);font-style:normal;font-family:var(--mono)">Entertainment Token</em>
           </div>
         </div>
-      </aside>
-    </div>
+        <div class="hero-line"><span>总供应上限</span><b>21,000,000</b></div>
+        <div class="hero-line"><span>合约标准</span><b>ERC-20 + EIP-2612</b></div>
+        <div class="hero-line"><span>Solidity 版本</span><b>0.8.24</b></div>
+        <div class="hero-line"><span>治理状态</span><b style="color:var(--up)">已撤销 · 不可变</b></div>
+        <div class="hero-line"><span>部署网络</span><b>BNB Chain</b></div>
+        <div class="hero-actions" style="margin:16px 0 0"><a class="btn primary" href="/pool.html">查看 K 线</a><a class="btn" href="/buy.html">如何购买</a></div>
+      </div>
+    </aside>
   </section>
-
-  <section id="app" class="panel">
+<section id="app" class="reveal m-panel">
     <h2>链上交互</h2>
-    <p class="sub">已内置 Sepolia 官方合约，<b>无需连接钱包即可查看链上实时数据</b>；连接浏览器钱包（MetaMask / OKX Wallet 等）后可查询余额、发起转账，并把 LAK 一键添加进钱包（页面直连 RPC，无后端、无第三方库）。</p>
+    <p class="sub">已上线 <b>BNB Chain 主网</b>（PancakeSwap V2 可交易），<b>无需连接钱包即可查看链上实时数据</b>；连接浏览器钱包（MetaMask / OKX Wallet 等）后可查询余额、发起转账，并把 LAK 一键添加进钱包（页面直连 RPC，无后端、无第三方库）。</p>
     <div class="grid-2">
       <div class="card">
-        <label>ERC-20 合约地址</label>
+        <label style="font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase">ERC-20 合约地址</label>
         <div class="row">
-          <input id="tokenInput" placeholder="0x..." spellcheck="false" />
-          <button id="loadBtn" class="btn btn-primary">加载</button>
+          <input id="tokenInput" placeholder="0x..." spellcheck="false" value="0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" />
+          <button id="loadBtn" class="btn primary">加载</button>
         </div>
         <div id="tokenMeta" class="meta"></div>
       </div>
@@ -102,136 +195,109 @@
         <div class="row"><input id="toInput" placeholder="收款地址 0x..." spellcheck="false" /></div>
         <div class="row">
           <input id="amountInput" placeholder="数量，如 100" inputmode="decimal" />
-          <button id="sendBtn" class="btn btn-primary">转账</button>
+          <button id="sendBtn" class="btn primary">转账</button>
         </div>
-        <div class="row"><button id="watchBtn" class="btn btn-ghost">添加 LAK 到钱包</button></div>
+        <div class="row"><button id="watchBtn" class="btn">添加 LAK 到钱包</button></div>
         <div id="walletSlot" class="meta"></div>
       </div>
     </div>
     <div id="msg" class="msg"></div>
   </section>
 
-  <section id="econ" class="panel soft">
+  <section id="econ" class="reveal m-panel m-soft">
     <h2>代币经济</h2>
-    <p class="sub">总量恒定 21,000,000 枚，合约层强制硬顶；销毁策略与娱乐 / 电子音乐行业景气指数联动。</p>
-    <div class="table">
-      <div class="tr head"><span>用途</span><span>比例</span><span>数量</span><span>说明</span></div>
-      <div class="tr"><span>生态与演出激励</span><b>35%</b><span>7,350,000</span><span>音乐节、DJ、粉丝任务奖励</span></div>
-      <div class="tr"><span>流动性</span><b>25%</b><span>5,250,000</span><span>DEX / CEX 做市</span></div>
-      <div class="tr"><span>Club 与场地方</span><b>15%</b><span>3,150,000</span><span>夜店会员、票务结算</span></div>
-      <div class="tr"><span>团队</span><b>15%</b><span>3,150,000</span><span>4 年线性解锁</span></div>
-      <div class="tr"><span>国库与空投</span><b>10%</b><span>2,100,000</span><span>多签托管 + 早期用户</span></div>
+    <p class="sub">总量恒定 21,000,000 枚，合约层强制硬顶；以下为生态规划分配，所有代币由对应公开地址持有，合约本身不再具备任何增发、销毁或费率调整能力。</p>
+    <div class="m-alloc">
+      <div class="row head"><span>用途</span><span>比例</span><span>数量</span><span>说明</span></div>
+      <div class="row"><span>生态与演出激励</span><b>35%</b><span>7,350,000</span><span>音乐节、DJ、粉丝任务奖励</span></div>
+      <div class="row"><span>流动性</span><b>25%</b><span>5,250,000</span><span>DEX / CEX 做市</span></div>
+      <div class="row"><span>Club 与场地方</span><b>15%</b><span>3,150,000</span><span>夜店会员、票务结算</span></div>
+      <div class="row"><span>团队</span><b>15%</b><span>3,150,000</span><span>4 年线性解锁（规划）</span></div>
+      <div class="row"><span>国库与空投</span><b>10%</b><span>2,100,000</span><span>公开地址托管 + 早期用户</span></div>
     </div>
 
-    <div class="features">
-      <div class="card mini"><i class="ico">🔥</i><b>行情联动销毁</b><span>娱乐指数 + 电子音乐指数高于基准线时自动提高销毁率，行业越热通缩越强</span></div>
-      <div class="card mini"><i class="ico">🔒</i><b>硬顶不可突破</b><span>MAX_SUPPLY 常量校验，增发超限直接回滚</span></div>
-      <div class="card mini"><i class="ico">📦</i><b>批量分发</b><span>一次交易完成上百地址分成，节省 club 演出结算成本</span></div>
-      <div class="card mini"><i class="ico">🛡️</i><b>合规冻结</b><span>黑名单可冻结可疑地址，满足当地监管要求</span></div>
+    <div class="m-features">
+      <div class="m-mini"><b>永久不可变</b><span>7 类 AccessControl 角色已于 2026-11-01 全量撤销，参数不可再改、无隐藏 owner</span></div>
+      <div class="m-mini"><b>硬顶不可突破</b><span>MAX_SUPPLY 常量校验，任何增发尝试直接回滚</span></div>
+      <div class="m-mini"><b>批量分发</b><span>一次交易完成上百地址分成，节省 club 演出结算成本</span></div>
+      <div class="m-mini"><b>零转账税</b><span>FEE_ROLE 已放弃，转账费率固定为 0，无人可再修改</span></div>
     </div>
   </section>
 
-  <section id="eco" class="panel">
+  <section id="eco" class="reveal m-panel">
     <h2>生态场景</h2>
     <p class="sub">从音乐节门票到深夜 club 的每一笔消费，LAK 都可作为统一结算与激励层。</p>
-    <div class="features">
-      <div class="card mini"><i class="ico">🎫</i><b>票务与 NFT 门票</b><span>演出门票链上化，支持转赠与二级市场版税回流</span></div>
-      <div class="card mini"><i class="ico">🎧</i><b>电子音乐人版税</b><span>串流与演出收入按链上份额自动分发</span></div>
-      <div class="card mini"><i class="ico">🍸</i><b>Club 会员体系</b><span>持币等级对应卡座、酒水与活动优先权</span></div>
-      <div class="card mini"><i class="ico">💜</i><b>粉丝打赏</b><span>Permit 授权 + 批量分发，降低小额打赏手续费</span></div>
+    <div class="m-features">
+      <div class="m-mini"><b>票务与 NFT 门票</b><span>演出门票链上化，支持转赠与二级市场版税回流</span></div>
+      <div class="m-mini"><b>电子音乐人版税</b><span>串流与演出收入按链上份额自动分发</span></div>
+      <div class="m-mini"><b>Club 会员体系</b><span>持币等级对应卡座、酒水与活动优先权</span></div>
+      <div class="m-mini"><b>粉丝打赏</b><span>Permit 授权 + 批量分发，降低小额打赏手续费</span></div>
     </div>
   </section>
 
-  <section id="chain" class="panel soft">
+  <section id="chain" class="reveal m-panel m-soft">
     <h2>多链发行矩阵</h2>
-    <p class="sub">同一套经济模型，三条技术路线并行。</p>
-    <div class="features">
-      <div class="card mini"><i class="ico">⟠</i><b>EVM 全链</b><span>Solidity 合约：Ethereum、Sepolia、BSC、Polygon、Base、Arbitrum、Holesky</span></div>
-      <div class="card mini"><i class="ico">◎</i><b>Solana</b><span>SPL Token-2022，9 位精度，元数据与多签权限（见 chains/solana）</span></div>
-      <div class="card mini"><i class="ico">₿</i><b>Bitcoin</b><span>BRC-20 铭文发行，硬顶 21,000,000（见 chains/bitcoin）</span></div>
-      <div class="card mini"><i class="ico">🌉</i><b>跨链桥</b><span>锁定 + 铸造 / 销毁 + 解锁，保证总流通量恒定</span></div>
+    <p class="sub">当前仅在 BNB Chain（BSC）主网部署。以下其他链与跨链桥均为<b>规划中，尚未上线、未经审计</b>。</p>
+    <div class="m-features">
+      <div class="m-mini"><b>其他 EVM 链（规划）</b><span>Solidity 合约：Ethereum、Sepolia、BSC、Polygon、Base、Arbitrum、Holesky</span></div>
+      <div class="m-mini"><b>Solana</b><span>SPL Token-2022，9 位精度，元数据与多签权限（见 chains/solana）</span></div>
+      <div class="m-mini"><b>Bitcoin</b><span>BRC-20 铭文发行，硬顶 21,000,000（见 chains/bitcoin）</span></div>
+      <div class="m-mini"><b>跨链桥</b><span>锁定 + 铸造 / 销毁 + 解锁，保证总流通量恒定</span></div>
     </div>
   </section>
 
-  <section id="roles" class="panel">
+  <section id="roles" class="reveal m-panel">
     <h2>权限与安全</h2>
-    <p class="sub">基于 OpenZeppelin AccessControl 的角色治理，全部角色可移交多签。</p>
-    <div class="table roles-table">
-      <div class="tr head"><span>角色</span><span>职责</span><span>建议持有者</span></div>
-      <div class="tr"><span>DEFAULT_ADMIN_ROLE</span><b>角色管理 / 资产救援</b><span>Gnosis Safe 多签</span></div>
-      <div class="tr"><span>MINTER_ROLE</span><b>增发（受硬顶限制）</b><span>金库多签</span></div>
-      <div class="tr"><span>BURNER_ROLE</span><b>销毁策略与回收销毁</b><span>经济模型委员会</span></div>
-      <div class="tr"><span>PAUSER_ROLE</span><b>紧急暂停</b><span>安全响应多签（热钱包）</span></div>
-      <div class="tr"><span>COMPLIANCE_ROLE</span><b>黑名单冻结</b><span>合规负责人</span></div>
-      <div class="tr"><span>FEE_ROLE</span><b>手续费与豁免名单</b><span>运营多签</span></div>
-      <div class="tr"><span>ORACLE_ROLE</span><b>上报行业景气指数</b><span>行情预言机 / 数据合作方</span></div>
+    <p class="sub">LAK 合约基于 OpenZeppelin AccessControl 实现 7 类角色治理。<b style="color:var(--up)">截至 2026-11-01，全部角色已由部署者 EOA 全量撤销（renounced），合约进入永久不可变状态</b>——相关函数虽仍在合约代码中，但已没有任何地址有权调用。可在 <a href="https://bscscan.com/address/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6#readContract" target="_blank" rel="noopener" style="text-decoration:underline">BscScan · Read Contract</a> 用 <span class="mono">hasRole</span> 自行核验，或在 <a href="https://bscscan.com/address/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6#events" target="_blank" rel="noopener" style="text-decoration:underline">Events</a> 查看 RoleRevoked 记录。</p>
+    <div class="m-roles">
+      <div class="row head"><span>角色</span><span>原职责</span><span>链上现状</span></div>
+      <div class="row"><span>DEFAULT_ADMIN_ROLE</span><span>角色管理 / 资产救援</span><span class="pill ok">已撤销 ✓</span></div>
+      <div class="row"><span>MINTER_ROLE</span><span>增发（受硬顶限制）</span><span class="pill ok">已撤销 ✓</span></div>
+      <div class="row"><span>BURNER_ROLE</span><span>销毁回收</span><span class="pill ok">已撤销 ✓</span></div>
+      <div class="row"><span>PAUSER_ROLE</span><span>紧急暂停</span><span class="pill ok">已撤销 ✓</span></div>
+      <div class="row"><span>COMPLIANCE_ROLE</span><span>黑名单冻结</span><span class="pill ok">已撤销 ✓</span></div>
+      <div class="row"><span>FEE_ROLE</span><span>手续费与豁免</span><span class="pill ok">已撤销 ✓</span></div>
+      <div class="row"><span>ORACLE_ROLE</span><span>上报行业景气指数</span><span class="pill ok">已撤销 ✓</span></div>
     </div>
-    <div class="features">
-      <div class="card mini"><i class="ico">🔁</i><b>重入防护</b><span>批量转账与资产救援均使用 ReentrancyGuard</span></div>
-      <div class="card mini"><i class="ico">🧮</i><b>溢出防护</b><span>Solidity 0.8.24 内建检查，费率与销毁率链上封顶</span></div>
-      <div class="card mini"><i class="ico">🧰</i><b>外部调用安全</b><span>救援代币使用 SafeERC20，且禁止操作 LAK 自身</span></div>
-      <div class="card mini"><i class="ico">📜</i><b>完整事件日志</b><span>手续费、销毁、指数、黑名单变更全部可追溯</span></div>
+    <div class="m-features">
+      <div class="m-mini"><b>重入防护</b><span>批量转账与资产救援均使用 ReentrancyGuard</span></div>
+      <div class="m-mini"><b>溢出防护</b><span>Solidity 0.8.24 内建检查，费率与销毁率链上封顶</span></div>
+      <div class="m-mini"><b>外部调用安全</b><span>救援代币使用 SafeERC20，且禁止操作 LAK 自身</span></div>
+      <div class="m-mini"><b>完整事件日志</b><span>手续费、销毁、指数、黑名单变更全部可追溯</span></div>
     </div>
   </section>
 
-  <section class="panel">
+  <section class="m-panel">
     <h2>合规声明</h2>
     <div class="card">
-      <p style="margin:0;color:var(--muted);font-size:14.5px">
+      <p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.85">
         项目主体<strong>拟设于</strong>老挝人民民主共和国（Lao PDR）；主体登记与税务合规属路线图<strong>第五阶段</strong>，尚未办理。
-        合规工作按「技术先行、合规分层触发」推进：执行 KYC/AML 与地址黑名单机制、对合作交易所与场地方进行尽职调查，
-        并在合约层提供暂停与冻结能力以应对监管要求。LAK 为生态实用型代币，<strong>不代表股权、收益权，也不构成任何投资回报或价格承诺</strong>；
-        在取得法律意见书之前，不进行任何形式的公众募集、销售或预售，也不提交 CEX 上币申请。
+        合规工作按「技术先行、合规分层触发」推进：执行 KYC/AML 与地址风控机制，对合作交易所与场地方进行尽职调查。
+        LAK 为生态实用型代币，<strong>不代表股权、收益权，也不构成任何投资回报或价格承诺</strong>；
+        合约权限已于 2026-11-01 全量撤销（renounced），代币进入永久不可变状态，<strong>不再具备暂停、冻结、增发或费率调整能力</strong>。
+        当前正推进 PancakeSwap 流动性深化与 CoinGecko / CEX 上币对接；在取得法律意见书之前，不进行任何形式的公众募集、销售或预售。
         参与者应自行评估风险并遵守所在司法辖区法律。
       </p>
     </div>
   </section>
 
-  <section id="faq" class="panel">
+  <section id="faq" class="reveal m-panel m-faq">
     <h2>常见问题</h2>
-    <details><summary>LAK 与 BTC、ETH、SOL 的关系？</summary><p>LAK 是独立发行的生态代币：沿用 BTC 的 2,100 万硬顶稀缺模型，采用 ETH 的 ERC-20 / Permit 合约标准，借鉴 SOL 的高并发低摩擦体验（批量转账、离线授权），并对齐 OKX 生态的流动性通道与自托管钱包体验。详见 <a href="whitepaper.html">白皮书</a>。</p></details>
-    <details><summary>销毁策略如何随行情调整？</summary><p>ORACLE_ROLE 上报娱乐行业指数与电子音乐指数，合约按加权偏离度动态计算销毁率：<code>基础值 + 偏离基点 × 敏感度</code>，并受 maxBurnBps（≤5%）封顶；行业越热，销毁越多。</p></details>
-    <details><summary>手续费默认多少？</summary><p>默认 0。可由 FEE_ROLE 开启，上限 5%，并可对流动性池、金库、club 结算账户设置豁免。</p></details>
-    <details><summary>如何部署到我自己的链上？</summary><p><code>npm install</code> → 配置 <code>.env</code> → <code>npx hardhat run scripts/deploy.js --network sepolia</code>，部署结果写入 <code>deployments/&lt;网络&gt;.json</code>，再用 <code>npx hardhat verify</code> 验证源码。</p></details>
-    <details><summary>Solana 与 Bitcoin 版本如何发行？</summary><p>见 <code>chains/solana</code>（SPL Token-2022 命令行与脚本）与 <code>chains/bitcoin</code>（BRC-20 铭文 deploy/mint JSON）。</p></details>
+    <details><summary>LAK 与 BTC、ETH、SOL、OKX 有关联吗？</summary><p>没有关联。LAK 是独立发行的 BNB Chain 代币，仅在技术上采用 2,100 万固定上限、ERC-20 / Permit 等公开标准，未获任何上述项目或机构的背书、合作或投资。</p></details>
+    <details><summary>LAK 当前还会销毁或调整费率吗？</summary><p>BURNER_ROLE 与 FEE_ROLE 已于 2026-11-01 撤销，合约不再具备任何销毁或费率调整能力；总供应量永久固定为 21,000,000，转账费率永久为 0。</p></details>
+    <details><summary>合约还能被暂停或冻结地址吗？</summary><p>不能。PAUSER_ROLE 与 COMPLIANCE_ROLE 均已撤销，合约无暂停、无黑名单能力，任何地址都无法单方面干预持币或转账。</p></details>
+    <details><summary>合约经过安全审计了吗？</summary><p>尚未经过第三方安全审计。项目内部有 32 项单元测试，并公开了<a href="/contract-review.html" style="text-decoration:underline">开发者合约审查报告</a>（非安全审计）。请自行评估风险。</p></details>
   </section>
-</main>
 
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">
-        <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
-        <strong>LAK</strong>
-      </div>
-      <p style="color:var(--muted);font-size:14.5px;margin:0">面向全球娱乐、电子音乐与夜店场景的去中心化生态代币。</p>
-    </div>
-    <div>
-      <h4>产品</h4>
-      <ul>
-        <li><a href="#app">链上交互</a></li>
-        <li><a href="pool.html">流动性池</a></li>
-        <li><a href="industry-index.html">行业指数</a></li>
-        <li><a href="industry-data.html">指数数据</a></li>
-        <li><a href="onchain-activity.html">链上活动总览</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>资源</h4>
-      <ul>
-        <li><a href="#econ">代币经济</a></li>
-        <li><a href="#roles">权限与安全</a></li>
-        <li><a href="#faq">常见问题</a></li>
-        <li><a href="whitepaper.html">白皮书</a></li>
-        <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
-        <li><a href="contract-review.html">合约审查报告</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-copy">LAK © 2026 · MIT License · 品牌域名 LAKBTC.com · 本页面为技术与品牌展示，不构成投资建议。</div>
-</footer>
-
-<script src="assets/js/cyber-bg.js?v=1"></script>
-<script src="assets/js/token.js?v=9" type="module"></script>
+  </main>
+<div class="wrap"><footer class="site-footer"><div class="cols">
+<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
+<div><h4>产品</h4><ul><li><a href="/pool.html">行情 · K 线</a></li><li><a href="/buy.html">如何购买</a></li><li><a href="/onchain-activity.html">链上活动</a></li><li><a href="/industry-index.html">行业指数</a></li><li><a href="/industry-data.html">指数数据</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/whitepaper.html">白皮书</a></li><li><a href="/whitepaper-en.html">Whitepaper (EN)</a></li><li><a href="/contract-review.html">合约审查报告</a></li><li><a href="/consulting.html">技术顾问服务</a></li></ul></div>
+<div><h4>核验</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li><li><a href="https://dexscreener.com/bsc/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">DexScreener</a></li></ul></div>
+</div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
+</div>
+<script src="/assets/js/token.js?v=20261101e" type="module"></script>
+<script src="/assets/js/site.js?v=20261101" defer></script>
 </body>
 </html>

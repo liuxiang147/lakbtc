@@ -25,10 +25,17 @@ Windows 的 C:\\WINDOWS\\system32\\convert.exe 是**磁盘格式转换工具**�
   python scripts/crop-eye-triangle.py --mask
       额外输出一张**沿三角形边缘抠空**（背景透明）的版本 assets/img/eye-triangle-cut.png
 """
+import sys
+
+sys.exit(
+    "retired: the official LAK logo is assets/img/lak-logo.svg "
+    "(same mark as assets/brand/ and listing-assets/). "
+    "This script crops the old eye mark and must not be run."
+)
+
 import argparse
 import glob
 import os
-import sys
 
 try:
     from PIL import Image, ImageFilter, ImageEnhance, ImageOps, ImageDraw, ImageFont

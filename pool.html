@@ -1,234 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAKBTC · LAK / USDT 流动性池</title>
-<meta name="description" content="LAKBTC.COM 流动性池链上行情：直接读取 Uniswap V2 交易对的链上事件日志，USDT 口径由链上预言机折算，公开可验证。当前为 Sepolia 测试网演练数据。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/board.css?v=4">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<title>LAK / WBNB 行情 · K 线 · LAKBTC.com</title>
+<meta name="description" content="LAK / WBNB（PancakeSwap V2，BNB Chain）实时行情：OKX 风格 K 线（1m–1D、MA、成交量）、最新成交、流动性与 24h 数据。" />
+<link rel="canonical" href="https://lakbtc.com/pool.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://lakbtc.com/pool.html" />
+<link rel="alternate" hreflang="en" href="https://lakbtc.com/en/pool.html" />
+<link rel="alternate" hreflang="x-default" href="https://lakbtc.com/pool.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LAKBTC" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://lakbtc.com/pool.html" />
+<meta property="og:title" content="LAK / WBNB 行情 · K 线 · LAKBTC.com" />
+<meta property="og:description" content="LAK / WBNB（PancakeSwap V2，BNB Chain）实时行情：OKX 风格 K 线（1m–1D、MA、成交量）、最新成交、流动性与 24h 数据。" />
+<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LAK / WBNB 行情 · K 线 · LAKBTC.com" />
+<meta name="twitter:description" content="LAK / WBNB（PancakeSwap V2，BNB Chain）实时行情：OKX 风格 K 线（1m–1D、MA、成交量）、最新成交、流动性与 24h 数据。" />
+<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <style>
-  /* 兑换面板专用布局；按钮 / 输入框 / 卡片等一律复用 board.css，此处不重复定义 */
-  #swap-card .swap-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-  #swap-card .swap-cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  #swap-card .swap-cell > label { font-size: 11.5px; color: var(--muted); }
-  #swap-card .swap-cell-narrow { max-width: 132px; }
-  #swap-card .swap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  #swap-card .swap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 16px 0 8px; flex-wrap: wrap; }
-  #swap-card .swap-head > span:first-child { font-size: 12px; font-weight: 700; color: var(--text); }
-  #swap-card .swap-quote { font-size: 12.5px; color: var(--muted); line-height: 1.8; }
-  #swap-card .swap-line { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
-  #swap-card .swap-line small { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--dim); }
-  #swap-card .swap-line > b { color: var(--text); font-weight: 700; }
-  #swap-card .wallet-pick { padding: 3px 10px; font-size: 12px; }
-
-  /* 分子结构图例（配色刻意避开绿 / 品红 —— 那两个在本项目里是涨跌语义色） */
-  #flow-card .flow-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
-  #flow-card .flow-legend > span { display: inline-flex; align-items: center; gap: 6px; }
-  #flow-card .flow-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
-  #flow-card .flow-dot.lak { background: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
-  #flow-card .flow-dot.weth { background: #a855f7; box-shadow: 0 0 10px rgba(168, 85, 247, 0.8); }
-  #flow-card canvas { cursor: pointer; }
+#swap-card .swap-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#swap-card .swap-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
+#swap-card .swap-cell>label{font-size:11.5px;color:var(--muted)}
+#swap-card .swap-actions{display:flex;gap:8px;flex-wrap:wrap}
+#swap-card .swap-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+#swap-card .swap-head>span:first-child{font-size:12px;font-weight:700;color:var(--text)}
+#swap-card .swap-quote{font-size:12.5px;color:var(--muted);line-height:1.8}
+#swap-card .swap-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--border)}
+#swap-card .swap-line small{margin-left:6px;font-size:11px;font-weight:400;color:var(--dim)}
+#swap-card .swap-line>b{color:var(--text);font-weight:700}
+#swap-card .wallet-pick{padding:3px 10px;font-size:12px}
+.side{display:grid;gap:16px;align-content:start}
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-mark">₿</div>
-      <div>
-        <div class="brand-name">LAK<span>BTC</span></div>
-        <div class="brand-sub">Liquidity Pool</div>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="index.html">官网</a>
-      <a href="pool.html" class="active">流动性池</a>
-      <a href="industry-index.html">行业指数</a>
-      <a href="industry-data.html">指数数据</a>
-    </nav>
-    <div class="topbar-right">
-      <div id="status-slot"></div>
-      <button class="btn" id="btn-refresh" title="立即刷新">↻ 刷新</button>
-      <button class="btn primary" id="btn-auto" data-on="0" title="自动刷新">自动 60s：关</button>
-    </div>
+    <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
+    <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/pool.html" class="active" aria-current="page">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html">行业指数</a></nav>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/pool.html" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
   </div>
 </header>
-
-<main class="wrap">
-
-  <div class="banner warn">
-    <b>Sepolia 测试网演练数据</b> · 本页所有价格与成交量均来自测试网链上真实事件，但测试网资产
-    <b>没有市场价值</b>，该价格不构成任何定价、参考价或投资依据。
-    链上<b>不存在 LAK/USDT 交易对</b>：USDT 口径由本池 LAK/WETH 储备比 ×
-    <b>链上预言机 ETH/USD</b> 折算而来，汇率在构建期固定，详见页脚与「池子信息」。
-  </div>
-
-  <!-- KPI -->
-  <section class="section">
-    <div class="grid kpi-grid">
-      <div class="card kpi">
-        <div class="kpi-label">1 USDT 兑换</div>
-        <div class="kpi-value" id="kpi-price">—</div>
-        <div class="kpi-foot" id="kpi-price-foot">—</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-label">LAK 估值变化</div>
-        <div class="kpi-value" id="kpi-change">—</div>
-        <div class="kpi-foot" id="kpi-change-foot">—</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-label">池内储备</div>
-        <div class="kpi-value" id="kpi-res-lak">—</div>
-        <div class="kpi-foot" id="kpi-res-weth">—</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-label">累计成交</div>
-        <div class="kpi-value" id="kpi-trades">—</div>
-        <div class="kpi-foot">笔（链上 Swap 事件）</div>
-      </div>
-      <div class="card kpi">
-        <div class="kpi-label">累计成交量</div>
-        <div class="kpi-value" id="kpi-volume">—</div>
-        <div class="kpi-foot">以 WETH 计（池内对手资产）</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 兑换 -->
-  <section class="card section" id="swap-card">
-    <div class="card-head">
-      <div class="card-title">兑换 LAK <small>用浏览器钱包在本池直接买卖</small></div>
-      <div id="swap-wallet"></div>
-    </div>
-
-    <div class="swap-form">
-      <div class="swap-cell">
-        <label>方向</label>
-        <div class="seg" id="swap-dir">
-          <button type="button" data-dir="buy" class="active">ETH → LAK</button>
-          <button type="button" data-dir="sell">LAK → ETH</button>
-        </div>
-      </div>
-      <div class="swap-cell">
-        <label id="swap-in-label">支付 (ETH)</label>
-        <input id="swap-in" type="number" min="0" step="any" placeholder="0.001" inputmode="decimal">
-      </div>
-      <div class="swap-cell swap-cell-narrow">
-        <label>滑点上限</label>
-        <select id="swap-slippage">
-          <option value="0.5">0.5%</option>
-          <option value="1" selected>1%</option>
-          <option value="2">2%</option>
-          <option value="5">5%</option>
-        </select>
-      </div>
-      <div class="swap-cell">
-        <label>操作</label>
-        <div class="swap-actions">
-          <button type="button" class="btn" id="swap-connect">连接钱包</button>
-          <button type="button" class="btn primary" id="swap-go" disabled>兑换</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="swap-head">
-      <span id="swap-out-label">获得 (LAK)</span>
-      <span id="swap-bal" class="hint">连接钱包后显示余额</span>
-    </div>
-    <div id="swap-quote" class="swap-quote">输入数量后自动报价</div>
-
-    <div id="swap-msg" class="hint" style="margin-top:8px"></div>
-
-    <div id="swap-warn" class="notice-inline" style="display:none">
-      <div class="notice-inline-title" id="swap-warn-title">—</div>
-      <div id="swap-warn-text" class="hint">—</div>
-    </div>
-
-    <div class="hint" style="margin-top:12px">
-      报价直接读链上 <span class="mono">Router.getAmountsOut()</span>，<b>不使用本地公式</b>；
-      连接时会核验 Router 与池子属于同一套协议（<span class="mono">factory()</span> / <span class="mono">WETH()</span>），
-      不通过则直接禁用兑换。<br>
-      首次卖出需先授权一次：额度<b>恰好等于本次数量</b>，非无限授权。
-      ⚠️ 本池储备很浅，大额交易会明显推动价格 —— 请从小额开始。
-      测试网资产<b>没有市场价值</b>，本面板仅用于机制演练，不构成投资建议。
-    </div>
-  </section>
-
-  <!-- 流动性分子结构 -->
-  <section class="card section" id="flow-card">
-    <div class="card-head">
-      <div class="card-title">流动性分子结构 <small id="flow-unit">加载中…</small></div>
-      <div class="flow-legend">
-        <span><i class="flow-dot lak"></i>LAK</span>
-        <span><i class="flow-dot weth"></i>WETH</span>
-      </div>
-    </div>
-    <div class="chart-box" style="height:340px"><canvas id="flow-canvas"></canvas></div>
-    <div id="flow-msg" class="hint" style="margin-top:10px">加载中…</div>
-  </section>
-
-  <!-- K 线主图 -->
-  <section class="card section">
-    <div class="card-head">
-      <div class="card-title">LAK / USDT K 线 <small id="chart-count">加载中…</small></div>
-      <div class="seg" id="gran-seg">
-        <button data-ms="0" class="active">自动</button>
-        <button data-ms="3600000">1H</button>
-        <button data-ms="14400000">4H</button>
-        <button data-ms="86400000">1D</button>
-      </div>
-    </div>
-    <div class="chart-box" style="height:380px"><canvas id="pool-chart"></canvas></div>
-    <div class="hint" style="margin-top:10px">
-      报价为 <b>1 USDT 兑换的 LAK 数量</b>。
-      ⚠️ 因此曲线<b>数值下降 = LAK 相对 USDT 升值</b>（同样的 USDT 能换到的 LAK 变少）——
-      上方「LAK 估值变化」卡片已改用 1 LAK 计价，升值为正、显示为绿。
-    </div>
-
-    <div id="chart-empty" class="notice-inline" style="display:none">
-      <div class="notice-inline-title">K 线数据不足</div>
-      <div id="chart-empty-text" class="hint">—</div>
-    </div>
-  </section>
-
-  <!-- 成交明细 + 池子信息 -->
-  <div class="grid main-grid section">
-    <div class="card">
-      <div class="card-head"><div class="card-title">成交明细 <small>源自链上 Swap 事件</small></div></div>
-      <div class="table-wrap">
-        <table class="data">
-          <thead>
-            <tr>
-              <th>时间</th><th>方向</th><th>支付</th><th>获得</th><th>均价 LAK/USDT</th><th>区块</th><th>交易</th>
-            </tr>
-          </thead>
-          <tbody id="trade-body"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-title">池子信息</div></div>
-      <table class="data kv">
-        <tbody id="pool-info"><tr><td>加载中…</td><td></td></tr></tbody>
-      </table>
-      <div class="hint" style="margin-top:12px">
-        K 线由链上 <span class="mono">Sync</span> 事件的储备比值聚合而成，每个价格点都可在区块浏览器复核。
-        成交稀少时图会稀疏 —— 本页<b>不使用任何模拟或补齐数据</b>。
-      </div>
+<main class="wrap page-main">
+  <div class="tk-head">
+    <div class="tk-name"><img src="/assets/img/lak-logo-128.png?v=7" alt="LAK" width="40" height="40" /><div><b>LAK / WBNB</b><small>PancakeSwap V2 · BNB Chain</small></div></div>
+    <div><span class="tk-price" id="tk-price">—</span><span class="tk-chg" id="tk-chg">—</span></div>
+    <div class="tk-stats">
+      <div>流动性<b id="st-liq">—</b></div>
+      <div>24h 成交额<b id="st-vol">—</b></div>
+      <div>市值 (FDV)<b id="st-fdv">—</b></div>
+      <div>24h 买 / 卖<b id="st-tx">—</b></div>
     </div>
   </div>
-
-  <footer class="footer">
-    <div>LAKBTC.COM · 数据来自链上事件日志与链上预言机，公开可验证。测试网演练数据，不构成投资建议或任何价格承诺。</div>
-    <div id="foot-src" class="mono">—</div>
-  </footer>
+  <div class="banner warn" id="liq-warn">池子流动性仅约 <b>—</b>，任何交易都会明显推动价格；价格不构成投资参考。</div>
+  <section class="card kl-card" style="margin-top:16px">
+    <div class="kl-bar">
+      <div class="kl-tfs" id="kl-tfs" role="group" aria-label="周期"></div>
+      <div class="kl-tog">
+        <button type="button" id="kl-ma-btn" aria-pressed="true">MA</button>
+        <span id="kl-unit" style="display:flex;gap:2px"><button type="button" data-unit="price" class="active">价格</button><button type="button" data-unit="mcap">市值</button></span>
+      </div>
+    </div>
+    <div class="kl-box" id="kl-box"><div class="kl-legend" id="kl-legend"></div><div class="kl-ma" id="kl-ma"></div><div class="kl-empty" id="kl-empty">该周期暂无成交 K 线（成交稀少）。</div></div>
+    <div class="kl-note"><span>USD 计价 · 数据：GeckoTerminal（K 线、成交）· DexScreener（价格、流动性）</span><span id="kl-status">—</span></div>
+  </section>
+  <div class="pool-grid">
+    <section class="card">
+      <div class="card-head"><div class="card-title">最新成交 <small>GeckoTerminal</small></div></div>
+      <div class="table-wrap"><table class="data trades"><thead><tr><th>时间</th><th>方向</th><th class="r">价格</th><th class="r">LAK</th><th class="r">金额</th><th>交易</th></tr></thead><tbody id="trade-body"><tr><td colspan="6" class="empty">加载中…</td></tr></tbody></table></div>
+    </section>
+    <div class="side">
+    <section class="card" id="swap-card">
+      <div class="card-head"><div class="card-title">兑换 LAK <small>浏览器钱包直连 PancakeSwap V2 Router</small></div><div id="swap-wallet"></div></div>
+      <div class="swap-form">
+        <div class="swap-cell"><label>方向</label><div class="seg" id="swap-dir"><button type="button" data-dir="buy" class="active">BNB → LAK</button><button type="button" data-dir="sell">LAK → BNB</button></div></div>
+        <div class="swap-cell"><label id="swap-in-label" for="swap-in">支付 (BNB)</label><input id="swap-in" type="number" min="0" step="any" placeholder="0.001" inputmode="decimal"></div>
+        <div class="swap-cell swap-cell-narrow"><label for="swap-slippage">滑点上限</label><select id="swap-slippage"><option value="0.5">0.5%</option><option value="1" selected>1%</option><option value="2">2%</option><option value="5">5%</option></select></div>
+        <div class="swap-cell"><label>操作</label><div class="swap-actions"><button type="button" class="btn" id="swap-connect">连接钱包</button><button type="button" class="btn primary" id="swap-go" disabled>兑换</button></div></div>
+      </div>
+      <div class="swap-head"><span id="swap-out-label">获得 (LAK)</span><span id="swap-bal" class="hint">连接钱包后显示余额</span></div>
+      <div id="swap-quote" class="swap-quote">输入数量后自动报价</div>
+      <div id="swap-msg" class="hint" style="margin-top:8px"></div>
+      <div id="swap-warn" class="notice-inline" style="display:none"><div class="notice-inline-title" id="swap-warn-title">—</div><div id="swap-warn-text" class="hint">—</div></div>
+      <div class="hint" style="margin-top:12px">报价直接读链上 <span class="mono">Router.getAmountsOut()</span>；卖出首次授权额度恰好等于本次数量，非无限授权。池子很浅，请从小额开始。也可直接在 <a href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener" style="text-decoration:underline">PancakeSwap</a> 交易。</div>
+    </section>
+    <section class="card"><div class="card-head"><div class="card-title">池子信息</div></div><table class="data kv"><tbody><tr><td>交易对</td><td style="text-align:right"><a class="mono" href="https://bscscan.com/address/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">0x309c6530…8c1a4b</a></td></tr><tr><td>LAK 合约</td><td style="text-align:right"><a class="mono" href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">0x53f6d1fa…780fb6</a></td></tr><tr><td>协议</td><td style="text-align:right">PancakeSwap V2 · LAK / WBNB</td></tr><tr><td>1 LAK =</td><td style="text-align:right"><span id="st-native">—</span></td></tr><tr><td>总量</td><td style="text-align:right">21,000,000 LAK</td></tr><tr><td>转账税</td><td style="text-align:right">0%</td></tr></tbody></table></section>
+    </div>
+  </div>
+<footer class="site-footer"><div class="cols">
+<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
+<div><h4>产品</h4><ul><li><a href="/pool.html">行情 · K 线</a></li><li><a href="/buy.html">如何购买</a></li><li><a href="/onchain-activity.html">链上活动</a></li><li><a href="/industry-index.html">行业指数</a></li><li><a href="/industry-data.html">指数数据</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/whitepaper.html">白皮书</a></li><li><a href="/whitepaper-en.html">Whitepaper (EN)</a></li><li><a href="/contract-review.html">合约审查报告</a></li><li><a href="/consulting.html">技术顾问服务</a></li></ul></div>
+<div><h4>核验</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li><li><a href="https://dexscreener.com/bsc/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">DexScreener</a></li></ul></div>
+</div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
 </main>
-
-<script type="module" src="assets/js/swap.js?v=1"></script>
-<script type="module" src="assets/js/pool-flow.js?v=3"></script>
-<script type="module" src="assets/js/pool.js?v=12"></script>
+<script src="/assets/vendor/lightweight-charts.standalone.production.js?v=4.2.3"></script>
+<script type="module" src="/assets/js/kline.js?v=20261101e"></script>
+<script type="module" src="/assets/js/swap.js?v=20261101"></script>
+<script src="/assets/js/site.js?v=20261101" defer></script>
 </body>
 </html>
