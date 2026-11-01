@@ -1,0 +1,25 @@
+{
+  "network": "bsc",
+  "chainId": 56,
+  "pair": "0x309c6530f8950996B8bD1B6B1889fFFe7d8c1a4b",
+  "token": "0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6",
+  "tokenSymbol": "LAK",
+  "priceUnit": "LAK per USDT",
+  "nativeQuoteSymbol": "WBNB",
+  "protocol": "PancakeSwap V2",
+  "factory": "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73",
+  "router": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+  "wbnb": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+  "createBlock": 127730393,
+  "latestBlock": 127730393,
+  "exportedAt": "2026-10-15T05:26:33.539Z",
+  "reserves": {
+    "r0": "1000000000000000000000000",
+    "r1": "10000000000000000"
+  },
+  "lpSupply": "99999999999999999",
+  "quoteNote": "池内为 LAK/WBNB 对。实时价格、K 线与成交来自 GeckoTerminal / DexScreener。",
+  "points": [],
+  "note": "由 scripts/autoAfterPair.js 从 BSC 主网链上自动导出，不含任何模拟或补齐数据",
+  "lpNote": "LP 持有情况以链上为准（GoPlus 2026-11-01 显示 11 个 LP 持有地址，均未锁定）。"
+}

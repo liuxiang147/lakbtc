@@ -2,36 +2,51 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
 <title>LAK 白皮书 · 全球娱乐与电子音乐生态代币 · LAKBTC.com</title>
 <meta name="description" content="LAK 白皮书：面向全球娱乐、电子音乐与 Club 场景的去中心化实用型代币。恒定硬顶 21,000,000、行情联动销毁、多链发行（EVM / Solana / BRC-20）、七角色权限治理与多签。" />
-<link rel="icon" href="assets/img/lak-logo.svg?v=4" />
-<link rel="stylesheet" href="assets/css/style.css?v=3" />
-<link rel="stylesheet" href="assets/css/doc.css?v=2" />
+<link rel="canonical" href="https://lakbtc.com/whitepaper.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://lakbtc.com/whitepaper.html" />
+<link rel="alternate" hreflang="en" href="https://lakbtc.com/whitepaper-en.html" />
+<link rel="alternate" hreflang="x-default" href="https://lakbtc.com/whitepaper.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LAKBTC" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://lakbtc.com/whitepaper.html" />
+<meta property="og:title" content="LAK 白皮书 · 全球娱乐与电子音乐生态代币 · LAKBTC.com" />
+<meta property="og:description" content="LAK 白皮书：面向全球娱乐、电子音乐与 Club 场景的去中心化实用型代币。恒定硬顶 21,000,000、行情联动销毁、多链发行（EVM / Solana / BRC-20）、七角色权限治理与多签。" />
+<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LAK 白皮书 · 全球娱乐与电子音乐生态代币 · LAKBTC.com" />
+<meta name="twitter:description" content="LAK 白皮书：面向全球娱乐、电子音乐与 Club 场景的去中心化实用型代币。恒定硬顶 21,000,000、行情联动销毁、多链发行（EVM / Solana / BRC-20）、七角色权限治理与多签。" />
+<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/doc.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
 </head>
-<body class="doc-page">
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
+    <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/pool.html">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html" class="active" aria-current="page">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html">行业指数</a></nav>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
+  </div>
+</header>
+
 
 <div class="notice"><span><b>LAK 白皮书 v1.0 草案</b> · 恒定硬顶 21,000,000 · 多链发行 · 源码开源可验证</span></div>
 
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html">
-      <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
-      <div>
-        <strong>LAK</strong>
-        <em>LAKBTC.COM · Entertainment / Electronic Music / Club</em>
-      </div>
-    </a>
-    <nav>
-      <a href="index.html#econ">Tokenomics</a>
-      <a href="index.html#eco">Ecosystem</a>
-      <a href="pool.html">流动性池</a>
-      <a href="industry-index.html">行业指数</a>
-      <a class="on" href="whitepaper.html">白皮书</a>
-    </nav>
-    <a class="btn btn-primary" href="index.html">返回首页</a>
-  </div>
-</header>
+
 
 <main class="doc">
   <article class="doc-body">
@@ -128,7 +143,7 @@
 <li><strong>零费率为默认</strong>：转账手续费默认 0，可由治理方开启，上限 5%</li>
 <li><strong>七角色权限治理</strong>：基于 OpenZeppelin <code>AccessControl</code>，全部分权可移交多签钱包</li>
 <li><strong>三链并行</strong>：EVM 全链 + Solana SPL + Bitcoin BRC-20，通过锁定 / 铸造机制保证总流通量恒定</li>
-<li><strong>源码开源可验证</strong>：合约已部署并完成区块浏览器源码验证，任何人可独立审计</li>
+<li><strong>源码公开可审计</strong>：合约已在 BSC 主网部署，完整源码随本白皮书与仓库公开，可独立审计；区块浏览器源码验证入口见附录 A</li>
 </ul>
 <hr>
 <h2 id="2-行业背景与问题">2. 行业背景与问题</h2>
@@ -342,7 +357,7 @@
 <td>安全的外部代币调用（资产救援）</td>
 </tr>
 </tbody></table></div>
-<p><strong>编译器设置</strong>：Solidity <code>0.8.24</code>，优化器开启（runs = 200），EVM 版本 <code>paris</code>。</p>
+<p><strong>编译器设置</strong>：Solidity <code>0.8.26</code>，优化器开启（runs = 200），EVM 版本 <code>cancun</code>。</p>
 <h3 id="5-2-核心能力">5.2 核心能力</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -410,9 +425,9 @@
 <p><strong>外部调用安全</strong></p>
 <p>资产救援功能只允许操作<strong>非 LAK 自身</strong>的 ERC-20 代币（<code>rescueToken</code> 中显式校验 <code>token != address(this)</code>），杜绝管理员借助救援函数抽走本币的可能；同时使用 <code>SafeERC20</code> 与 <code>nonReentrant</code>。</p>
 <p><strong>完整事件日志</strong></p>
-<p><code>FeeUpdated</code>、<code>AddressBlocked</code>、<code>IndustryIndexUpdated</code>、<code>BurnPolicyUpdated</code>、<code>BurnFromAccount</code>、<code>TokensRescued</code> 等事件覆盖全部治理动作，可被区块浏览器与第三方监控实时追踪。</p>
+<p><code>FeeUpdated</code>、<code>BurnParamsUpdated</code>、<code>IndicesUpdated</code>、<code>BlacklistUpdated</code>、<code>FeeExemptionUpdated</code>、<code>BurnExemptionUpdated</code>、<code>FeeRecipientUpdated</code>、<code>BatchTransfer</code>、<code>TokensRescued</code> 以及标准 <code>Transfer</code> / <code>Approval</code> 事件覆盖全部治理动作，可被区块浏览器与第三方监控实时追踪。</p>
 <p><strong>测试覆盖</strong></p>
-<p>项目包含 <strong>51 项单元测试</strong>，覆盖发行、销毁、手续费、黑名单、暂停、行情联动策略、批量转账、权限边界、防御分支与治理参数边界等场景，<strong>语句覆盖 100%、分支覆盖 96.74%</strong>。<strong>测试通过不等于安全保证</strong>，正式发行前需经第三方审计（见第 9 节）。</p>
+<p>项目包含 <strong>32 项单元测试</strong>，覆盖发行、销毁、销毁授权（<code>burnFrom</code>）、手续费、动态销毁、黑名单、暂停、批量转账、资产救援、EIP-2612 授权、权限边界与治理参数边界等场景；对 <code>LAKToken.sol</code> 的<strong>语句覆盖 100%、函数覆盖 100%、行覆盖 100%、分支覆盖 72.09%</strong>。<strong>测试通过不等于安全保证</strong>，正式发行前需经第三方审计（见第 9 节）。</p>
 <hr>
 <h2 id="6-多链发行矩阵">6. 多链发行矩阵</h2>
 <p>LAK 采用「同一经济模型、三条技术路线并行」的发行策略：</p>
@@ -431,7 +446,7 @@
 <td>ERC-20 + Permit 合约</td>
 <td>18</td>
 <td>21,000,000</td>
-<td>已部署测试网（Sepolia）并通过源码验证</td>
+<td>已部署：BSC 主网（chainId 56）与Sepolia 测试网（chainId 11155111）；地址见附录 A</td>
 </tr>
 <tr>
 <td><strong>Solana</strong></td>
@@ -593,13 +608,14 @@
 </tbody></table></div>
 <h3 id="8-2-权限移交原则">8.2 权限移交原则</h3>
 <ul>
-<li><strong>部署即移交</strong>：主网部署时可直接通过 <code>MULTISIG</code> 参数将所有角色授予多签钱包，并撤销部署者权限</li>
+<li><strong>部署即移交</strong>：构造函数第 4 个参数 <code>admin</code> 决定权限归属。传入多签地址即可让全部七类角色<b>在部署瞬间就归多签</b>，部署者不留任何权限；若因故先用部署者地址，也须在同一天内通过 <code>grantRole</code> + <code>renounceRole</code> 完成移交</li>
+<li><strong>无部署者后门</strong>：合约不存在任何"部署者专属"权限，角色完全由 <code>DEFAULT_ADMIN_ROLE</code> 控制；多签一旦接管，部署者私钥泄露也无法增发、冻结或暂停</li>
 <li><strong>最小权限</strong>：每个角色只授予必要的持有者，避免单点控制全部能力</li>
 <li><strong>可审计</strong>：所有授权与撤销动作均产生链上事件</li>
 <li><strong>可撤销</strong>：<code>DEFAULT_ADMIN_ROLE</code> 可随时收回任一角色的授权</li>
 </ul>
 <blockquote>
-<p>项目已在测试网完成完整的治理演练：创建多签 → 授予全部七类角色 → 由多签执行批量撤销部署者权限 → 验证部署者调用被合约拒绝 → 将多签扩展为 <strong>3 持有人 / 2 签</strong> → 验证多签执行链路（含签名收集与阈值校验）。</p>
+<p>治理交接流程为：创建多签 → 授予全部七类角色 → 撤销部署者权限 → 验证部署者调用被合约拒绝 → 按需将多签扩展为 <strong>3 持有人 / 2 签</strong>（含签名收集与阈值校验）。上述流程的<strong>合约侧行为已由自动化测试验证</strong>（角色授予、越权调用回滚、角色撤销后调用失败等场景均有用例覆盖）；多签服务本身的签名与阈值校验由 Gnosis Safe 标准实现，不在本项目合约范围内。</p>
 </blockquote>
 <h3 id="8-3-治理演进方向">8.3 治理演进方向</h3>
 <div class="table-wrap"><table>
@@ -649,7 +665,7 @@
 <td>✅</td>
 </tr>
 <tr>
-<td>溢出防护（Solidity 0.8.24 内建）</td>
+<td>溢出防护（Solidity 0.8.26 内建）</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -661,7 +677,7 @@
 <td>✅</td>
 </tr>
 <tr>
-<td>单元测试（<strong>51 项</strong>）</td>
+<td>单元测试（<strong>32 项</strong>）</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -724,7 +740,7 @@
 </thead>
 <tbody><tr>
 <td><strong>第一阶段 · 合约与基础设施</strong></td>
-<td>合约开发与测试（51 项）；多链发行方案；品牌与官网；测试网部署与源码验证；多签权限移交演练</td>
+<td>合约开发与测试（32 项）；多链发行方案；品牌与官网；测试网部署与源码验证；多签权限移交演练</td>
 <td>—</td>
 <td>✅ 已完成</td>
 </tr>
@@ -972,9 +988,14 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><strong>BSC 主网</strong>（chainId 56）</td>
+<td><code>0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6</code></td>
+<td><strong>已部署</strong>；恒定硬顶 21,000,000；初始铸造 21,000,000 全部归部署地址，七类角色均在部署地址</td>
+</tr>
+<tr>
 <td>Sepolia 测试网（chainId 11155111）</td>
 <td><code>0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6</code></td>
-<td>已部署，源码已验证</td>
+<td>已部署；<b>该版本总供应为 6,300,000，与主网 21,000,000 硬顶不一致，仅作技术验证，不代表发行参数</b></td>
 </tr>
 <tr>
 <td>Ethereum 主网</td>
@@ -982,15 +1003,16 @@
 <td>未部署</td>
 </tr>
 <tr>
-<td>BNB Chain</td>
+<td>Polygon / Base / Arbitrum</td>
 <td>待定</td>
 <td>未部署</td>
 </tr>
 </tbody></table></div>
-<p><strong>测试网多签地址</strong>（权限接管方，持有全部七类角色）：<code>0x61019DaD671064a840666241685E98cd973870D3</code></p>
+<p><strong>主网权限现状</strong>：BSC 主网合约的七类角色目前由部署地址 <code>0x98130a6370dc26180b7a6d19fc45ef9ece4dbfa9</code> 持有，<b>尚未移交多签（见 8.2 节处理方案）</b>。移交完成前，该地址私钥即等同合约管理员权限。</p>
+<p><strong>测试网多签地址</strong>（已核验持有 Sepolia 合约 <code>DEFAULT_ADMIN_ROLE</code>）：<code>0x61019DaD671064a840666241685E98cd973870D3</code></p>
 <p><strong>测试网流动性池</strong>（Uniswap V2 · LAK/WETH）：<code>0xa948CE83ca05DdED1A1Ad2027c7C5a3eD3b910C2</code></p>
 <blockquote>
-<p>上述地址仅用于<strong>技术验证</strong>。测试网资产没有市场价值，池中的初始比例不构成任何定价、参考价或价格承诺。</p>
+<p>上述 Sepolia 地址仅用于<strong>技术验证</strong>。测试网资产没有市场价值，池中的初始比例不构成任何定价、参考价或价格承诺。BSC 主网交易对与流动性安排见官网池页面。</p>
 </blockquote>
 <h3 id="附录-b-关键技术参数">附录 B · 关键技术参数</h3>
 <div class="table-wrap"><table>
@@ -1002,7 +1024,7 @@
 </thead>
 <tbody><tr>
 <td>Solidity 版本</td>
-<td>0.8.24</td>
+<td>0.8.26</td>
 </tr>
 <tr>
 <td>优化器</td>
@@ -1010,7 +1032,7 @@
 </tr>
 <tr>
 <td>EVM 版本</td>
-<td>paris</td>
+<td>cancun</td>
 </tr>
 <tr>
 <td>OpenZeppelin Contracts</td>
@@ -1082,29 +1104,17 @@ rescueToken(token, to, amount)           // DEFAULT_ADMIN_ROLE
   <p class="doc-foot">本文档不构成投资建议、证券要约或收益承诺；请遵守所在司法辖区法律法规。</p>
 </main>
 
-<footer class="doc-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">
-        <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
-        <strong>LAK</strong>
-      </div>
-      <p style="color:var(--muted);font-size:14.5px;margin:0">本文档不构成投资建议、证券要约或收益承诺；请遵守所在司法辖区法律法规。</p>
-    </div>
-    <div>
-      <h4>Documents</h4>
-      <ul>
-        <li><a href="whitepaper.html">白皮书</a></li>
-        <li><a href="whitepaper-en.html">Whitepaper (EN)</a></li>
-        <li><a href="industry-index.html">行业指数方法论</a></li>
-        <li><a href="onchain-activity.html">链上活动</a></li>
-        <li><a href="contract-review.html">合约审查</a></li>
-        <li><a href="index.html">首页</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-copy">LAK © 2026 · MIT License · LAKBTC.com</div>
-</footer>
 
+
+
+<div class="wrap"><footer class="site-footer"><div class="cols">
+<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
+<div><h4>产品</h4><ul><li><a href="/pool.html">行情 · K 线</a></li><li><a href="/buy.html">如何购买</a></li><li><a href="/onchain-activity.html">链上活动</a></li><li><a href="/industry-index.html">行业指数</a></li><li><a href="/industry-data.html">指数数据</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/whitepaper.html">白皮书</a></li><li><a href="/whitepaper-en.html">Whitepaper (EN)</a></li><li><a href="/contract-review.html">合约审查报告</a></li><li><a href="/consulting.html">技术顾问服务</a></li></ul></div>
+<div><h4>核验</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li><li><a href="https://dexscreener.com/bsc/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">DexScreener</a></li></ul></div>
+</div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
+</div>
+
+<script src="/assets/js/site.js?v=20261101" defer></script>
 </body>
 </html>

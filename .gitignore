@@ -19,6 +19,7 @@ lakbtc-site.zip
 
 # 根目录下的临时截图（assets/img 里的正式图片不受影响）
 /*.png
+!/apple-touch-icon.png
 
 # 本地预览 / 图像处理的中间产物（不是交付物）
 output/

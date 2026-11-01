@@ -1,4 +1,5 @@
 param([int]$X = 243, [int]$Y = 158, [int]$W = 497, [int]$H = 360, [int]$OutW = 440)
+throw "retired: the official LAK logo is assets/img/lak-logo.svg (same mark as assets/brand/ and listing-assets/). This script crops the old eye mark and must not be run."
 Add-Type -AssemblyName System.Drawing
 $png = (Get-ChildItem -LiteralPath "loog" -Filter *.png | Select-Object -First 1).FullName
 $src = [System.Drawing.Image]::FromFile($png)

@@ -5,7 +5,7 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-whitepaper.js && node scripts/build.js",
+    "build": "node scripts/build.js",
     "build:site": "node scripts/build.js",
     "build:docs": "node scripts/build-whitepaper.js",
     "compile": "hardhat compile",

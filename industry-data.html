@@ -1,49 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
 <title>行业指数数据 · 电子音乐流派集中度与内容供给 · LAKBTC.com</title>
-<meta name="description" content="娱乐 / 电子音乐行业景气指数的第一期真实指标：7 个流派家族的集中度（Top 10% 厂牌份额、Gini）与内容供给（榜单新鲜度），以及 35 个流派的明细。数据来自 Beatport 公开榜单，算法与口径全部公开可复核。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23627eea'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/board.css?v=4">
+<meta name="description" content="娱乐 / 电子音乐行业景气指数的第一期真实指标：7 个流派家族的集中度（Top 10% 厂牌份额、Gini）与内容供给（榜单新鲜度），以及 35 个流派的明细。数据来自 Beatport 公开榜单，算法与口径全部公开可复核。" />
+<link rel="canonical" href="https://lakbtc.com/industry-data.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LAKBTC" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://lakbtc.com/industry-data.html" />
+<meta property="og:title" content="行业指数数据 · 电子音乐流派集中度与内容供给 · LAKBTC.com" />
+<meta property="og:description" content="娱乐 / 电子音乐行业景气指数的第一期真实指标：7 个流派家族的集中度（Top 10% 厂牌份额、Gini）与内容供给（榜单新鲜度），以及 35 个流派的明细。数据来自 Beatport 公开榜单，算法与口径全部公开可复核。" />
+<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="行业指数数据 · 电子音乐流派集中度与内容供给 · LAKBTC.com" />
+<meta name="twitter:description" content="娱乐 / 电子音乐行业景气指数的第一期真实指标：7 个流派家族的集中度（Top 10% 厂牌份额、Gini）与内容供给（榜单新鲜度），以及 35 个流派的明细。数据来自 Beatport 公开榜单，算法与口径全部公开可复核。" />
+<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-mark">₿</div>
-      <div>
-        <div class="brand-name">LAK<span>BTC</span></div>
-        <div class="brand-sub">Industry Index</div>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="index.html">官网</a>
-      <a href="pool.html">流动性池</a>
-      <a href="industry-index.html">行业指数</a>
-      <a href="industry-data.html" class="active">指数数据</a>
-    </nav>
-    <div class="topbar-right">
-      <div id="status-slot"></div>
-      <a class="btn" href="industry-index.html" title="查看方法论">方法论</a>
-      <button class="btn" id="btn-refresh" onclick="location.reload()" title="重新载入数据">↻ 刷新</button>
-    </div>
+    <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
+    <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/pool.html">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html" class="active" aria-current="page">行业指数</a></nav>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
   </div>
 </header>
 
-<main class="wrap">
+
+
+
+<main class="wrap"><div style="margin:16px 0" id="status-slot"></div>
 
   <div class="banner warn">
     <b>口径声明（务必先读）</b> ·
     <b>D1 集中度</b>基于「榜单在榜曲目数」，是<b>曝光集中度</b>，<b>不是销量集中度</b>（销量非公开数据）；
     <b>A1 内容供给</b>测量的是「<b>榜单新鲜度</b>」（榜单曲目的发布日期分布），属<b>代理指标</b>，<b>不是新发行量</b>。
     本期未计算 A2（榜单换手率）与 D3（榜单固化度）—— 两者都需要两期快照对比。
-    全部原始数据与算法公开，可独立复核（详见 <a href="industry-index.html">方法论</a>）。
+    全部原始数据与算法公开，可独立复核（详见 <a href="/industry-index.html">方法论</a>）。
   </div>
 
-  <!-- KPI -->
   <section class="section">
     <div class="grid kpi-grid">
       <div class="card kpi">
@@ -79,7 +86,6 @@
     </div>
   </section>
 
-  <!-- 家族对比 -->
   <section class="section">
     <div class="grid main-grid">
       <div class="card">
@@ -104,13 +110,11 @@
     </div>
   </section>
 
-  <!-- 洞察 -->
   <section class="card section">
     <div class="card-head"><div class="card-title">数据读出来的几个结论 <small>由本期数值自动推导，数据变化时文字随之变化</small></div></div>
     <ul id="insight-list" class="hint" style="line-height:1.95;margin:6px 0 0;padding-left:20px"></ul>
   </section>
 
-  <!-- 流派明细 -->
   <section class="card section">
     <div class="card-head">
       <div class="card-title">流派明细 <small>共 35 个流派，可切换排序</small></div>
@@ -145,16 +149,26 @@
     </div>
   </section>
 
-  <footer class="footer">
+  <div class="hint" style="margin-top:24px;line-height:1.7">
     <div>
       LAKBTC.COM · 行业指数数据。数据来自 Beatport 公开流派页（其 robots.txt 声明
       <span class="mono">User-agent: * → Allow: /</span>），仅含榜单聚合信息（曲目名 / 艺人 / 厂牌 / 流派），
       不含音频内容。本页为统计产品，<b>不挂钩任何代币</b>，不构成投资建议或任何价格承诺。
     </div>
     <div id="foot-src" class="mono">—</div>
-  </footer>
+  </div>
 </main>
 
-<script type="module" src="assets/js/industry-data.js?v=3"></script>
+
+
+<div class="wrap"><footer class="site-footer"><div class="cols">
+<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
+<div><h4>产品</h4><ul><li><a href="/pool.html">行情 · K 线</a></li><li><a href="/buy.html">如何购买</a></li><li><a href="/onchain-activity.html">链上活动</a></li><li><a href="/industry-index.html">行业指数</a></li><li><a href="/industry-data.html">指数数据</a></li></ul></div>
+<div><h4>文档</h4><ul><li><a href="/whitepaper.html">白皮书</a></li><li><a href="/whitepaper-en.html">Whitepaper (EN)</a></li><li><a href="/contract-review.html">合约审查报告</a></li><li><a href="/consulting.html">技术顾问服务</a></li></ul></div>
+<div><h4>核验</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li><li><a href="https://dexscreener.com/bsc/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">DexScreener</a></li></ul></div>
+</div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
+</div>
+<script type="module" src="/assets/js/industry-data.js?v=3"></script>
+<script src="/assets/js/site.js?v=20261101" defer></script>
 </body>
 </html>

@@ -31,13 +31,13 @@ import { detectWallets, chainLabel, ensureChain, NO_WALLET_MSG } from "./core/wa
 const $ = (id) => document.getElementById(id);
 
 const CFG = {
-  chainId: 11155111,
-  dataUrl: "data/pool-sepolia.json",
-  explorer: "https://sepolia.etherscan.io",
+  chainId: 56,
+  dataUrl: "data/pool-bsc.json",
+  explorer: "https://bscscan.com",
   // ⚠️ 全文件唯一硬编码地址：Uniswap 官方 Sepolia V2 Router02。
   //    来源：developers.uniswap.org/docs/protocols/v2/deployments，并已链上核验
   //    （router.factory() / router.WETH() 与池子一致）。改动前请重新核验。
-  router: "0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3",
+  router: "0x10ED43C718714eb63d5aA57B78B54704E256024E",
   deadlineSec: 1200, // 20 分钟未成交即失效
   impactWarn: 5, // 价格冲击超过 5% 给出告警
 };
@@ -316,7 +316,7 @@ async function refreshBalances() {
 
 function renderBalances() {
   $("swap-bal").innerHTML = state.account
-    ? `余额：<span class="mono">${formatUnits(state.ethBal || 0n, 18, 6)} ETH</span> · ` +
+    ? `余额：<span class="mono">${formatUnits(state.ethBal || 0n, 18, 6)} BNB</span> · ` +
       `<span class="mono">${formatUnits(state.lakBal || 0n, state.decimals, 4)} ${esc(state.symbol)}</span>`
     : "连接钱包后显示余额";
 }
@@ -325,9 +325,9 @@ function renderControls() {
   const btn = $("swap-go");
   const ready = state.account && state.routerOk && !state.busy;
   btn.disabled = !ready;
-  $("swap-in-label").textContent = isBuy() ? "支付 (ETH)" : `支付 (${state.symbol})`;
+  $("swap-in-label").textContent = isBuy() ? "支付 (BNB)" : `支付 (${state.symbol})`;
   $("swap-in").placeholder = isBuy() ? "0.001" : "100";
-  $("swap-out-label").textContent = isBuy() ? `获得 (${state.symbol})` : "获得 (ETH)";
+  $("swap-out-label").textContent = isBuy() ? `获得 (${state.symbol})` : "获得 (BNB)";
   renderBalances();
 
   if (!state.account) {
@@ -409,10 +409,10 @@ async function quote() {
     const diff = spot ? (execPrice / spot - 1) * 100 : null;
 
     $("swap-quote").innerHTML =
-      `<div class="swap-line"><span>预计得到</span><b class="mono">${formatUnits(out, outDec, 6)} ${esc(isBuy() ? state.symbol : "ETH")}</b></div>` +
+      `<div class="swap-line"><span>预计得到</span><b class="mono">${formatUnits(out, outDec, 6)} ${esc(isBuy() ? state.symbol : "BNB")}</b></div>` +
       `<div class="swap-line"><span>最少得到<small>（滑点 ${slipPct * 100}% 以内，低于此值整笔回滚）</small></span><b class="mono">${formatUnits(minOut, outDec, 6)}</b></div>` +
-      `<div class="swap-line"><span>成交均价</span><b class="mono">1 ${esc(state.symbol)} = ${execPrice.toPrecision(6)} WETH</b></div>` +
-      `<div class="swap-line"><span>池子现价</span><b class="mono">${spot ? "1 " + esc(state.symbol) + " = " + spot.toPrecision(6) + " WETH" : "—"}</b></div>` +
+      `<div class="swap-line"><span>成交均价</span><b class="mono">1 ${esc(state.symbol)} = ${execPrice.toPrecision(6)} WBNB</b></div>` +
+      `<div class="swap-line"><span>池子现价</span><b class="mono">${spot ? "1 " + esc(state.symbol) + " = " + spot.toPrecision(6) + " WBNB" : "—"}</b></div>` +
       `<div class="swap-line"><span>相对现价<small>（含 0.30% 手续费与滑点，越接近 0 越好）</small></span><b class="mono ${diff > 0.05 ? "down" : ""}">${diff == null ? "—" : (diff >= 0 ? "+" : "") + diff.toFixed(2) + "%"}</b></div>` +
       `<div class="swap-line"><span>价格冲击</span><b class="mono ${impact != null && Math.abs(impact) > CFG.impactWarn ? "down" : ""}">${impact == null ? "—" : (impact >= 0 ? "+" : "") + impact.toFixed(2) + "%"}</b></div>`;
 
@@ -420,7 +420,7 @@ async function quote() {
       setWarn(
         `价格冲击 ${Math.abs(impact).toFixed(2)}%，明显偏大`,
         `本池储备很浅（见上方「池内储备」），这笔交易会显著推动价格：<br>` +
-          `成交后 1 ${esc(state.symbol)} ≈ <b>${afterSpot.toPrecision(6)}</b> WETH（现价 ${spot.toPrecision(6)}）。<br>` +
+          `成交后 1 ${esc(state.symbol)} ≈ <b>${afterSpot.toPrecision(6)}</b> WBNB（现价 ${spot.toPrecision(6)}）。<br>` +
           `建议<b>减小数量分批</b>，或接受这个价格再继续。`
       );
     } else {
@@ -464,7 +464,7 @@ async function doSwap() {
     // 买入要先看 ETH 够不够（含 gas）
     if (isBuy()) {
       const ethBal = h2b(strip(await state.wallet.provider.request({ method: "eth_getBalance", params: [to, "latest"] })));
-      if (ethBal <= amountIn) throw new Error("ETH 余额不足（还要留出 gas）");
+      if (ethBal <= amountIn) throw new Error("BNB 余额不足（还要留出 gas）");
     }
 
     // 重新取一次报价（用户可能停在页面上很久，价格会变）
@@ -533,13 +533,7 @@ async function doSwap() {
       // 页面上方的储备 / K 线来自 pool.js，点一下它的刷新按钮同步
       const rBtn = $("btn-refresh");
       if (rBtn) rBtn.click();
-      setWarn(
-        "链上已成交，但 K 线不会立刻出现这笔",
-        "本页 K 线与成交明细来自<b>构建期导出</b>（<span class=\"mono\">data/pool-sepolia.json</span>）。" +
-          "要让这笔交易进入图表，需要跑一次 " +
-          "<span class=\"mono\">npx hardhat run scripts/export-pool.js --network sepolia</span> 再 " +
-          "<span class=\"mono\">node scripts/build.js</span>。上方「池内储备」是实时值，已经更新。"
-      );
+      setWarn("链上已成交", "K 线与成交列表来自 GeckoTerminal，通常 1–3 分钟内显示这笔交易。");
     }
   } catch (e) {
     setMsg(e.message || String(e), "err");

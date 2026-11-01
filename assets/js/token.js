@@ -20,7 +20,7 @@ import { ensureChain as coreEnsureChain } from "./core/wallet.js";
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = "lak:token:v2"; // 版本后缀：官方合约地址变更后，旧的本地缓存自动作废
-const LOGO_URL = new URL("/assets/img/lak-logo.svg", location.origin).href;
+const LOGO_URL = new URL("/assets/img/lak-logo.svg?v=7", location.origin).href;
 
 const NETWORKS = {
   1: "Ethereum 主网",
@@ -38,6 +38,7 @@ const NETWORKS = {
 
 // 官方已部署合约：chainId -> 地址（每多一条链的部署，在这里登记一行）
 const DEPLOYED = {
+  56: "0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6",
   11155111: "0xb25E69F0D1f07A4e473DAdf93Af5f9322AA5DBF6",
 };
 
@@ -60,7 +61,7 @@ const PUBLIC_RPC = {
 };
 
 // 页面默认展示的链（当前官方部署在 Sepolia 测试网）
-const DEFAULT_CHAIN_ID = 11155111;
+const DEFAULT_CHAIN_ID = 56; // 已上线 BNB Chain 主网，默认展示主网合约
 
 /* ------------------------- 浏览器钱包识别 ------------------------- */
 

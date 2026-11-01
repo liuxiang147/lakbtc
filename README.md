@@ -114,9 +114,11 @@ chains/
   solana/                      # SPL Token-2022 发行（CLI + Node 脚本）
   bitcoin/                     # BRC-20 铭文（deploy / mint JSON）
 assets/
-  img/lak-logo.svg             # 品牌 LOGO：大写 A + 光明会之眼 + 美元纸币
-  css/style.css  js/token.js   # 官网
-index.html                     # 品牌官网 + 钱包链上交互
+  img/lak-logo.svg             # 现行官方标志（几何菱形）。尺寸稿在 assets/brand/ 与 listing-assets/
+  css/  js/kline.js            # 官网样式；池页 K 线
+index.html  pool.html  en/     # 中英官网（与线上页面一致）
+listing-assets/                # CoinGecko / BscScan / 钱包上架素材
+docs/CHANGES-v2.md             # 官网 v2 变更说明（不部署）
 ```
 
 ## 五、快速开始
@@ -135,19 +137,27 @@ npm run node               # 另开终端，http://127.0.0.1:8545
 npm run deploy:local
 ```
 
-### 文档与站点构建
+### 官网（与 https://lakbtc.com 同步）
+
+官网在仓库根目录，没有单独的 `frontend/` 目录。线上文件放在 `/var/www/lakbtc.com`，由 nginx 直接提供。`scripts/deploy-server.sh` 把 `dist/` 解到该目录并 reload nginx，不改 vhost（vhost 与 TLS 仍由 `scripts/deploy-tls.sh` 管理）。
+
+| 路径 | 说明 |
+| --- | --- |
+| 根目录 12 个 HTML（含 `en/`） | 与线上一致的页面：首页、池、购买、白皮书、合约审查、行业指数、咨询 |
+| `assets/` | 样式、脚本、K 线（`assets/js/kline.js`）、官方标志 |
+| `data/index-latest.json`、`data/pool-bsc.json`、`data/snapshot/` | 站点数据 |
+| `robots.txt`、`sitemap.xml`、`favicon.ico`、`apple-touch-icon.png` | 部署到网站根 |
+| `docs/CHANGES-v2.md` | v2 变更说明，不部署 |
+| `_headers` | 响应头草稿，nginx 部署不包含 |
+| `listing-assets/` | CoinGecko、BscScan、Trust Wallet、DexScreener 等上架素材（`logo.svg`、各尺寸 PNG、`info.json`、文案）。与 `assets/brand/`、`assets/img/` 是同一套标志 |
 
 ```bash
-npm run build              # 生成文档页（白皮书 / 链上活动）+ 打包站点到 dist/
-npm run build:docs         # 只生成文档页（whitepaper.html / whitepaper-en.html / onchain-activity.html）
-npm run build:site         # 只打包站点（不重新生成文档页）
+npm run build              # 按线上清单打包到 dist/，不改写 HTML
 ```
 
-> ⚠️ **文档页的 HTML 是生成的**：修改 `WHITEPAPER.md` / `WHITEPAPER.en.md` / `ONCHAIN-ACTIVITY.md`
-> 之后**必须重新运行 `npm run build`**（或 `npm run build:docs`）才会生效 ——
-> 只跑站点打包不会更新页面内容。`npm run build` 已包含这一步。
->
-> 同理，白皮书 PDF 也是构建产物：内容修订后需**按最新页面重新导出**。
+`data/airdrop.example.csv`、Beatport 原始榜、`data/pool-sepolia.json` 留给合约与采集脚本，不打进站点包。
+
+已发布的 HTML 就是源文件。`npm run build:docs` 仍会用旧模板覆盖白皮书等页面，不要用来更新线上站点。
 
 ### 部署到服务器
 
@@ -157,9 +167,6 @@ tar -a -c -f site.zip -C dist .
 scp site.zip scripts/deploy-server.sh <user>@<host>:/tmp/
 ssh <user>@<host> "sudo bash /tmp/deploy-server.sh"
 ```
-
-> 服务器 vhost（含 443 / TLS 配置）由 `scripts/deploy-tls.sh` 管理；
-> `deploy-server.sh` **只部署静态文件并 reload nginx**，不重写 vhost。
 
 ## 六、部署上链（EVM）
 
