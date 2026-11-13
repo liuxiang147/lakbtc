@@ -236,3 +236,7 @@ npm run airdrop:sepolia
 ## 十一、许可证
 
 MIT
+
+## License
+
+This project is released under the [MIT License](LICENSE).
