@@ -83,6 +83,12 @@ img { max-width: 100%; height: auto; }
 .topbar.open .nav-toggle span:nth-child(2) { opacity: 0; }
 .topbar.open .nav-toggle span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
+.social-link {
+  font-size: 12px; color: var(--muted);
+  border: 1px solid var(--border); padding: 6px 9px; border-radius: 8px;
+  letter-spacing: 0.04em;
+}
+.social-link:hover { color: var(--text); border-color: var(--border-strong); }
 .lang-link {
   font-size: 12px; color: var(--muted);
   border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px;
@@ -113,6 +119,7 @@ a.btn, button.btn { display: inline-flex; align-items: center; justify-content: 
   .topbar .nav a { padding: 12px 12px; font-size: 15px; }
   .topbar .status-chip { display: none; }
   .brand-sub { display: none; }
+  .social-link { padding: 6px 8px; }
 }
 
 /* ---------- 入场动效 ---------- */
@@ -247,6 +254,26 @@ html[lang="zh-CN"] .m-panel > h2 { letter-spacing: 0.01em; }
   color: var(--muted); font-size: 12px; letter-spacing: 0.04em;
   font-family: var(--font); font-weight: 500;
 }
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+.trust-card {
+  background: linear-gradient(168deg, rgba(255,255,255,.034), rgba(255,255,255,.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.trust-card b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.trust-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.trust-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.community-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+@media (max-width: 720px) {
+  .trust-row { grid-template-columns: 1fr; }
+}
+
 .m-faq details {
   border: 1px solid var(--border); border-radius: 10px;
   padding: 0 16px; margin-bottom: 10px; background: var(--panel);
