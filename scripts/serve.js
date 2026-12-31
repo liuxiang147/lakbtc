@@ -71,6 +71,18 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(target, (err, st) => {
+    if (!err && st.isDirectory()) {
+      const indexFile = path.join(target, "index.html");
+      if (indexFile.startsWith(ROOT + path.sep) && fs.existsSync(indexFile)) {
+        res.writeHead(200, {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Access-Control-Allow-Origin": "*",
+        });
+        fs.createReadStream(indexFile).pipe(res);
+        return;
+      }
+    }
     if (err || !st.isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404 " + rel);
       return;

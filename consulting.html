@@ -24,75 +24,23 @@
 <meta name="twitter:title" content="链上数据核对 · 代币技术顾问服务" />
 <meta name="twitter:description" content="代币项目的链上数据核对、风险评级诊断、上币材料准备。用链上可复核的方式解决交易所标红与行情数据对不上的问题。" />
 <meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
-<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<link rel="stylesheet" href="/assets/css/board.css?v=20261231" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261231" />
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-<style>
-:root{
-  --bg:#0b0d12; --panel:#131720; --line:#1f2530; --line2:#2b3340;
-  --fg:#e6e9ef; --dim:#98a2b3; --dim2:#6b7480;
-  --acc:#4ade80; --warn:#fbbf24; --bad:#f87171; --link:#60a5fa;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--fg); line-height:1.7;
-  font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
-  padding:0 20px 80px;
-}
-.wrap{max-width:860px;margin:0 auto}
-header{padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px}
-h1{font-size:30px;letter-spacing:-.02em;margin-bottom:14px;font-weight:650}
-.sub{color:var(--dim);font-size:17px}
-.marker{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--acc);
-  border:1px solid rgba(74,222,128,.3);border-radius:4px;padding:2px 8px;margin-bottom:18px}
-h2{font-size:21px;margin:52px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
-h3{font-size:17px;margin:26px 0 10px;font-weight:600}
-p{margin:14px 0;color:#cfd5df}
-ul,ol{margin:14px 0 14px 22px;color:#cfd5df}
-li{margin:7px 0}
-a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.3)}
-a:hover{border-bottom-color:var(--link)}
-code{font-family:var(--mono);font-size:13.5px;background:#1a1f2b;padding:2px 6px;border-radius:3px;color:#a5e8b0}
-pre{background:#11151d;border:1px solid var(--line);border-radius:8px;padding:16px;
-  overflow-x:auto;margin:16px 0}
-pre code{background:none;padding:0;color:#c8d3e0;font-size:13px;line-height:1.65}
-.tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
-.tbl th,.tbl td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.tbl th{color:var(--dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.tbl tr:hover td{background:rgba(255,255,255,.015)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;margin:20px 0}
-.svc{display:grid;gap:16px;margin:24px 0}
-.svc-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;
-  border-left:3px solid var(--acc)}
-.svc-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.svc-h h3{margin:0;font-size:18px}
-.price{font-family:var(--mono);color:var(--acc);font-size:15px;white-space:nowrap;font-weight:600}
-.svc-item p{margin:8px 0 0;font-size:15px;color:var(--dim)}
-.tags{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
-.tag{font-size:12px;font-family:var(--mono);color:var(--dim2);border:1px solid var(--line2);
-  border-radius:3px;padding:2px 8px}
-.ok{color:var(--acc)} .no{color:var(--bad)} .mid{color:var(--warn)}
-.note{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.22);
-  border-radius:8px;padding:16px 18px;margin:22px 0;font-size:15px}
-.note b{color:var(--warn)}
-footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);color:var(--dim2);font-size:14px}
-.tz{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;
-  color:var(--acc);border:1px solid rgba(74,222,128,.25);border-radius:4px;padding:4px 10px;margin:18px 0}
-</style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
     <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/pool.html">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html">行业指数</a></nav>
-    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
+    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false"><span></span><span></span><span></span></button></div>
   </div>
 </header>
-<main class="wrap page-main">
-<div class="wrap">
-
-
+<main class="wrap page-main consult-body">
+<section class="consult-hero">
+  <h1>链上数据核对 · 技术顾问服务</h1>
+  <p class="sub">用链上可复核的方式，核对行情口径、风险评级与上币材料。以下内容说明服务范围与工作方式。</p>
+</section>
 
 <h2>我做的是什么</h2>
 <p>代币项目的行情数据经常出问题，但项目方往往查不出原因：<strong>代码看起来完全合理，数字却差着几倍</strong>。
@@ -189,7 +137,6 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);color:v
 
 
 
-</div>
 </main>
 <div class="wrap"><footer class="site-footer"><div class="cols">
 <div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
@@ -199,6 +146,6 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);color:v
 </div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
 </div>
 
-<script src="/assets/js/site.js?v=20261101" defer></script>
+<script src="/assets/js/site.js?v=20261231" defer></script>
 </body>
 </html>
