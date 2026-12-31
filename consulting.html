@@ -7,10 +7,7 @@
 <title>链上数据核对 · 代币技术顾问服务</title>
 <meta name="description" content="代币项目的链上数据核对、风险评级诊断、上币材料准备。用链上可复核的方式解决交易所标红与行情数据对不上的问题。" />
 <link rel="canonical" href="https://lakbtc.com/consulting.html" />
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
-<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
-<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
+<link rel="icon" href="/assets/img/lak-logo.svg?v=4" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="LAKBTC" />
 <meta property="og:locale" content="zh_CN" />
@@ -24,14 +21,13 @@
 <meta name="twitter:title" content="链上数据核对 · 代币技术顾问服务" />
 <meta name="twitter:description" content="代币项目的链上数据核对、风险评级诊断、上币材料准备。用链上可复核的方式解决交易所标红与行情数据对不上的问题。" />
 <meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
-<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
+<link rel="stylesheet" href="/assets/css/style.css?v=4" />
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <style>
 :root{
-  --bg:#0b0d12; --panel:#131720; --line:#1f2530; --line2:#2b3340;
-  --fg:#e6e9ef; --dim:#98a2b3; --dim2:#6b7480;
-  --acc:#4ade80; --warn:#fbbf24; --bad:#f87171; --link:#60a5fa;
+  --bg:#04050a; --panel:#0d1018; --line:rgba(0,229,255,.14); --line2:rgba(0,229,255,.34);
+  --fg:#e6f1ff; --dim:#8ea3bd; --dim2:#5d7a99;
+  --acc:#00e5ff; --warn:#ff2d95; --bad:#ff2d95; --link:#00e5ff;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -82,11 +78,24 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);color:v
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
-    <nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/pool.html">行情 · K 线</a><a href="/buy.html">购买</a><a href="/whitepaper.html">白皮书</a><a href="/contract-review.html">合约审查</a><a href="/onchain-activity.html">链上活动</a><a href="/industry-index.html">行业指数</a></nav>
-    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> 已放弃权限 · 0 税</div><a class="lang-link" href="/en/" hreflang="en">EN</a><button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button></div>
+<canvas id="cyber-bg" aria-hidden="true"></canvas>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/lak-logo.svg?v=4" alt="LAK" class="logo" />
+      <div>
+        <strong>LAK</strong>
+        <em>LAKBTC.COM · 娱乐 / 电子音乐 / Club</em>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="pool.html">流动性池</a>
+      <a href="buy.html">购买</a>
+      <a href="whitepaper.html">白皮书</a>
+      <a class="on" href="consulting.html">顾问服务</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html">返回首页</a>
   </div>
 </header>
 <main class="wrap page-main">
@@ -191,14 +200,9 @@ footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);color:v
 
 </div>
 </main>
-<div class="wrap"><footer class="site-footer"><div class="cols">
-<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">面向全球娱乐、电子音乐与 Club 场景的独立 BNB Chain 代币，与 BTC、ETH、SOL、OKX 等项目无任何关联。</p></div>
-<div><h4>产品</h4><ul><li><a href="/pool.html">行情 · K 线</a></li><li><a href="/buy.html">如何购买</a></li><li><a href="/onchain-activity.html">链上活动</a></li><li><a href="/industry-index.html">行业指数</a></li><li><a href="/industry-data.html">指数数据</a></li></ul></div>
-<div><h4>文档</h4><ul><li><a href="/whitepaper.html">白皮书</a></li><li><a href="/whitepaper-en.html">Whitepaper (EN)</a></li><li><a href="/contract-review.html">合约审查报告</a></li><li><a href="/consulting.html">技术顾问服务</a></li></ul></div>
-<div><h4>核验</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li><li><a href="https://dexscreener.com/bsc/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">DexScreener</a></li></ul></div>
-</div><div class="legal">LAK © 2026 · LAKBTC.com · 当前仅部署于 BNB Chain（BSC）主网 · 尚未经第三方安全审计 · 不构成投资建议。K 线图表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 提供。</div></footer>
-</div>
-
-<script src="/assets/js/site.js?v=20261101" defer></script>
+<footer>
+  <div class="footer-copy">LAK © 2026 · LAKBTC.com · BNB Chain 主网 · 不构成投资建议</div>
+</footer>
+<script src="assets/js/cyber-bg.js?v=1"></script>
 </body>
 </html>

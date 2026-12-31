@@ -1,104 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#07080c" />
-<title>LAK / WBNB Chart · LAKBTC.com</title>
-<meta name="description" content="LAK / WBNB (PancakeSwap V2, BNB Chain) live chart: OKX-style candlesticks (1m–1D, MA, volume), latest trades, liquidity and 24h stats." />
-<link rel="canonical" href="https://lakbtc.com/en/pool.html" />
-<link rel="alternate" hreflang="zh-CN" href="https://lakbtc.com/pool.html" />
-<link rel="alternate" hreflang="en" href="https://lakbtc.com/en/pool.html" />
-<link rel="alternate" hreflang="x-default" href="https://lakbtc.com/pool.html" />
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=7" />
-<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/lak-logo.png?v=7" />
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/lak-logo-256.png?v=7" />
-<link rel="icon" type="image/svg+xml" href="/assets/img/lak-logo.svg?v=7" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="LAKBTC" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:url" content="https://lakbtc.com/en/pool.html" />
-<meta property="og:title" content="LAK / WBNB Chart · LAKBTC.com" />
-<meta property="og:description" content="LAK / WBNB (PancakeSwap V2, BNB Chain) live chart: OKX-style candlesticks (1m–1D, MA, volume), latest trades, liquidity and 24h stats." />
-<meta property="og:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="LAK / WBNB Chart · LAKBTC.com" />
-<meta name="twitter:description" content="LAK / WBNB (PancakeSwap V2, BNB Chain) live chart: OKX-style candlesticks (1m–1D, MA, volume), latest trades, liquidity and 24h stats." />
-<meta name="twitter:image" content="https://lakbtc.com/assets/img/lak-og-1200x630.png?v=7" />
-<link rel="stylesheet" href="/assets/css/board.css?v=20261101" />
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101e" />
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAKBTC · LAK / WBNB pool</title>
+<meta name="description" content="LAK/WBNB on PancakeSwap V2, BNB Chain mainnet. Reserves from on-chain reads; price, candles and trades from DexScreener and GeckoTerminal.">
+<link rel="icon" href="../assets/img/lak-logo.svg?v=4" />
+<link rel="stylesheet" href="../assets/css/board.css?v=4">
 <style>
-#swap-card .swap-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-#swap-card .swap-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
-#swap-card .swap-cell>label{font-size:11.5px;color:var(--muted)}
-#swap-card .swap-actions{display:flex;gap:8px;flex-wrap:wrap}
-#swap-card .swap-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
-#swap-card .swap-head>span:first-child{font-size:12px;font-weight:700;color:var(--text)}
-#swap-card .swap-quote{font-size:12.5px;color:var(--muted);line-height:1.8}
-#swap-card .swap-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--border)}
-#swap-card .swap-line small{margin-left:6px;font-size:11px;font-weight:400;color:var(--dim)}
-#swap-card .swap-line>b{color:var(--text);font-weight:700}
-#swap-card .wallet-pick{padding:3px 10px;font-size:12px}
-.side{display:grid;gap:16px;align-content:start}
+  #swap-card .swap-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  #swap-card .swap-cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  #swap-card .swap-cell > label { font-size: 11.5px; color: var(--muted); }
+  #swap-card .swap-cell-narrow { max-width: 132px; }
+  #swap-card .swap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  #swap-card .swap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 16px 0 8px; flex-wrap: wrap; }
+  #swap-card .swap-head > span:first-child { font-size: 12px; font-weight: 700; color: var(--text); }
+  #swap-card .swap-quote { font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+  #swap-card .swap-line { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+  #swap-card .swap-line small { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--dim); }
+  #swap-card .swap-line > b { color: var(--text); font-weight: 700; }
+  #swap-card .wallet-pick { padding: 3px 10px; font-size: 12px; }
+  #flow-card .flow-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+  #flow-card .flow-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+  #flow-card .flow-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  #flow-card .flow-dot.lak { background: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+  #flow-card .flow-dot.weth { background: #a855f7; box-shadow: 0 0 10px rgba(168, 85, 247, 0.8); }
+  #flow-card canvas { cursor: pointer; }
 </style>
 </head>
 <body>
+
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="/en/" aria-label="LAKBTC"><img src="/assets/img/lak-logo-128.png?v=7" alt="" width="30" height="30" /><div><div class="brand-name">LAK<span>BTC</span></div><div class="brand-sub">Entertainment Token</div></div></a>
-    <nav class="nav" aria-label="Main"><a href="/en/">Home</a><a href="/en/pool.html" class="active" aria-current="page">Chart</a><a href="/whitepaper-en.html">Whitepaper</a><a href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">Buy on PancakeSwap</a></nav>
-    <div class="topbar-right"><div class="status-chip"><span class="dot live"></span> Roles renounced · 0% tax</div><a class="lang-link" href="/pool.html" hreflang="zh-CN">中文</a><button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button></div>
-  </div>
-</header>
-<main class="wrap page-main">
-  <div class="tk-head">
-    <div class="tk-name"><img src="/assets/img/lak-logo-128.png?v=7" alt="LAK" width="40" height="40" /><div><b>LAK / WBNB</b><small>PancakeSwap V2 · BNB Chain</small></div></div>
-    <div><span class="tk-price" id="tk-price">—</span><span class="tk-chg" id="tk-chg">—</span></div>
-    <div class="tk-stats">
-      <div>Liquidity<b id="st-liq">—</b></div>
-      <div>24h volume<b id="st-vol">—</b></div>
-      <div>Market cap (FDV)<b id="st-fdv">—</b></div>
-      <div>24h buys / sells<b id="st-tx">—</b></div>
-    </div>
-  </div>
-  <div class="banner warn" id="liq-warn">Pool liquidity is only about <b>—</b>; any trade moves the price noticeably. Not investment advice.</div>
-  <section class="card kl-card" style="margin-top:16px">
-    <div class="kl-bar">
-      <div class="kl-tfs" id="kl-tfs" role="group" aria-label="Timeframe"></div>
-      <div class="kl-tog">
-        <button type="button" id="kl-ma-btn" aria-pressed="true">MA</button>
-        <span id="kl-unit" style="display:flex;gap:2px"><button type="button" data-unit="price" class="active">Price</button><button type="button" data-unit="mcap">Mkt cap</button></span>
+    <div class="brand">
+      <img src="../assets/img/lak-logo.svg?v=4" alt="LAK" width="34" height="34" />
+      <div>
+        <div class="brand-name">LAK<span>BTC</span></div>
+        <div class="brand-sub">Liquidity Pool</div>
       </div>
     </div>
-    <div class="kl-box" id="kl-box"><div class="kl-legend" id="kl-legend"></div><div class="kl-ma" id="kl-ma"></div><div class="kl-empty" id="kl-empty">No candles in this timeframe yet (trades are sparse).</div></div>
-    <div class="kl-note"><span>USD · Data: GeckoTerminal (candles, trades) · DexScreener (price, liquidity)</span><span id="kl-status">—</span></div>
-  </section>
-  <div class="pool-grid">
-    <section class="card">
-      <div class="card-head"><div class="card-title">Latest trades <small>GeckoTerminal</small></div></div>
-      <div class="table-wrap"><table class="data trades"><thead><tr><th>Time</th><th>Side</th><th class="r">Price</th><th class="r">LAK</th><th class="r">Value</th><th>Tx</th></tr></thead><tbody id="trade-body"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div>
-    </section>
-    <div class="side">
-    <section class="card">
-      <div class="card-head"><div class="card-title">Trade LAK</div></div>
-      <p class="hint" style="line-height:1.8">Trade on PancakeSwap V2 (BNB Chain). Always check the contract address <span class="mono">0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6</span>. Liquidity is very thin — start small.</p>
-      <div class="hero-actions" style="margin:12px 0 0"><a class="btn primary" href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">Buy on PancakeSwap ↗</a><a class="btn" href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan ↗</a></div>
-    </section>
-    <section class="card"><div class="card-head"><div class="card-title">Pool info</div></div><table class="data kv"><tbody><tr><td>Pair</td><td style="text-align:right"><a class="mono" href="https://bscscan.com/address/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">0x309c6530…8c1a4b</a></td></tr><tr><td>LAK contract</td><td style="text-align:right"><a class="mono" href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">0x53f6d1fa…780fb6</a></td></tr><tr><td>DEX</td><td style="text-align:right">PancakeSwap V2 · LAK / WBNB</td></tr><tr><td>1 LAK =</td><td style="text-align:right"><span id="st-native">—</span></td></tr><tr><td>Total supply</td><td style="text-align:right">21,000,000 LAK</td></tr><tr><td>Transfer tax</td><td style="text-align:right">0%</td></tr></tbody></table></section>
+    <nav class="nav">
+      <a href="./">Home</a>
+      <a href="pool.html" class="active">Pool</a>
+      <a href="../buy.html">Buy</a>
+      <a href="../industry-index.html">Index</a>
+      <a href="../pool.html">中文</a>
+    </nav>
+    <div class="topbar-right">
+      <div id="status-slot"></div>
+      <button class="btn" id="btn-refresh" title="Refresh">↻ Refresh</button>
+      <button class="btn primary" id="btn-auto" data-on="0" title="Auto refresh">Auto 60s: off</button>
     </div>
   </div>
-<footer class="site-footer"><div class="cols">
-<div><strong>LAK</strong><p style="max-width:420px;line-height:1.7">An independent BNB Chain token for the entertainment and electronic music scene. Not affiliated with Bitcoin, Ethereum, Solana or OKX.</p></div>
-<div><h4>Product</h4><ul><li><a href="/en/pool.html">Chart</a></li><li><a href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">PancakeSwap</a></li></ul></div>
-<div><h4>Docs</h4><ul><li><a href="/whitepaper-en.html">Whitepaper</a></li><li><a href="/">中文站</a></li></ul></div>
-<div><h4>Verify</h4><ul><li><a href="https://bscscan.com/token/0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">BscScan</a></li><li><a href="https://www.geckoterminal.com/bsc/pools/0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b" target="_blank" rel="noopener">GeckoTerminal</a></li></ul></div>
-</div><div class="legal">LAK © 2026 · LAKBTC.com · Live on BNB Chain only · No third-party audit yet · Not investment advice. Chart by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™.</div></footer>
+</header>
+
+<main class="wrap">
+
+  <div class="banner warn">
+    <b>BNB Chain mainnet · PancakeSwap V2</b> · Pair LAK/WBNB
+    <span class="mono">0x309c6530f8950996b8bd1b6b1889fffe7d8c1a4b</span>.
+    Contract <span class="mono">0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6</span>; all seven roles renounced on 2026-11-01; tax 0.
+    Liquidity is thin; any trade moves the price. Not investment advice.
+  </div>
+
+  <section class="section">
+    <div class="grid kpi-grid">
+      <div class="card kpi">
+        <div class="kpi-label">1 LAK price</div>
+        <div class="kpi-value" id="kpi-price">—</div>
+        <div class="kpi-foot" id="kpi-price-foot">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">24h change</div>
+        <div class="kpi-value" id="kpi-change">—</div>
+        <div class="kpi-foot" id="kpi-change-foot">DexScreener</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Reserves</div>
+        <div class="kpi-value" id="kpi-res-lak">—</div>
+        <div class="kpi-foot" id="kpi-res-weth">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Recent trades</div>
+        <div class="kpi-value" id="kpi-trades">—</div>
+        <div class="kpi-foot">GeckoTerminal</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Liquidity</div>
+        <div class="kpi-value" id="kpi-volume">—</div>
+        <div class="kpi-foot">USD (DexScreener)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card section" id="swap-card">
+    <div class="card-head">
+      <div class="card-title">Swap LAK <small>Trade with a browser wallet</small></div>
+      <div id="swap-wallet"></div>
+    </div>
+
+    <div class="swap-form">
+      <div class="swap-cell">
+        <label>Side</label>
+        <div class="seg" id="swap-dir">
+          <button type="button" data-dir="buy" class="active">BNB → LAK</button>
+          <button type="button" data-dir="sell">LAK → BNB</button>
+        </div>
+      </div>
+      <div class="swap-cell">
+        <label id="swap-in-label">Pay (BNB)</label>
+        <input id="swap-in" type="number" min="0" step="any" placeholder="0.001" inputmode="decimal">
+      </div>
+      <div class="swap-cell swap-cell-narrow">
+        <label>Slippage</label>
+        <select id="swap-slippage">
+          <option value="0.5">0.5%</option>
+          <option value="1" selected>1%</option>
+          <option value="2">2%</option>
+          <option value="5">5%</option>
+        </select>
+      </div>
+      <div class="swap-cell">
+        <label>Action</label>
+        <div class="swap-actions">
+          <button type="button" class="btn" id="swap-connect">Connect wallet</button>
+          <button type="button" class="btn primary" id="swap-go" disabled>Swap</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="swap-head">
+      <span id="swap-out-label">Receive (LAK)</span>
+      <span id="swap-bal" class="hint">Connect a wallet to see balances</span>
+    </div>
+    <div id="swap-quote" class="swap-quote">Enter an amount to quote</div>
+    <div id="swap-msg" class="hint" style="margin-top:8px"></div>
+    <div id="swap-warn" class="notice-inline" style="display:none">
+      <div class="notice-inline-title" id="swap-warn-title">—</div>
+      <div id="swap-warn-text" class="hint">—</div>
+    </div>
+    <div class="hint" style="margin-top:12px">
+      Quotes come from on-chain <span class="mono">Router.getAmountsOut()</span>. The first sell asks for an exact allowance, not an unlimited approval.
+      The pool is thin — start small. You can also trade on
+      <a href="https://pancakeswap.finance/swap?outputCurrency=0x53f6d1fa3cc384b150037ec8d3c3576f6b780fb6" target="_blank" rel="noopener">PancakeSwap</a>.
+    </div>
+  </section>
+
+  <section class="card section" id="flow-card">
+    <div class="card-head">
+      <div class="card-title">Liquidity molecule <small id="flow-unit">Loading…</small></div>
+      <div class="flow-legend">
+        <span><i class="flow-dot lak"></i>LAK</span>
+        <span><i class="flow-dot weth"></i>WBNB</span>
+      </div>
+    </div>
+    <div class="chart-box" style="height:340px"><canvas id="flow-canvas"></canvas></div>
+    <div id="flow-msg" class="hint" style="margin-top:10px">Loading…</div>
+  </section>
+
+  <section class="card section">
+    <div class="card-head">
+      <div class="card-title">LAK / USD candles <small id="chart-count">Loading…</small></div>
+      <div class="seg" id="gran-seg">
+        <button data-ms="0" class="active">Auto</button>
+        <button data-ms="3600000">1H</button>
+        <button data-ms="14400000">4H</button>
+        <button data-ms="86400000">1D</button>
+      </div>
+    </div>
+    <div class="chart-box" style="height:380px"><canvas id="pool-chart"></canvas></div>
+    <div class="hint" style="margin-top:10px">
+      Price is <b>USD per LAK</b> from GeckoTerminal. Sparse trades stay sparse — this page does not invent candles.
+    </div>
+    <div id="chart-empty" class="notice-inline" style="display:none">
+      <div class="notice-inline-title">Not enough candles</div>
+      <div id="chart-empty-text" class="hint">—</div>
+    </div>
+  </section>
+
+  <div class="grid main-grid section">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Trades <small>GeckoTerminal · verify on BscScan</small></div></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Time</th><th>Side</th><th>Paid</th><th>Received</th><th>USD price</th><th>Block</th><th>Tx</th>
+            </tr>
+          </thead>
+          <tbody id="trade-body"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Pool info</div></div>
+      <table class="data kv">
+        <tbody id="pool-info"><tr><td>Loading…</td><td></td></tr></tbody>
+      </table>
+      <div class="hint" style="margin-top:12px">
+        Reserves are a read-only <span class="mono">eth_call</span>. Price and trades come from DexScreener / GeckoTerminal.
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>LAKBTC.COM · BNB Chain mainnet · No third-party audit yet · Not investment advice.</div>
+    <div id="foot-src" class="mono">—</div>
+  </footer>
 </main>
-<script src="/assets/vendor/lightweight-charts.standalone.production.js?v=4.2.3"></script>
-<script type="module" src="/assets/js/kline.js?v=20261101e"></script>
-<script src="/assets/js/site.js?v=20261101" defer></script>
+
+<script type="module" src="../assets/js/swap.js?v=20"></script>
+<script type="module" src="../assets/js/pool-flow.js?v=20"></script>
+<script type="module" src="../assets/js/pool.js?v=20"></script>
 </body>
 </html>

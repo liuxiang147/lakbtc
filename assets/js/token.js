@@ -20,7 +20,7 @@ import { ensureChain as coreEnsureChain } from "./core/wallet.js";
 
 const $ = (id) => document.getElementById(id);
 const STORE_KEY = "lak:token:v2"; // 版本后缀：官方合约地址变更后，旧的本地缓存自动作废
-const LOGO_URL = new URL("/assets/img/lak-logo.svg?v=7", location.origin).href;
+const LOGO_URL = new URL("/assets/img/lak-logo.svg?v=4", location.origin).href;
 
 const NETWORKS = {
   1: "Ethereum 主网",

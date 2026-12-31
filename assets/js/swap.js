@@ -32,11 +32,10 @@ const $ = (id) => document.getElementById(id);
 
 const CFG = {
   chainId: 56,
-  dataUrl: "data/pool-bsc.json",
+  dataUrl: "/data/pool-bsc.json",
   explorer: "https://bscscan.com",
-  // ⚠️ 全文件唯一硬编码地址：Uniswap 官方 Sepolia V2 Router02。
-  //    来源：developers.uniswap.org/docs/protocols/v2/deployments，并已链上核验
-  //    （router.factory() / router.WETH() 与池子一致）。改动前请重新核验。
+  // ⚠️ 全文件唯一硬编码地址：PancakeSwap V2 Router（BNB Chain）。
+  //    连接钱包后会用 router.factory() / router.WETH() 与池子交叉核验。
   router: "0x10ED43C718714eb63d5aA57B78B54704E256024E",
   deadlineSec: 1200, // 20 分钟未成交即失效
   impactWarn: 5, // 价格冲击超过 5% 给出告警
@@ -413,7 +412,7 @@ async function quote() {
       `<div class="swap-line"><span>最少得到<small>（滑点 ${slipPct * 100}% 以内，低于此值整笔回滚）</small></span><b class="mono">${formatUnits(minOut, outDec, 6)}</b></div>` +
       `<div class="swap-line"><span>成交均价</span><b class="mono">1 ${esc(state.symbol)} = ${execPrice.toPrecision(6)} WBNB</b></div>` +
       `<div class="swap-line"><span>池子现价</span><b class="mono">${spot ? "1 " + esc(state.symbol) + " = " + spot.toPrecision(6) + " WBNB" : "—"}</b></div>` +
-      `<div class="swap-line"><span>相对现价<small>（含 0.30% 手续费与滑点，越接近 0 越好）</small></span><b class="mono ${diff > 0.05 ? "down" : ""}">${diff == null ? "—" : (diff >= 0 ? "+" : "") + diff.toFixed(2) + "%"}</b></div>` +
+      `<div class="swap-line"><span>相对现价<small>（含 0.25% 手续费与滑点，越接近 0 越好）</small></span><b class="mono ${diff > 0.05 ? "down" : ""}">${diff == null ? "—" : (diff >= 0 ? "+" : "") + diff.toFixed(2) + "%"}</b></div>` +
       `<div class="swap-line"><span>价格冲击</span><b class="mono ${impact != null && Math.abs(impact) > CFG.impactWarn ? "down" : ""}">${impact == null ? "—" : (impact >= 0 ? "+" : "") + impact.toFixed(2) + "%"}</b></div>`;
 
     if (impact != null && Math.abs(impact) > CFG.impactWarn) {
