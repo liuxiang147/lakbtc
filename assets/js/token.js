@@ -505,15 +505,12 @@ async function watch() {
 /* ------------------------------ 数字动画 ----------------------------- */
 
 function animateCount() {
+  // Keep the designed label (e.g. 21M). Counting through intermediate values
+  // briefly shows a false supply figure, which looks unprofessional.
   document.querySelectorAll("[data-count]").forEach((node) => {
-    const target = Number(node.dataset.count);
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / 1200);
-      node.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    if (!node.textContent.trim()) {
+      node.textContent = Number(node.dataset.count).toLocaleString("en-US");
+    }
   });
 }
 
